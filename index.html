@@ -35,9 +35,21 @@ input{font:inherit}
 #projName .ij{background:linear-gradient(135deg,#fe2857,#7d3cff 55%,#0a7cff);color:#fff;font-weight:800;font-size:11px;border-radius:5px;padding:4px 5px;letter-spacing:.5px}
 .tbtn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;white-space:nowrap;font-size:13px;border:1px solid transparent;flex:none}
 .tbtn:hover{background:#4a4d4f}
-#btnRun{background:var(--green2);color:#fff;font-weight:700;padding:5px 16px}
+/* ===== lateral direita igual ao editor interno ===== */
+#rail{flex:none;width:66px;background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 6px;min-height:0;overflow-y:auto;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+.railBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;font-size:11px;line-height:1.15;color:var(--bright);background:var(--bg3);border:1px solid var(--border);border-radius:8px;min-height:52px;text-align:center}
+.railBtn .ric{font-size:17px;line-height:1}
+.railBtn:active{background:#4a4d4f}
+#btnRun{background:var(--green2);color:#fff;font-weight:700;border-color:var(--green2)}
 #btnRun:hover{background:var(--green)}
 #btnRun:disabled{opacity:.55}
+#btnDebug{color:#8fca7a}
+#btnStop{color:#e88}
+#btnStop:disabled{opacity:.35}
+#btnAgent{background:#2f6fd0;color:#fff;font-weight:700;border-color:#2f6fd0}
+#rail .railSpacer{flex:1;min-height:6px}
+#btnFull{font-size:10.5px}
 .spacer{flex:1;min-width:4px}
 #saveState{font-size:11px;color:var(--text2);white-space:nowrap}
 /* ===== corpo ===== */
@@ -90,35 +102,79 @@ input{font:inherit}
 #bottom{flex:none;height:218px;display:flex;flex-direction:column;background:#1e1f22;border-top:1px solid var(--line)}
 #bottom.closed{display:none}
 #bottomTabs{display:flex;align-items:center;gap:2px;background:var(--bg2);padding:2px 8px;border-bottom:1px solid var(--line)}
-.btab{font-size:12.5px;padding:5px 12px;color:var(--text2);min-height:34px}
+.btab{font-size:12.5px;padding:5px 12px;color:var(--text2);min-height:34px;white-space:nowrap;flex:none}
+@media (orientation:portrait){.btab{padding:5px 7px;font-size:12px}#termForm span{font-size:11px}}
 .btab.active{color:var(--bright);box-shadow:inset 0 -2px 0 var(--accent)}
 .btab .badge{background:var(--red);color:#fff;border-radius:9px;font-size:10px;padding:1px 6px;margin-left:4px}
 .btab .badge.ok{background:var(--green2)}
 #console{flex:1;overflow:auto;padding:8px 12px;font-family:var(--mono);font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#c9c9c9}
 #console .cmd{color:#7a9e7e}#console .err{color:#e88}#console .dim{color:#777}#console .ok{color:#8fca7a}
 #problems{flex:1;overflow:auto;padding:6px 8px;display:none}
+#terminal{flex:1;display:none;flex-direction:column;min-height:0;background:#141516}
+#termOut{flex:1;overflow:auto;padding:8px 12px;font-family:var(--mono);font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#c9c9c9}
+#termOut .cmd{color:#7a9e7e}#termOut .dim{color:#777}
+#termForm{display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--line);flex:none}
+#termForm span{font-family:var(--mono);font-size:12.5px;color:#7a9e7e;white-space:nowrap}
+#termInput{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--bright);font-family:var(--mono);font-size:13px;min-height:36px}
 .prob{display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:6px;cursor:pointer;font-size:13px;min-height:40px}
 .prob:hover{background:#2b2b2b}
 .prob .dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 .prob.warn .dot{background:var(--orange)}
 .prob small{display:block;color:var(--text2);margin-top:2px;line-height:1.45}
-/* youtube */
-#yt{flex:none;width:400px;max-width:46vw;background:#1e1f22;border-left:1px solid var(--line);display:none;flex-direction:column;min-height:0}
+/* ===== youtube: vídeo grande 16:9, controles numa faixa fina ===== */
+#yt{flex:none;width:min(480px,48vw);background:#141516;border-left:1px solid var(--line);display:none;flex-direction:column;min-height:0;position:relative}
 #yt.open{display:flex}
-#ytHead{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap}
-#ytHead b{color:#fff;font-size:13px}
-#ytHead .ytlogo{background:#f03;color:#fff;border-radius:5px;padding:2px 7px;font-weight:800;font-size:12px}
-#ytHead button{background:var(--bg3);border:1px solid var(--border);font-size:12px;padding:4px 10px;min-height:34px}
-#ytOpenArea{padding:14px 12px;display:flex;flex-direction:column;gap:10px}
-#ytOpenArea p{margin:0;font-size:13px;line-height:1.55;color:var(--text)}
-#btnDevDojoLink{display:block;text-align:center;background:#7a1f1f;border:1px solid #a33;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:13px 12px;font-size:14px}
-#ytLinkRow{display:flex;gap:6px;padding:8px}
-#ytLink{flex:1;min-width:0;background:#2b2b2b;border:1px solid var(--border);border-radius:6px;color:var(--bright);padding:8px 10px;font-size:13px;min-height:38px}
-#ytLinkRow button{background:var(--accent2);color:#fff;padding:4px 14px;font-size:13px}
-#ytFavs{overflow:auto;padding:0 8px 10px;font-size:13px}
-#ytFavs .fav{display:flex;align-items:center;gap:6px;padding:4px 0}
-#ytFavs .fav button:first-child{flex:1;text-align:left;padding:6px 8px;background:#2b2b2b;border:1px solid var(--border);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ytMsg{padding:0 10px 8px;font-size:12px;color:var(--text2);line-height:1.5}
+#tree.hidden{display:none}
+#ytHead{display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--bg2);border-bottom:1px solid var(--line);flex:none;flex-wrap:nowrap;overflow:hidden}
+#ytHead .ytlogo{background:#f03;color:#fff;border-radius:5px;padding:3px 7px;font-weight:800;font-size:11px;flex:none}
+#ytHead button{background:var(--bg3);border:1px solid var(--border);font-size:12px;padding:3px 8px;min-height:32px;min-width:32px;white-space:nowrap;flex:none}
+#ytHead button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#btnDevDojo{background:#7a1f1f;border:1px solid #a33;color:#fff;font-weight:700}
+#btnZoomPct{min-width:52px;font-variant-numeric:tabular-nums}
+#yt.narrow #ytHead{gap:3px;padding:4px}
+#yt.narrow #ytHead button{padding:3px 6px;font-size:11.5px;min-width:30px}
+#yt.narrow #btnZoomPct{min-width:44px}
+#yt.narrow .ytlogo,#yt.narrow #btnZoomMode{display:none}
+#ytStage{flex:1;position:relative;overflow:hidden;background:#000;min-height:0}
+#ytZoomWrap{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+#ytFrame{width:100%;height:100%;border:0;display:block;background:#000}
+#ytEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--text2);font-size:13.5px;line-height:1.6;background:#1e1f22}
+#ytZoomLayer{position:absolute;inset:0;display:none;touch-action:none;z-index:4;cursor:grab}
+#ytZoomLayer.on{display:block}
+#ytZoomLayer:active{cursor:grabbing}
+#ytLinkRow{display:flex;gap:4px;padding:4px 6px;background:var(--bg2);border-top:1px solid var(--line);flex:none;align-items:center}
+#ytLink{flex:1;min-width:0;background:#1e1f22;border:1px solid var(--border);border-radius:6px;color:var(--bright);padding:6px 9px;font-size:12.5px;min-height:34px}
+#ytLinkRow button{background:var(--accent2);color:#fff;padding:3px 12px;font-size:12.5px;min-height:34px;min-width:36px;flex:none}
+#ytLinkRow button.ghost{background:var(--bg3);border:1px solid var(--border);color:var(--bright);padding:3px 9px}
+#ytLinkRow button.ghost.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#ytFavs{position:absolute;left:8px;right:8px;bottom:48px;z-index:6;max-height:46%;overflow:auto;background:#232426;border:1px solid var(--border);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.65);padding:8px;display:none;font-size:13px}
+#ytFavs.open{display:block}
+#yt.tall #ytStage{flex:none}
+#yt.tall #ytFavs{position:static;display:block;flex:1;max-height:none;min-height:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:#1e1f22}
+#yt.tall #btnYTFavsToggle{display:none}
+#ytFavs .favHead{color:var(--bright);font-size:12px;font-weight:700;padding:2px 4px 6px}
+#ytFavs .favEmpty{color:var(--text2);font-size:12.5px;line-height:1.5;padding:2px 4px 4px}
+#ytFavs .fav{display:flex;align-items:center;gap:6px;padding:3px 0}
+#ytFavs .fav button:first-child{flex:1;text-align:left;padding:7px 9px;background:#2b2b2b;border:1px solid var(--border);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:38px}
+#ytSplit{position:absolute;left:-9px;top:0;bottom:0;width:18px;cursor:ew-resize;z-index:7;touch-action:none}
+#ytSplit::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#4a4d4f}
+#ytSplit:hover::after,#ytSplit:active::after{background:var(--accent);width:3px}
+#ytSplitBtns{position:absolute;left:2px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:4px}
+#ytSplitBtns button{width:30px;height:34px;min-width:30px;min-height:34px;padding:0;font-size:15px;color:#fff;background:rgba(30,31,34,.78);border:1px solid rgba(255,255,255,.28);border-radius:8px}
+#ytSplitBtns button:active{background:var(--accent)}
+#app.videonly #topbar,#app.videonly #tree,#app.videonly #center,#app.videonly #rail,#app.videonly #agent{display:none}
+#app.videonly #yt{flex:1;width:auto!important;max-width:none;max-height:none;border-left:0}
+#app.videonly #ytSplit,#app.videonly #ytSplitBtns{display:none}
+@media (orientation:portrait){
+  #ytSplit,#ytSplitBtns{display:none}
+  #yt{width:min(460px,100vw)!important;height:auto;bottom:auto}
+  #ytStage{flex:none;height:calc(min(460px,100vw)*9/16)}
+  #ytHead{gap:3px;padding:4px}
+  #ytHead button{padding:3px 6px;font-size:11.5px;min-width:30px}
+  #btnZoomPct{min-width:44px}
+  #app.videonly #yt{position:fixed;inset:0;width:auto!important;height:auto}
+  #app.videonly #ytStage{flex:1;height:auto}
+}
 
 /* entrada (stdin) */
 #stdinRow{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#232426;border-bottom:1px solid var(--line);flex:none}
@@ -126,21 +182,6 @@ input{font:inherit}
 #stdin{flex:1;min-width:0;background:#1e1f22;border:1px solid var(--border);border-radius:6px;color:var(--bright);padding:7px 10px;font-family:var(--mono);font-size:13px;min-height:36px}
 #stdinRow .hint{font-size:11px;color:var(--text2);white-space:nowrap}
 @media (max-width:760px){#stdinRow .hint{display:none}}
-/* youtube: player embutido, zoom, arrastar borda, só vídeo */
-#yt{position:relative}
-#ytSplit{position:absolute;left:-5px;top:0;bottom:0;width:12px;cursor:ew-resize;z-index:5;touch-action:none}
-#ytSplit::after{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:#4a4d4f}
-#ytStage{flex:1;position:relative;overflow:hidden;background:#000;min-height:170px}
-#ytZoomWrap{position:absolute;inset:0;transform-origin:0 0}
-#ytFrame{width:100%;height:100%;border:0;display:block;background:#000}
-#ytEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--text2);font-size:13.5px;line-height:1.6;background:#1e1f22}
-#ytZoomLayer{position:absolute;inset:0;display:none;touch-action:none;z-index:4}
-#ytZoomLayer.on{display:block}
-#ytHead button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-#btnDevDojo{background:#7a1f1f;border:1px solid #a33;color:#fff;font-weight:700}
-#app.videonly #topbar,#app.videonly #rotateHint,#app.videonly #tree,#app.videonly #center{display:none}
-#app.videonly #yt{flex:1;width:auto;max-width:none;max-height:none;border-left:0}
-@media (orientation:portrait){#ytSplit{display:none}}
 /* modais */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;z-index:50;padding:14px;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .overlay.open{display:flex}
@@ -158,24 +199,28 @@ input{font:inherit}
 .pick small{display:block;color:var(--text2);font-size:12px;margin-top:2px;font-family:var(--mono)}
 #toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#1e1f22;color:var(--bright);border:1px solid var(--border);border-radius:9px;padding:10px 16px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
-#rotateHint{display:none;flex:none;background:#3a2f1a;color:#f0d9a8;font-size:12.5px;padding:7px 12px;text-align:center;line-height:1.45}
 /* retrato: empilha, árvore vira gaveta */
 @media (orientation:portrait){
-  #rotateHint{display:block}
   #tree{position:fixed;top:0;left:0;bottom:0;z-index:40;width:250px;display:none;box-shadow:8px 0 30px rgba(0,0,0,.5)}
   #tree.open{display:flex}
-  #yt{width:100%;max-width:none;border-left:0;border-top:1px solid var(--line)}
-  #main{flex-direction:column}
-  #yt.open{max-height:42dvh}
-  #bottom{height:176px}
+  #saveState{display:none}
+  #projName{font-size:13px}
+  #rail{width:56px;padding:6px 4px}
+  .railBtn{min-height:48px;font-size:10.5px}
+  #agent{position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(430px,94vw);max-width:none;max-height:none;box-shadow:-8px 0 30px rgba(0,0,0,.5)}
+  #yt{position:fixed;top:0;right:0;z-index:45;max-width:none;box-shadow:-8px 0 30px rgba(0,0,0,.5)}
+  #bottom{height:190px}
   #editorWrap{min-height:64px}
 }
 @media (orientation:landscape) and (max-height:500px){
-  #bottom{height:142px}
+  #bottom{height:128px}
   #editorWrap{min-height:52px}
-  #crumb{display:none}
+  #crumb{padding:2px 12px;font-size:11.5px}
   #hl,#code{font-size:13px}
   #gutterInner{font-size:13px}
+  .railBtn{min-height:42px;padding:5px 2px}
+  .railBtn .ric{font-size:15px}
+  #tree{width:196px}
 }
 
 /* ===== agente (ajuda local) + plano + prévia ===== */
@@ -213,11 +258,7 @@ input{font:inherit}
 .planStep b{color:var(--bright)}
 .planStep p{margin:4px 0 0}
 #previewFrame{width:100%;height:52dvh;border:1px solid var(--border);border-radius:8px;background:#fff}
-@media (orientation:portrait){
-  #agent{width:100%;max-width:none;border-left:0;border-top:1px solid var(--line)}
-  #agent.open{max-height:52dvh}
-  #app.videonly #agent{display:none}
-}
+
 </style>
 </head>
 <body>
@@ -225,22 +266,17 @@ input{font:inherit}
   <div id="topbar">
     <button class="tbtn" id="btnTree" title="Projeto">☰</button>
     <span id="projName"><span class="ij">IJ</span> meu-projeto-java</span>
-    <button class="tbtn" id="btnRun" title="Executar (Run)">▶ Run</button>
     <button class="tbtn" id="btnSearch" title="Buscar arquivo">🔍 <span>Buscar</span></button>
-    <button class="tbtn" id="btnYT" title="YouTube / aulas">▶ <span>YouTube</span></button>
-    <button class="tbtn" id="btnPlano" title="Meu plano">🎓 <span>Meu plano</span></button>
-    <button class="tbtn" id="btnAgent" title="Sessões do agente (ajuda local)">🤖 <span>Agente</span></button>
     <span class="spacer"></span>
     <span id="saveState">salvo no aparelho ✓</span>
-    <button class="tbtn" id="btnFull" title="Tela cheia">⛶ <span>Tela cheia</span></button>
     <button class="tbtn" id="btnHelp" title="Como instalar / ajuda">?</button>
   </div>
-  <div id="rotateHint">📱 Deita o celular (com a <b>rotação automática</b> ligada) pra usar igual IDE de computador: projeto na esquerda, código no meio, aula do lado.</div>
   <div id="main">
     <aside id="tree">
       <div id="treeHead">Projeto
         <span class="spacer"></span>
         <button id="btnNewClass2" title="Nova classe Java">＋</button>
+        <button id="btnRefreshTree" title="Atualizar árvore">⟳</button>
         <button id="btnCloseTree" title="Fechar">✕</button>
       </div>
       <div id="treeBody"></div>
@@ -255,6 +291,8 @@ input{font:inherit}
         <button id="btnTemplates">Templates</button>
         <button id="btnComment">Comentar</button>
         <button id="btnDup">Duplicar linha</button>
+        <button id="btnRename">Renomear…</button>
+        <button id="btnImports">Organizar imports</button>
         <button id="btnDownload">Baixar arquivo</button>
         <button id="btnCopy">Copiar código</button>
         <button id="btnDeleteFile">Apagar arquivo</button>
@@ -268,7 +306,8 @@ input{font:inherit}
       </div>
       <div id="bottom">
         <div id="bottomTabs">
-          <button class="btab active" id="tabConsole">Console</button>
+          <button class="btab active" id="tabConsole">▶ Run</button>
+          <button class="btab" id="tabTerminal">Terminal</button>
           <button class="btab" id="tabProblems">Problems<span class="badge ok" id="probBadge">0</span></button>
           <span class="spacer"></span>
           <button class="btab" id="btnClearConsole">Limpar</button>
@@ -276,35 +315,43 @@ input{font:inherit}
         </div>
         <div id="stdinRow"><label for="stdin">Entrada</label><input id="stdin" type="text" placeholder="O que o programa vai ler (Scanner)… ex.: Raylan\n22" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hint">\n = Enter</span></div>
         <div id="console"></div>
+        <div id="terminal">
+          <div id="termOut"></div>
+          <form id="termForm"><span>raylan@meu-projeto-java:~$</span><input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal"></form>
+        </div>
         <div id="problems"></div>
       </div>
     </section>
     <aside id="yt">
-      <div id="ytSplit" title="Arrasta pra ajustar o tamanho do vídeo"></div>
+      <div id="ytSplit" title="Arrasta pra ajustar a divisão vídeo/código (clique duplo volta ao tamanho ideal)"></div>
       <div id="ytHead">
-        <span class="ytlogo">▶</span><b>YouTube — aulas</b>
+        <span class="ytlogo">▶</span>
         <button id="btnDevDojo" title="Playlist DevDojo: Lógica de Programação">DevDojo</button>
         <span class="spacer"></span>
-        <button id="btnZoomOut" title="Diminuir zoom">−</button>
-        <button id="btnZoomPct" title="Voltar ao tamanho normal">100%</button>
-        <button id="btnZoomIn" title="Aumentar zoom">+</button>
-        <button id="btnZoomMode" title="Ampliar com pinça e arrastar">Zoom</button>
-        <button id="btnOnlyVideo" title="Vídeo ocupando a tela toda">Só vídeo</button>
+        <button id="btnZoomOut" title="Diminuir zoom do vídeo">−</button>
+        <button id="btnZoomPct" title="Voltar ao tamanho normal (100%)">100%</button>
+        <button id="btnZoomIn" title="Aumentar zoom do vídeo">+</button>
+        <button id="btnZoomMode" title="Zoom ligado: pinça ou roda do mouse amplia, arrastar move. Desligado: controles do YouTube normais">Zoom</button>
+        <button id="btnOnlyVideo" title="Aula ocupando a tela toda">Só vídeo</button>
         <button id="btnCloseYT" title="Fechar">✕</button>
       </div>
       <div id="ytStage">
         <div id="ytZoomWrap">
           <iframe id="ytFrame" title="Aula do YouTube" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <div id="ytEmpty">Toca em <b>&nbsp;DevDojo&nbsp;</b> pra abrir a playlist das aulas, ou cola o link de um vídeo aqui embaixo e toca <b>&nbsp;Tocar&nbsp;</b>.</div>
+          <div id="ytEmpty">Carregando a aula…</div>
         </div>
         <div id="ytZoomLayer"></div>
+        <div id="ytSplitBtns">
+          <button id="btnSplitMinus" title="Diminuir o vídeo (mais código)">−</button>
+          <button id="btnSplitPlus" title="Aumentar o vídeo (menos código)">+</button>
+        </div>
       </div>
       <div id="ytLinkRow">
         <input id="ytLink" type="url" placeholder="Cola o link de um vídeo ou playlist…" autocomplete="off">
         <button id="btnYTGo">Tocar</button>
-        <button id="btnYTFav" title="Salvar favorito" style="background:var(--bg3);border:1px solid var(--border)">★</button>
+        <button id="btnYTFav" class="ghost" title="Favoritar a aula atual">★</button>
+        <button id="btnYTFavsToggle" class="ghost" title="Favoritos">☰</button>
       </div>
-      <div id="ytMsg">A aula toca aqui do lado do código. Arrasta a borda esquerda do vídeo pra ajustar o tamanho; −/+ ou o modo Zoom ampliam até 300%.</div>
       <div id="ytFavs"></div>
     </aside>
     <aside id="agent">
@@ -329,6 +376,16 @@ input{font:inherit}
         <button type="submit">Enviar</button>
       </form>
     </aside>
+    <nav id="rail" aria-label="Ações">
+      <button class="railBtn" id="btnRun" title="Executar (Run)"><span class="ric">▶</span><span>Run</span></button>
+      <button class="railBtn" id="btnDebug" title="Debug: conferir o código antes de rodar"><span class="ric">🐞</span><span>Debug</span></button>
+      <button class="railBtn" id="btnStop" title="Parar a execução" disabled><span class="ric">■</span><span>Stop</span></button>
+      <button class="railBtn" id="btnAgent" title="Sessões do agente (ajuda local)"><span class="ric">✦</span><span>Agente</span></button>
+      <button class="railBtn" id="btnYT" title="YouTube / aulas"><span class="ric">▶</span><span>YouTube</span></button>
+      <button class="railBtn" id="btnPlano" title="Meu plano"><span class="ric">🎓</span><span>Meu plano</span></button>
+      <span class="railSpacer"></span>
+      <button class="railBtn" id="btnFull" title="Tela cheia (deita o celular)"><span class="ric">⛶</span><span>Tela cheia</span></button>
+    </nav>
   </div>
 </div>
 
@@ -343,7 +400,7 @@ input{font:inherit}
       <li>Toca em <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b> (o que aparecer).</li>
       <li>Depois abre pelo <b>ícone novo</b> na tela inicial, liga a <b>rotação automática</b> e deita o celular.</li>
     </ol>
-    <p class="note">✅ Nesta <b>versão web</b> tá quase tudo igual ao editor do Muse: pastas <b>Faculdade ADS</b> e <b>Vaga Flex</b>, tela <b>Meu plano</b>, <b>Run de verdade</b> (Java, Python, C e C# num servidor gratuito; SQL, JavaScript e HTML aqui no aparelho), <b>ajuda local</b> no botão Agente, arquivos <b>salvos neste aparelho</b> e a aula do YouTube do lado do código. É uma <b>cópia separada</b> do editor do Muse: o que você escrever aqui não aparece lá, e vice-versa. Mouse e teclado físicos funcionam normal deitado — <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda.</p>
+    <p class="note">✅ Nesta <b>versão web</b> tá quase tudo igual ao editor do Muse: pastas <b>Faculdade ADS</b> e <b>Vaga Flex</b>, tela <b>Meu plano</b>, <b>Run de verdade</b> (Java, Python, C e C# num servidor gratuito; SQL, JavaScript e HTML aqui no aparelho), <b>ajuda local</b> no botão Agente, arquivos <b>salvos neste aparelho</b>, lateral com <b>Run/Debug/Stop/Agente</b> igual à daqui e a aula do YouTube do lado do código. É uma <b>cópia separada</b> do editor do Muse: o que você escrever aqui não aparece lá, e vice-versa. Mouse e teclado físicos funcionam normal deitado — <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda.</p>
     <div class="row">
       <button class="primary" id="btnWelcomeOk">Começar a programar</button>
     </div>
@@ -900,6 +957,71 @@ $("btnDup").addEventListener("click",function(){
   codeEl.selectionStart=codeEl.selectionEnd=le+1+line.length;
   codeEl.focus();syncFromEditor();renderCode();saveSoon();
 });
+$("btnRename").addEventListener("click",function(){
+  syncFromEditor();
+  var f=fileByPath(state.active);if(!f)return;
+  var dir=f.path.split("/").slice(0,-1).join("/");
+  openModal("<h2>Renomear arquivo</h2>"+
+    "<p>Novo nome pra <b>"+esc(f.path)+"</b>"+(dir?" (continua na pasta <b>"+esc(dir)+"</b>)":"")+". Num .java, a classe <code>public</code> troca junto.</p>"+
+    '<input type="text" id="rnName" value="'+esc(baseName(f.path))+'" autocomplete="off">'
+    +'<div class="row"><button id="rnCancel">Cancelar</button><button class="primary" id="rnOk">Renomear</button></div>');
+  var input=$("rnName");input.focus();input.select();
+  function doRename(){
+    var name=input.value.trim();
+    if(!/^[A-Za-z0-9_][A-Za-z0-9_.-]*\.[A-Za-z0-9]+$/.test(name)){toast("Nome inválido: usa letras/números e a extensão, ex.: Entrada.java");input.focus();return}
+    var newPath=dir?dir+"/"+name:name;
+    if(newPath===f.path){closeModal();return}
+    if(fileByPath(newPath)){toast("Já existe "+newPath);return}
+    var oldPath=f.path;
+    if(/\.java$/.test(name)){
+      var cls=name.replace(/\.java$/,"");
+      f.code=f.code.replace(/public\s+class\s+\w+/,"public class "+cls);
+    }
+    f.path=newPath;
+    state.open=state.open.map(function(x){return x===oldPath?newPath:x});
+    if(state.active===oldPath)state.active=newPath;
+    closeModal();renderTree();renderTabs();loadIntoEditor();saveSoon();
+    toast("Renomeado pra "+name+" ✓");
+  }
+  $("rnOk").addEventListener("click",doRename);
+  $("rnCancel").addEventListener("click",closeModal);
+  input.addEventListener("keydown",function(e){if(e.key==="Enter")doRename()});
+});
+$("btnImports").addEventListener("click",function(){
+  var f=fileByPath(state.active);if(!f)return;
+  var lang=langOf(f.path);
+  if(lang!=="java"&&lang!=="python"){toast("Organizar imports é pro Java e Python aqui.");return}
+  var lines=codeEl.value.split("\n");
+  var isImport=function(l){return lang==="java"?/^\s*import\s+[\w.*]+;\s*$/.test(l):/^\s*(import|from)\s+\S+/.test(l)};
+  var imports=[],rest=[],insertAt=-1;
+  lines.forEach(function(l,i){
+    if(isImport(l)){var t=l.trim();if(imports.indexOf(t)<0)imports.push(t);if(insertAt<0)insertAt=rest.length}
+    else rest.push(l);
+  });
+  var added=[];
+  if(lang==="java"){
+    var need={Scanner:"java.util.Scanner",ArrayList:"java.util.ArrayList",List:"java.util.List",
+      Map:"java.util.Map",HashMap:"java.util.HashMap",Arrays:"java.util.Arrays",
+      Random:"java.util.Random",Locale:"java.util.Locale",Objects:"java.util.Objects"};
+    var body=rest.join("\n");
+    Object.keys(need).forEach(function(k){
+      var imp="import "+need[k]+";";
+      if(new RegExp("\\b"+k+"\\b").test(body)&&imports.indexOf(imp)<0&&imports.indexOf("import java.util.*;")<0){
+        imports.push(imp);added.push(need[k]);
+      }
+    });
+  }
+  if(!imports.length){toast("Nenhum import pra organizar neste arquivo.");return}
+  imports.sort();
+  if(insertAt<0){
+    insertAt=0;
+    while(insertAt<rest.length&&/^\s*(package\s|\/\/|#|$)/.test(rest[insertAt]))insertAt++;
+  }
+  var out=rest.slice(0,insertAt).concat(imports,rest.slice(insertAt));
+  codeEl.value=out.join("\n");
+  syncFromEditor();renderCode();renderProblems();saveSoon();
+  toast(added.length?"Imports organizados ✓ Adicionei: "+added.join(", "):"Imports organizados ✓");
+});
 $("btnDeleteFile").addEventListener("click",function(){
   var p=state.active;
   openModal("<h2>Apagar arquivo?</h2><p>Apagar <b>"+esc(p)+"</b> do aparelho? Não tem desfazer.</p>"+
@@ -997,26 +1119,80 @@ function conLine(text,cls){con('<span class="'+(cls||"")+'">'+esc(text)+"</span>
 function showBottom(which){
   $("bottom").classList.remove("closed");
   $("tabConsole").classList.toggle("active",which==="console");
+  $("tabTerminal").classList.toggle("active",which==="terminal");
   $("tabProblems").classList.toggle("active",which==="problems");
   consoleEl.style.display=which==="console"?"block":"none";
+  $("terminal").style.display=which==="terminal"?"flex":"none";
   $("problems").style.display=which==="problems"?"block":"none";
+  $("stdinRow").style.display=which==="console"?"flex":"none";
+  if(which==="terminal")setTimeout(function(){$("termInput").focus()},60);
 }
 $("tabConsole").addEventListener("click",function(){showBottom("console")});
+$("tabTerminal").addEventListener("click",function(){showBottom("terminal")});
 $("tabProblems").addEventListener("click",function(){showBottom("problems");renderProblems()});
-$("btnClearConsole").addEventListener("click",function(){consoleEl.innerHTML=""});
+$("btnClearConsole").addEventListener("click",function(){
+  if($("tabTerminal").classList.contains("active"))$("termOut").innerHTML="";
+  else consoleEl.innerHTML="";
+});
+/* Terminal local: comandos sobre os arquivos salvos no aparelho */
+function termLine(text,cls){
+  var o=$("termOut");
+  o.innerHTML+='<span class="'+(cls||"")+'">'+esc(text)+"</span>\n";
+  o.scrollTop=o.scrollHeight;
+}
+termLine("Terminal do meu-projeto-java — digita help pra ver os comandos.","dim");
+$("termForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var raw=$("termInput").value.trim();
+  $("termInput").value="";
+  termLine("raylan@meu-projeto-java:~$ "+raw,"cmd");
+  if(!raw)return;
+  var parts=raw.split(/\s+/),cmd=parts[0].toLowerCase(),arg=parts.slice(1).join(" ");
+  syncFromEditor();
+  if(cmd==="help"){
+    termLine("help            esta lista");
+    termLine("ls [pasta]      lista os arquivos (ex.: ls src)");
+    termLine("cat <arquivo>   mostra o conteúdo (ex.: cat Main.java)");
+    termLine("open <arquivo>  abre no editor (ex.: open Variaveis)");
+    termLine("run             executa o arquivo aberto");
+    termLine("pwd · echo · date · whoami · clear");
+  }else if(cmd==="ls"){
+    var hits=state.files.filter(function(f){return !arg||f.path.indexOf(arg)===0});
+    if(!hits.length)termLine("nenhum arquivo em "+arg);
+    hits.forEach(function(f){termLine(f.path)});
+  }else if(cmd==="cat"||cmd==="open"){
+    var q=arg.toLowerCase();
+    var f=state.files.filter(function(x){return x.path.toLowerCase()===q||baseName(x.path).toLowerCase()===q})[0]
+      ||state.files.filter(function(x){return x.path.toLowerCase().indexOf(q)>=0})[0];
+    if(!arg||!f)termLine(cmd+": arquivo não achado — tenta ls pra ver os nomes");
+    else if(cmd==="cat"){termLine("== "+f.path+" ==","dim");termLine(f.code.replace(/\n$/,""))}
+    else{openFile(f.path);termLine("abrindo "+f.path+" ✓")}
+  }else if(cmd==="run"){showBottom("console");runCode()}
+  else if(cmd==="pwd")termLine("/home/raylan/meu-projeto-java");
+  else if(cmd==="echo")termLine(arg);
+  else if(cmd==="date")termLine(new Date().toLocaleString("pt-BR"));
+  else if(cmd==="whoami")termLine("raylan");
+  else if(cmd==="clear")$("termOut").innerHTML="";
+  else termLine(cmd+": comando não conhecido — digita help");
+});
 $("btnHideBottom").addEventListener("click",function(){$("bottom").classList.add("closed")});
 
 /* ============ Run de verdade (Wandbox) ============ */
 var COMPILERS={java:"openjdk-jdk-21+35",python:"cpython-3.12.16",c:"gcc-13.2.0-c",csharp:"mono-6.12.0.199"};
 var LANG_NAMES={java:"Java",python:"Python",js:"JavaScript",c:"C",csharp:"C#",sql:"SQL",html:"HTML",css:"CSS",md:"texto"};
 var running=false;
+var runCtrl=null,runStopped=false;
 var lastConsoleError="";
+function setRunning(on){
+  running=on;
+  $("btnStop").disabled=!on;
+}
 function stdinValue(){
   var v=$("stdin").value;
   if(!v)return "";
   return v.replace(/\\n/g,"\n").replace(/\\t/g,"\t")+"\n";
 }
-function runDone(btn){running=false;btn.disabled=false;btn.textContent="▶ Run"}
+function runDone(btn){setRunning(false);runCtrl=null;btn.disabled=false;btn.innerHTML='<span class="ric">▶</span><span>Run</span>'}
 function runCode(){
   if(running)return;
   syncFromEditor();save();
@@ -1045,7 +1221,7 @@ function runCode(){
     conLine("Dica: este código lê entrada (Scanner). Escreve os valores no campo Entrada aqui em cima — ex.: Raylan\\n22 — e roda de novo se der erro.","dim");
   }
   conLine("Executando no servidor… (precisa de internet)","dim");
-  running=true;btn.disabled=true;btn.textContent="⏳ Rodando…";
+  setRunning(true);runStopped=false;btn.disabled=true;btn.innerHTML='<span class="ric">⏳</span><span>Rodando</span>';
   var code=f.code;
   var body={compiler:COMPILERS[lang],stdin:stdinValue()};
   if(lang==="java"){
@@ -1062,6 +1238,7 @@ function runCode(){
   }
   body.code=code;
   var ctrl=("AbortController" in window)?new AbortController():null;
+  runCtrl=ctrl;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},60000):null;
   fetch("https://wandbox.org/api/compile.json",{
     method:"POST",
@@ -1089,8 +1266,13 @@ function runCode(){
     if(timer)clearTimeout(timer);
     consoleEl.innerHTML="";
     conLine("▶ Run "+baseName(f.path),"cmd");
-    conLine("Não consegui falar com o servidor de execução (Wandbox). Confere sua internet e tenta de novo — seu código continua salvo no aparelho.","err");
-    lastConsoleError="sem conexão com o servidor de execução";
+    if(runStopped){
+      conLine("■ Parado por você (Stop).","err");
+      conLine("Process finished with exit code 130","err");
+    }else{
+      conLine("Não consegui falar com o servidor de execução (Wandbox). Confere sua internet e tenta de novo — seu código continua salvo no aparelho.","err");
+      lastConsoleError="sem conexão com o servidor de execução";
+    }
   }).then(function(){runDone(btn)});
 }
 /* JavaScript roda aqui no aparelho, numa página isolada (iframe);
@@ -1103,14 +1285,18 @@ window.addEventListener("message",function(e){
   else if(d.type==="done"){
     if(!d.logs)conLine("(sem saída — usa console.log(...) pra mostrar algo)","dim");
     conLine("Process finished with exit code 0","ok");
+    runDone($("btnRun"));
   }else if(d.type==="error"){
     lastConsoleError=d.text;
     conLine("Erro: "+d.text,"err");
     if(/fetch|network|failed/i.test(d.text))conLine("Parece erro de rede: esse exemplo busca dados na internet — confere a conexão.","dim");
     conLine("Process finished with exit code 1","err");
+    runDone($("btnRun"));
   }
 });
 function runJSLocal(f){
+  setRunning(true);runStopped=false;
+  var btn=$("btnRun");btn.disabled=true;btn.innerHTML='<span class="ric">⏳</span><span>Rodando</span>';
   conLine("▶ Run "+baseName(f.path)+" (JavaScript, no aparelho)","cmd");
   jsRunSeq++;
   var seq=jsRunSeq;
@@ -1154,8 +1340,9 @@ function loadSQL(){
 function runSQL(f,btn){
   conLine("▶ Run "+baseName(f.path)+" (SQL — SQLite no aparelho)","cmd");
   conLine("Carregando o banco… (só na primeira vez precisa de internet)","dim");
-  running=true;btn.disabled=true;btn.textContent="⏳ Rodando…";
+  setRunning(true);runStopped=false;btn.disabled=true;btn.innerHTML='<span class="ric">⏳</span><span>Rodando</span>';
   loadSQL().then(function(SQL){
+    if(runStopped){conLine("■ Parado por você (Stop).","err");return}
     var db=new SQL.Database();
     var sql=f.code.split("\n").filter(function(l){return !/^\s*\./.test(l)}).join("\n");
     var results=db.exec(sql);
@@ -1215,6 +1402,43 @@ function runHTMLPreview(f){
   conLine("Prévia aberta ✓","ok");
 }
 $("btnRun").addEventListener("click",runCode);
+$("btnStop").addEventListener("click",function(){
+  if(!running)return;
+  runStopped=true;
+  if(runCtrl)try{runCtrl.abort()}catch(e){}
+  var fr=$("jsRunner");if(fr)fr.remove();
+  jsRunSeq++;
+  if(!runCtrl){conLine("■ Parado por você (Stop).","err");runDone($("btnRun"))}
+});
+/* Debug local: confere Problems, mostra variáveis e o ponto de parada
+   na linha do cursor, antes de você apertar Run */
+$("btnDebug").addEventListener("click",function(){
+  syncFromEditor();
+  var f=fileByPath(state.active);if(!f)return;
+  var probs=analyze();
+  var errs=probs.filter(function(x){return x.sev==="err"});
+  showBottom("console");
+  consoleEl.innerHTML="";lastConsoleError="";
+  conLine("🐞 Debug — "+baseName(f.path),"cmd");
+  var lines=codeEl.value.split("\n");
+  var cur=curLineIndex();
+  conLine("Ponto de parada na linha "+(cur+1)+": "+(lines[cur]||"").trim(),"dim");
+  var vars=[],re=/\b(?:int|double|float|long|boolean|char|String|var)\s+(\w+)\s*=\s*([^;]+);/g,m;
+  while((m=re.exec(codeEl.value)))vars.push(m[1]+" = "+m[2].trim());
+  if(vars.length){
+    conLine("Variáveis com valor no código:","dim");
+    vars.slice(0,12).forEach(function(v){conLine("  "+v)});
+  }
+  if(errs.length){
+    errs.forEach(function(x){conLine("✕ Linha "+x.line+": "+x.msg,"err")});
+    conLine("Corrige esses pontos (aba Problems explica cada um) e roda de novo.","dim");
+  }else{
+    conLine("✓ Nenhum erro achado na conferência.","ok");
+    var warns=probs.filter(function(x){return x.sev==="warn"});
+    warns.forEach(function(x){conLine("! "+x.msg,"dim")});
+    conLine("Aperta ▶ Run na lateral pra executar de verdade.","dim");
+  }
+});
 /* atalhos do teclado físico */
 document.addEventListener("keydown",function(e){
   if((e.ctrlKey||e.metaKey)&&!e.altKey){
@@ -1252,10 +1476,13 @@ $("btnCopy").addEventListener("click",function(){
   }else fallback();
 });
 
-/* ============ YouTube embutido (player oficial + zoom) ============ */
+/* ============ YouTube: vídeo grande 16:9 + zoom + divisão ajustável ============ */
 var DEVDOJO_URL="https://www.youtube.com/playlist?list=PL62G310vn6nH-uBTKREcUWDkOi2Q9n4OZ";
 var currentYT={label:"DevDojo — Lógica de Programação (playlist)",url:DEVDOJO_URL};
-function ytEmbed(url){
+var zoom={z:1,tx:0,ty:0};
+var ytBox={w:0,h:0,left:0,top:0};
+var ytUserWidth=0, ytHidTree=false;
+function ytEmbed(url,autoplay){
   var u;
   try{u=new URL(url)}catch(e){return null}
   var host=u.hostname.replace(/^(www\.|m\.)/,"");
@@ -1268,14 +1495,15 @@ function ytEmbed(url){
     var m=u.pathname.match(/^\/(shorts|live|embed|v)\/([\w-]{6,})/);
     if(m)id=m[2];
   }
+  var tail="rel=0&playsinline=1"+(autoplay?"&autoplay=1":"");
   if(id&&/^[\w-]{6,}$/.test(id)){
-    return "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&playsinline=1"+(list?"&list="+encodeURIComponent(list):"");
+    return "https://www.youtube-nocookie.com/embed/"+id+"?"+tail+(list?"&list="+encodeURIComponent(list):"");
   }
-  if(list)return "https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(list)+"&rel=0&playsinline=1";
+  if(list)return "https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(list)+"&"+tail;
   return null;
 }
-function playYT(url,label){
-  var embed=ytEmbed(url);
+function playYT(url,label,autoplay){
+  var embed=ytEmbed(url,autoplay);
   if(!embed){toast("Link não reconhecido. Cola um link do YouTube (vídeo ou playlist).");return false}
   currentYT={label:label||url,url:url};
   $("ytFrame").src=embed;
@@ -1283,37 +1511,196 @@ function playYT(url,label){
   resetZoom();
   return true;
 }
+/* encaixa o player no maior retângulo 16:9 do painel: sem faixa estreita, sem preto dentro do player */
+function fitYT(){
+  var stage=$("ytStage"),yt=$("yt"),W=stage.clientWidth;
+  if(!W||!yt.clientHeight)return;
+  var availH=yt.clientHeight-$("ytHead").offsetHeight-$("ytLinkRow").offsetHeight;
+  if(availH<60)return;
+  var w=Math.min(W,availH*16/9),h=w*9/16;
+  var tall=availH-h>110&&!$("app").classList.contains("videonly")&&window.innerWidth>=window.innerHeight;
+  yt.classList.toggle("tall",tall);
+  yt.classList.toggle("narrow",W<380);
+  var stageH=tall?Math.round(h):availH;
+  if(Math.abs(stage.clientHeight-stageH)>1)stage.style.height=stageH+"px";
+  var H=stageH;
+  ytBox={w:w,h:h,left:(W-w)/2,top:tall?0:(H-h)/2};
+  var wrap=$("ytZoomWrap");
+  wrap.style.width=w+"px";wrap.style.height=h+"px";
+  wrap.style.left=ytBox.left+"px";wrap.style.top=ytBox.top+"px";
+  applyZoom();
+}
+function applyZoom(){
+  var stage=$("ytStage"),W=stage.clientWidth,H=stage.clientHeight;
+  if(!W||!ytBox.w)return;
+  zoom.z=Math.min(3,Math.max(1,zoom.z));
+  var lowX=Math.min(0,W-ytBox.left-ytBox.w*zoom.z),highX=Math.max(0,-ytBox.left);
+  var lowY=Math.min(0,H-ytBox.top-ytBox.h*zoom.z),highY=Math.max(0,-ytBox.top);
+  if(zoom.z<=1){zoom.tx=0;zoom.ty=0}
+  else{
+    zoom.tx=Math.min(highX,Math.max(lowX,zoom.tx));
+    zoom.ty=Math.min(highY,Math.max(lowY,zoom.ty));
+  }
+  $("ytZoomWrap").style.transform="translate("+zoom.tx+"px,"+zoom.ty+"px) scale("+zoom.z+")";
+  $("btnZoomPct").textContent=Math.round(zoom.z*100)+"%";
+}
+function setZoomMode(on,silent){
+  $("ytZoomLayer").classList.toggle("on",on);
+  $("btnZoomMode").classList.toggle("on",on);
+  if(!silent)toast(on?"Zoom ligado: pinça ou roda do mouse amplia, arrasta pra mover. Toca Zoom de novo pra controlar o vídeo.":"Zoom desligado — controles do YouTube normais.");
+}
+function setZoom(z,cx,cy){
+  var stage=$("ytStage");
+  if(cx==null){cx=stage.clientWidth/2;cy=stage.clientHeight/2}
+  var old=zoom.z;z=Math.min(3,Math.max(1,z));
+  zoom.tx=cx-ytBox.left-(cx-ytBox.left-zoom.tx)*(z/old);
+  zoom.ty=cy-ytBox.top-(cy-ytBox.top-zoom.ty)*(z/old);
+  zoom.z=z;applyZoom();
+  if(z>1&&!$("ytZoomLayer").classList.contains("on"))setZoomMode(true,true);
+  if(z<=1&&$("ytZoomLayer").classList.contains("on"))setZoomMode(false,true);
+}
+function resetZoom(){zoom={z:1,tx:0,ty:0};applyZoom();setZoomMode(false,true)}
+$("btnZoomIn").addEventListener("click",function(){setZoom(zoom.z+0.25)});
+$("btnZoomOut").addEventListener("click",function(){setZoom(zoom.z-0.25)});
+$("btnZoomPct").addEventListener("click",resetZoom);
+$("btnZoomMode").addEventListener("click",function(){
+  setZoomMode(!$("ytZoomLayer").classList.contains("on"));
+});
+/* pinça + arrastar + roda do mouse + clique duplo, só com o Zoom ligado */
+(function(){
+  var layer=$("ytZoomLayer"),pts={},pinch=null,last=null;
+  function stagePt(e){var r=$("ytStage").getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  layer.addEventListener("pointerdown",function(e){
+    try{layer.setPointerCapture(e.pointerId)}catch(err){}
+    pts[e.pointerId]=stagePt(e);
+    var ids=Object.keys(pts);
+    if(ids.length===2){
+      var a=pts[ids[0]],b=pts[ids[1]];
+      pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom.z,tx:zoom.tx,ty:zoom.ty,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
+      last=null;
+    }else last=pts[e.pointerId];
+  });
+  layer.addEventListener("pointermove",function(e){
+    if(!pts[e.pointerId])return;
+    pts[e.pointerId]=stagePt(e);
+    var ids=Object.keys(pts);
+    if(ids.length===2&&pinch&&pinch.d>0){
+      var a=pts[ids[0]],b=pts[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      var z=Math.min(3,Math.max(1,pinch.z*d/pinch.d));
+      zoom.tx=mx-ytBox.left-(pinch.mx-ytBox.left-pinch.tx)*(z/pinch.z);
+      zoom.ty=my-ytBox.top-(pinch.my-ytBox.top-pinch.ty)*(z/pinch.z);
+      zoom.z=z;applyZoom();
+    }else if(last){
+      var p=pts[e.pointerId];
+      zoom.tx+=p.x-last.x;zoom.ty+=p.y-last.y;last=p;applyZoom();
+    }
+  });
+  function up(e){delete pts[e.pointerId];last=null;pinch=null;
+    if(zoom.z<=1)setZoomMode(false,true)}
+  layer.addEventListener("pointerup",up);
+  layer.addEventListener("pointercancel",up);
+  layer.addEventListener("wheel",function(e){
+    e.preventDefault();
+    var p=stagePt(e);
+    setZoom(zoom.z+(e.deltaY<0?0.2:-0.2),p.x,p.y);
+  },{passive:false});
+  layer.addEventListener("dblclick",function(e){
+    var p=stagePt(e);
+    if(zoom.z>1.05)resetZoom();else setZoom(2,p.x,p.y);
+  });
+})();
+/* divisão vídeo/código: largura ideal, arrastar a borda, botões −/+ */
+function ytMaxWidth(){
+  var rail=$("rail").clientWidth||66;
+  var treeW=($("tree").classList.contains("hidden")||window.innerWidth<window.innerHeight)?0:$("tree").clientWidth;
+  return Math.max(300,window.innerWidth-rail-treeW-280);
+}
+function setYTWidth(w,user){
+  w=Math.min(ytMaxWidth(),Math.max(300,w));
+  var yt=$("yt");yt.style.width=w+"px";yt.style.maxWidth="none";
+  if(user)ytUserWidth=w;
+  fitYT();
+  return w;
+}
+function defaultYTWidth(){
+  var availH=$("main").clientHeight-82; /* faixa de cima + faixa do link */
+  var ideal=availH*16/9;
+  return Math.min(ideal,window.innerWidth*0.54,700,ytMaxWidth());
+}
+(function(){
+  var split=$("ytSplit"),drag=null;
+  split.addEventListener("pointerdown",function(e){
+    if(window.innerWidth<window.innerHeight)return;
+    drag={x:e.clientX,w:$("yt").clientWidth};
+    try{split.setPointerCapture(e.pointerId)}catch(err){}
+    e.preventDefault();
+  });
+  split.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    setYTWidth(drag.w+(drag.x-e.clientX),true);
+  });
+  split.addEventListener("pointerup",function(){drag=null});
+  split.addEventListener("pointercancel",function(){drag=null});
+  split.addEventListener("dblclick",function(){ytUserWidth=0;setYTWidth(defaultYTWidth(),false)});
+})();
+$("btnSplitPlus").addEventListener("click",function(){setYTWidth($("yt").clientWidth+56,true)});
+$("btnSplitMinus").addEventListener("click",function(){setYTWidth($("yt").clientWidth-56,true)});
 function renderFavs(){
-  $("ytFavs").innerHTML=state.ytFavs.length?"<b style='color:var(--bright);font-size:12px'>Favoritos</b>"+state.ytFavs.map(function(f,i){
+  $("ytFavs").innerHTML='<div class="favHead">Favoritos</div>'+(state.ytFavs.length?state.ytFavs.map(function(f,i){
     return '<div class="fav"><button data-fav="'+i+'">▶ '+esc(f.label)+'</button><button data-delfav="'+i+'" title="Remover">✕</button></div>';
-  }).join(""):"";
+  }).join(""):'<div class="favEmpty">Nenhum favorito ainda. Toca ★ pra salvar a aula que tá aberta.</div>');
   Array.prototype.forEach.call($("ytFavs").querySelectorAll("[data-fav]"),function(el){
-    el.addEventListener("click",function(){var f=state.ytFavs[+el.getAttribute("data-fav")];playYT(f.url,f.label)});
+    el.addEventListener("click",function(){
+      var f=state.ytFavs[+el.getAttribute("data-fav")];
+      if(playYT(f.url,f.label,true))toggleFavs(false);
+    });
   });
   Array.prototype.forEach.call($("ytFavs").querySelectorAll("[data-delfav]"),function(el){
     el.addEventListener("click",function(){state.ytFavs.splice(+el.getAttribute("data-delfav"),1);renderFavs();saveSoon()});
   });
 }
-$("btnYT").addEventListener("click",function(){
-  var yt=$("yt");
-  yt.classList.toggle("open");
-  if(yt.classList.contains("open")&&!$("ytFrame").getAttribute("src")){
-    playYT(DEVDOJO_URL,"DevDojo — Lógica de Programação (playlist)");
-  }
-  setTimeout(applyZoom,60);
-});
-$("btnCloseYT").addEventListener("click",function(){
-  $("yt").classList.remove("open");
+function toggleFavs(force){
+  var open=typeof force==="boolean"?force:!$("ytFavs").classList.contains("open");
+  $("ytFavs").classList.toggle("open",open);
+  $("btnYTFavsToggle").classList.toggle("on",open);
+}
+$("btnYTFavsToggle").addEventListener("click",function(){toggleFavs()});
+function exitOnlyVideo(){
   $("app").classList.remove("videonly");
   $("btnOnlyVideo").textContent="Só vídeo";
   $("btnOnlyVideo").classList.remove("on");
+}
+$("btnYT").addEventListener("click",function(){
+  var yt=$("yt"),opening=!yt.classList.contains("open");
+  yt.classList.toggle("open",opening);
+  if(opening){
+    /* deitado em tela estreita: recolhe a árvore pra aula + código caberem grandes (☰ traz de volta) */
+    if(window.innerWidth>=window.innerHeight&&window.innerWidth<1150&&!$("tree").classList.contains("hidden")){
+      $("tree").classList.add("hidden");ytHidTree=true;
+    }
+    if(!ytUserWidth&&window.innerWidth>=window.innerHeight)setYTWidth(defaultYTWidth(),false);
+    if(!$("ytFrame").getAttribute("src")){
+      playYT(DEVDOJO_URL,"DevDojo — Lógica de Programação (playlist)");
+    }
+    requestAnimationFrame(fitYT);
+    setTimeout(fitYT,80);
+  }else{
+    exitOnlyVideo();toggleFavs(false);
+    if(ytHidTree){$("tree").classList.remove("hidden");ytHidTree=false}
+  }
+});
+$("btnCloseYT").addEventListener("click",function(){
+  $("yt").classList.remove("open");
+  exitOnlyVideo();toggleFavs(false);
+  if(ytHidTree){$("tree").classList.remove("hidden");ytHidTree=false}
 });
 $("btnDevDojo").addEventListener("click",function(){
-  playYT(DEVDOJO_URL,"DevDojo — Lógica de Programação (playlist)");
+  playYT(DEVDOJO_URL,"DevDojo — Lógica de Programação (playlist)",true);
 });
 $("btnYTGo").addEventListener("click",function(){
   var url=$("ytLink").value.trim();if(!url)return;
-  if(playYT(url,url))toast("Tocando a aula aqui do lado ▶");
+  if(playYT(url,url,true)){$("ytLink").value="";toast("Tocando a aula aqui do lado ▶")}
 });
 $("ytLink").addEventListener("keydown",function(e){if(e.key==="Enter")$("btnYTGo").click()});
 $("btnYTFav").addEventListener("click",function(){
@@ -1326,81 +1713,27 @@ $("btnYTFav").addEventListener("click",function(){
 });
 $("btnOnlyVideo").addEventListener("click",function(){
   var on=$("app").classList.toggle("videonly");
-  this.textContent=on?"Voltar":"Só vídeo";
+  this.textContent=on?"◀ Voltar":"Só vídeo";
   this.classList.toggle("on",on);
-  setTimeout(applyZoom,60);
+  toggleFavs(false);
+  requestAnimationFrame(fitYT);
+  setTimeout(fitYT,80);
 });
-/* zoom do vídeo: botões −/+ até 300%, % reseta, modo Zoom = pinça + arrastar */
-var zoom={z:1,tx:0,ty:0};
-function applyZoom(){
-  var stage=$("ytStage"),w=stage.clientWidth,h=stage.clientHeight;
-  zoom.z=Math.min(3,Math.max(1,zoom.z));
-  zoom.tx=Math.min(0,Math.max(w-w*zoom.z,zoom.tx));
-  zoom.ty=Math.min(0,Math.max(h-h*zoom.z,zoom.ty));
-  $("ytZoomWrap").style.transform="translate("+zoom.tx+"px,"+zoom.ty+"px) scale("+zoom.z+")";
-  $("btnZoomPct").textContent=Math.round(zoom.z*100)+"%";
-}
-function setZoom(z){
-  var stage=$("ytStage"),cx=stage.clientWidth/2,cy=stage.clientHeight/2;
-  var old=zoom.z;z=Math.min(3,Math.max(1,z));
-  zoom.tx=cx-(cx-zoom.tx)*(z/old);
-  zoom.ty=cy-(cy-zoom.ty)*(z/old);
-  zoom.z=z;applyZoom();
-}
-function resetZoom(){zoom={z:1,tx:0,ty:0};applyZoom()}
-$("btnZoomIn").addEventListener("click",function(){setZoom(zoom.z+0.25)});
-$("btnZoomOut").addEventListener("click",function(){setZoom(zoom.z-0.25)});
-$("btnZoomPct").addEventListener("click",resetZoom);
-$("btnZoomMode").addEventListener("click",function(){
-  var on=$("ytZoomLayer").classList.toggle("on");
-  this.classList.toggle("on",on);
-  toast(on?"Modo Zoom ligado: pinça pra ampliar, arrasta pra mover. Toca Zoom de novo pra controlar o vídeo.":"Modo Zoom desligado — vídeo controlável de novo.");
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  if($("app").classList.contains("videonly")){exitOnlyVideo();requestAnimationFrame(fitYT)}
+  else if($("ytFavs").classList.contains("open"))toggleFavs(false);
+  else if($("ytZoomLayer").classList.contains("on"))resetZoom();
 });
-(function(){
-  var layer=$("ytZoomLayer"),pts={},pinchD=0,pinchZ=1,last=null;
-  layer.addEventListener("pointerdown",function(e){
-    try{layer.setPointerCapture(e.pointerId)}catch(err){}
-    pts[e.pointerId]={x:e.clientX,y:e.clientY};
-    var ids=Object.keys(pts);
-    if(ids.length===2){
-      pinchD=Math.hypot(pts[ids[0]].x-pts[ids[1]].x,pts[ids[0]].y-pts[ids[1]].y);
-      pinchZ=zoom.z;last=null;
-    }else last={x:e.clientX,y:e.clientY};
-  });
-  layer.addEventListener("pointermove",function(e){
-    if(!pts[e.pointerId])return;
-    pts[e.pointerId]={x:e.clientX,y:e.clientY};
-    var ids=Object.keys(pts);
-    if(ids.length===2&&pinchD>0){
-      var d=Math.hypot(pts[ids[0]].x-pts[ids[1]].x,pts[ids[0]].y-pts[ids[1]].y);
-      setZoom(pinchZ*d/pinchD);
-    }else if(last){
-      zoom.tx+=e.clientX-last.x;zoom.ty+=e.clientY-last.y;
-      last={x:e.clientX,y:e.clientY};applyZoom();
-    }
-  });
-  function up(e){delete pts[e.pointerId];last=null;pinchD=0}
-  layer.addEventListener("pointerup",up);
-  layer.addEventListener("pointercancel",up);
-})();
-/* arrastar a borda esquerda pra ajustar a largura do vídeo */
-(function(){
-  var split=$("ytSplit"),drag=null;
-  split.addEventListener("pointerdown",function(e){
-    if(window.innerWidth<window.innerHeight)return;
-    drag={x:e.clientX,w:$("yt").clientWidth};
-    try{split.setPointerCapture(e.pointerId)}catch(err){}
-    e.preventDefault();
-  });
-  split.addEventListener("pointermove",function(e){
-    if(!drag)return;
-    var w=Math.min(window.innerWidth*0.75,Math.max(260,drag.w+(drag.x-e.clientX)));
-    var yt=$("yt");yt.style.width=w+"px";yt.style.maxWidth="none";
-    applyZoom();
-  });
-  split.addEventListener("pointerup",function(){drag=null});
-  split.addEventListener("pointercancel",function(){drag=null});
-})();
+window.addEventListener("resize",function(){
+  if(!$("yt").classList.contains("open"))return;
+  if(!ytUserWidth&&window.innerWidth>=window.innerHeight&&!$("app").classList.contains("videonly")){
+    setYTWidth(defaultYTWidth(),false);
+  }else fitYT();
+});
+if(window.ResizeObserver){
+  new ResizeObserver(function(){fitYT()}).observe($("ytStage"));
+}
 
 /* ============ tela cheia (Chrome de verdade) + árvore ============ */
 $("btnFull").addEventListener("click",function(){
@@ -1416,8 +1749,15 @@ $("btnFull").addEventListener("click",function(){
 document.addEventListener("fullscreenchange",function(){
   if(!document.fullscreenElement&&screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(e){}}
 });
-$("btnTree").addEventListener("click",function(){$("tree").classList.toggle("open")});
-$("btnCloseTree").addEventListener("click",function(){$("tree").classList.remove("open")});
+$("btnTree").addEventListener("click",function(){
+  if(window.innerWidth<window.innerHeight)$("tree").classList.toggle("open");
+  else{$("tree").classList.toggle("hidden");ytHidTree=false;setTimeout(fitYT,60)}
+});
+$("btnCloseTree").addEventListener("click",function(){
+  $("tree").classList.remove("open");
+  if(window.innerWidth>=window.innerHeight){$("tree").classList.add("hidden");setTimeout(fitYT,60)}
+});
+$("btnRefreshTree").addEventListener("click",function(){syncFromEditor();renderTree();renderTabs();toast("Árvore atualizada ✓")});
 
 /* ============ boas-vindas / ajuda / reset ============ */
 $("btnHelp").addEventListener("click",function(){$("welcome").classList.add("open")});
