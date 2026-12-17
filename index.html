@@ -86,10 +86,6 @@ input{font:inherit}
 #code::selection{background:rgba(33,66,131,.75)}
 .t-kw{color:var(--kw);font-weight:600}.t-str{color:var(--str)}.t-num{color:var(--num)}
 .t-com{color:var(--com);font-style:italic}.t-ann{color:var(--ann)}.t-fn{color:var(--fn)}
-/* barra de símbolos */
-#symbols{flex:none;display:flex;gap:4px;padding:5px 8px;background:var(--bg2);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-#symbols::-webkit-scrollbar{display:none}
-#symbols button{flex:none;min-width:42px;min-height:38px;background:var(--bg3);border:1px solid var(--border);font-family:var(--mono);font-size:14px;color:var(--bright);padding:0 8px}
 /* console */
 #bottom{flex:none;height:218px;display:flex;flex-direction:column;background:#1e1f22;border-top:1px solid var(--line)}
 #bottom.closed{display:none}
@@ -227,7 +223,6 @@ input{font:inherit}
           <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Editor de código"></textarea>
         </div>
       </div>
-      <div id="symbols"></div>
       <div id="bottom">
         <div id="bottomTabs">
           <button class="btab active" id="tabConsole">Console</button>
@@ -683,17 +678,6 @@ codeEl.addEventListener("beforeinput",function(e){
     insertAtCursor(e.data+PAIRS[e.data],1);
   }
 });
-/* barra de símbolos */
-["Tab","{","}","(",")","[","]",";",'"',"'","=","+","-","*","/","<",">",".",",",":","!","&","|"].forEach(function(sym){
-  var b=document.createElement("button");b.type="button";b.textContent=sym;
-  b.addEventListener("click",function(){
-    if(sym==="Tab"){if(!tryExpandTemplate())insertAtCursor("    ")}
-    else if(PAIRS[sym])insertAtCursor(sym+PAIRS[sym],1);
-    else insertAtCursor(sym);
-  });
-  $("symbols").appendChild(b);
-});
-
 /* ============ ferramentas ============ */
 function newClassDialog(){
   openModal("<h2>Nova classe Java</h2>"+
@@ -778,7 +762,7 @@ $("btnGenerate").addEventListener("click",function(){
 });
 
 $("btnTemplates").addEventListener("click",function(){
-  var html="<h2>Live Templates</h2><p>Digita a sigla no código e toca em <b>Tab</b> (na barra de símbolos) — ou toca aqui pra inserir:</p>";
+  var html="<h2>Live Templates</h2><p>Digita a sigla no código e aperta <b>Tab</b> no teclado — ou toca aqui pra inserir:</p>";
   Object.keys(TEMPLATES).forEach(function(k){
     html+='<button class="pick" data-tpl="'+k+'">'+esc(TEMPLATES[k].label)+"</button>";
   });
@@ -1224,7 +1208,7 @@ state.open=state.open.filter(function(p){return fileByPath(p)});
 if(!state.open.length)state.open=[state.active];
 renderTree();renderTabs();loadIntoEditor();renderFavs();
 conLine("meu-projeto-java — pronto. Aperta ▶ Run pra executar de verdade (Java, Python, JavaScript).","dim");
-conLine("Dica: digita sout e toca Tab. Arquivos salvam sozinhos neste aparelho. Ctrl+S salva, Ctrl+Enter roda.","dim");
+conLine("Dica: digita sout e aperta Tab. Arquivos salvam sozinhos neste aparelho. Ctrl+S salva, Ctrl+Enter roda.","dim");
 save();
 if(!state.seen)$("welcome").classList.add("open");
 </script>
