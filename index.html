@@ -177,6 +177,47 @@ input{font:inherit}
   #hl,#code{font-size:13px}
   #gutterInner{font-size:13px}
 }
+
+/* ===== agente (ajuda local) + plano + prévia ===== */
+.tnode .ico.c{background:#5b7a99}.tnode .ico.cs{background:#7a4a9e}.tnode .ico.sql{background:#b7791f}
+.tnode .ico.html{background:#c65a2e}.tnode .ico.css{background:#2e6fc6}.tnode .ico.md{background:#666}
+.tab .ico.c{background:#5b7a99}.tab .ico.cs{background:#7a4a9e}.tab .ico.sql{background:#b7791f}
+.tab .ico.html{background:#c65a2e}.tab .ico.css{background:#2e6fc6}.tab .ico.md{background:#666}
+#agent{flex:none;width:360px;max-width:46vw;background:#1e1f22;border-left:1px solid var(--line);display:none;flex-direction:column;min-height:0}
+#agent.open{display:flex}
+#agentHead{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#agentHead b{color:#fff;font-size:13px}
+#agentHead button{background:var(--bg3);border:1px solid var(--border);font-size:12px;padding:4px 10px;min-height:34px}
+#agentNote{padding:8px 10px;font-size:12px;line-height:1.5;color:#f0d9a8;background:#3a2f1a;border-bottom:1px solid var(--line)}
+#agentSessions{display:flex;gap:6px;padding:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);flex:none}
+#agentSessions::-webkit-scrollbar{display:none}
+.sess{flex:none;display:flex;align-items:center;gap:4px;background:#2b2b2b;border:1px solid var(--border);border-radius:8px;padding:4px 6px 4px 10px;font-size:12.5px;cursor:pointer;min-height:36px}
+.sess.active{border-color:var(--accent);color:#fff;background:#243447}
+.sess .x{min-height:26px;min-width:26px;color:var(--text2)}
+#agentChips{display:flex;gap:6px;padding:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);flex:none}
+#agentChips button{background:var(--accent2);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:14px;min-height:34px}
+#agentMsgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:80px}
+.msg{max-width:96%;padding:9px 11px;border-radius:10px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:var(--accent2);color:#fff}
+.msg.bot{align-self:flex-start;background:#2b2b2b;border:1px solid var(--border)}
+.msg pre{background:#141516;border:1px solid var(--line);border-radius:8px;padding:8px;overflow:auto;font-family:var(--mono);font-size:12px;white-space:pre}
+.msg .row{display:flex;gap:6px;margin-top:8px}
+.msg .row button{flex:1;background:var(--bg3);border:1px solid var(--border);font-size:12.5px;padding:7px;min-height:38px}
+.msg .row button.primary{background:var(--green2);color:#fff;border-color:var(--green2);font-weight:700}
+#agentForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex:none}
+#agentInput{flex:1;min-width:0;background:#2b2b2b;border:1px solid var(--border);border-radius:8px;color:var(--bright);padding:9px 10px;font-size:14px;min-height:42px}
+#agentForm button{background:var(--accent);color:#fff;padding:4px 16px;font-weight:700}
+.planStep{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.planStep:last-of-type{border-bottom:0}
+.planStep .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.planStep b{color:var(--bright)}
+.planStep p{margin:4px 0 0}
+#previewFrame{width:100%;height:52dvh;border:1px solid var(--border);border-radius:8px;background:#fff}
+@media (orientation:portrait){
+  #agent{width:100%;max-width:none;border-left:0;border-top:1px solid var(--line)}
+  #agent.open{max-height:52dvh}
+  #app.videonly #agent{display:none}
+}
 </style>
 </head>
 <body>
@@ -187,6 +228,8 @@ input{font:inherit}
     <button class="tbtn" id="btnRun" title="Executar (Run)">▶ Run</button>
     <button class="tbtn" id="btnSearch" title="Buscar arquivo">🔍 <span>Buscar</span></button>
     <button class="tbtn" id="btnYT" title="YouTube / aulas">▶ <span>YouTube</span></button>
+    <button class="tbtn" id="btnPlano" title="Meu plano">🎓 <span>Meu plano</span></button>
+    <button class="tbtn" id="btnAgent" title="Sessões do agente (ajuda local)">🤖 <span>Agente</span></button>
     <span class="spacer"></span>
     <span id="saveState">salvo no aparelho ✓</span>
     <button class="tbtn" id="btnFull" title="Tela cheia">⛶ <span>Tela cheia</span></button>
@@ -264,6 +307,28 @@ input{font:inherit}
       <div id="ytMsg">A aula toca aqui do lado do código. Arrasta a borda esquerda do vídeo pra ajustar o tamanho; −/+ ou o modo Zoom ampliam até 300%.</div>
       <div id="ytFavs"></div>
     </aside>
+    <aside id="agent">
+      <div id="agentHead">
+        <b>🤖 Sessões do agente</b>
+        <span class="spacer"></span>
+        <button id="btnNewSession" title="Nova sessão">＋ Nova</button>
+        <button id="btnCloseAgent" title="Fechar">✕</button>
+      </div>
+      <div id="agentNote"><b>Ajuda local</b> — roda aqui no seu aparelho, sem internet e sem IA na nuvem. Ela lê o arquivo aberto e o erro do console pra explicar e dar dicas. O agente de verdade (que escreve e conversa de verdade) fica no <b>Muse</b>.</div>
+      <div id="agentSessions"></div>
+      <div id="agentChips">
+        <button data-chip="explicar">Explicar</button>
+        <button data-chip="refatorar">Refatorar</button>
+        <button data-chip="revisar">Revisar</button>
+        <button data-chip="erro">Explicar o erro</button>
+        <button data-chip="exemplo">Criar exemplo</button>
+      </div>
+      <div id="agentMsgs"></div>
+      <form id="agentForm">
+        <input id="agentInput" type="text" placeholder="Pergunta sobre o código aberto…" autocomplete="off">
+        <button type="submit">Enviar</button>
+      </form>
+    </aside>
   </div>
 </div>
 
@@ -278,7 +343,7 @@ input{font:inherit}
       <li>Toca em <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b> (o que aparecer).</li>
       <li>Depois abre pelo <b>ícone novo</b> na tela inicial, liga a <b>rotação automática</b> e deita o celular.</li>
     </ol>
-    <p class="note">✅ Nesta <b>versão web</b> tá tudo liberado: <b>Run de verdade</b> (Java, Python e JavaScript executam num servidor gratuito — precisa de internet), arquivos <b>salvos neste aparelho</b> automaticamente e a aula do YouTube do lado do código. É uma <b>cópia separada</b> do editor do Muse: o que você escrever aqui não aparece lá, e vice-versa. Mouse e teclado físicos funcionam normal deitado — <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda.</p>
+    <p class="note">✅ Nesta <b>versão web</b> tá quase tudo igual ao editor do Muse: pastas <b>Faculdade ADS</b> e <b>Vaga Flex</b>, tela <b>Meu plano</b>, <b>Run de verdade</b> (Java, Python, C e C# num servidor gratuito; SQL, JavaScript e HTML aqui no aparelho), <b>ajuda local</b> no botão Agente, arquivos <b>salvos neste aparelho</b> e a aula do YouTube do lado do código. É uma <b>cópia separada</b> do editor do Muse: o que você escrever aqui não aparece lá, e vice-versa. Mouse e teclado físicos funcionam normal deitado — <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda.</p>
     <div class="row">
       <button class="primary" id="btnWelcomeOk">Começar a programar</button>
     </div>
@@ -296,7 +361,8 @@ var $=function(id){return document.getElementById(id)};
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 
 /* ============ arquivos padrão ============ */
-function defaultFiles(){return [
+var STUDY_FILES=[{"path": "Faculdade ADS/00-comece-aqui.md", "code": "# Faculdade ADS — comece aqui\n\nEstas pastas são as matérias que você vai ver no curso de\nAnálise e Desenvolvimento de Sistemas (ADS) da UniNorte.\nA grade pode mudar, então vale conferir no site da faculdade\nquando for se matricular.\n\n## O que tem aqui\n\n- 01-Python — a linguagem mais usada para começar\n- 02-C — a linguagem clássica, base de muita coisa\n- 03-CSharp — C# (lê-se \"cê xarp\"), muito usado em empresas\n- 04-Logica — pensar como programador, antes do código\n- 05-Banco-de-dados-SQL — guardar e consultar informações\n- 06-Web-HTML-CSS-JS — como os sites são feitos\n\n## Como estudar\n\n1. Abra um arquivo, leia os comentários com calma.\n2. Aperte Executar e veja o resultado no terminal.\n3. Mude um número ou um texto e execute de novo.\n4. Errar faz parte: a mensagem de erro ensina onde está o problema.\n\nTudo aqui roda de verdade: Java, Python, C e C# num servidor\ngratuito; SQL, JavaScript e HTML no seu celular.\n"}, {"path": "Faculdade ADS/01-Python/01-variaveis.py", "code": "# Python — variáveis\n# Variável é uma caixinha com nome que guarda um valor.\n\nnome = \"Raylan\"      # texto (string)\nidade = 22           # número inteiro (int)\naltura = 1.75        # número com vírgula usa ponto (float)\nestudando = True     # verdadeiro ou falso (bool)\n\nprint(\"Nome:\", nome)\nprint(\"Idade:\", idade)\nprint(\"Altura:\", altura)\nprint(\"Estudando:\", estudando)\n\n# Dá para fazer conta com variáveis\nano_que_vem = idade + 1\nprint(\"Ano que vem:\", ano_que_vem)\n\n# Exercício: troque os valores acima pelos seus e execute de novo.\n"}, {"path": "Faculdade ADS/01-Python/02-if-else.py", "code": "# Python — if / else (se / senão)\n# O programa decide um caminho conforme a condição.\n\nnota = 7.5\n\nif nota >= 7:\n    print(\"Aprovado!\")\nelif nota >= 5:\n    print(\"Recuperação.\")\nelse:\n    print(\"Reprovado.\")\n\n# Outro exemplo, do seu trabalho de conferente:\nesperado = 100\ncontado = 97\n\nif contado == esperado:\n    print(\"Conferência OK\")\nelif contado < esperado:\n    print(\"Faltando:\", esperado - contado)\nelse:\n    print(\"Sobrando:\", contado - esperado)\n\n# Repare: o Python usa espaços (indentação) para marcar\n# o que está dentro do if. Sem os espaços, dá erro.\n"}, {"path": "Faculdade ADS/01-Python/03-laco-for.py", "code": "# Python — laço for (repetir)\n# Serve para repetir uma tarefa várias vezes sem copiar código.\n\n# Contagem de 1 até 5 (o range para antes do 6)\nfor i in range(1, 6):\n    print(\"Contagem:\", i)\n\nprint(\"--- Tabuada do 3 ---\")\nfor i in range(1, 11):\n    print(\"3 x\", i, \"=\", 3 * i)\n\n# Somando vários valores com laço\ntotal = 0\nfor preco in [10, 20, 30]:\n    total = total + preco\nprint(\"Total da compra:\", total)\n"}, {"path": "Faculdade ADS/01-Python/04-funcao.py", "code": "# Python — função\n# Função é um bloco de código com nome, que você pode\n# reutilizar quantas vezes quiser.\n\ndef saudacao(nome):\n    return \"Olá, \" + nome + \"!\"\n\ndef valor_total(preco, quantidade):\n    return preco * quantidade\n\nprint(saudacao(\"Raylan\"))\nprint(saudacao(\"Maria\"))\n\nprint(\"Arroz:\", valor_total(25.90, 3))\nprint(\"Feijão:\", valor_total(8.50, 5))\n\n# Exercício: crie uma função desconto(preco) que devolve\n# o preço com 10% de desconto (preco * 0.9).\n"}, {"path": "Faculdade ADS/01-Python/05-lista.py", "code": "# Python — lista\n# Lista guarda vários valores juntos, em ordem.\n\nprodutos = [\"Arroz\", \"Feijão\", \"Óleo\", \"Açúcar\"]\n\nprint(\"Primeiro:\", produtos[0])   # a contagem começa no 0\nprint(\"Quantos:\", len(produtos))\n\nprodutos.append(\"Café\")           # adiciona no fim\nprint(\"Depois de adicionar:\", produtos)\n\nprint(\"--- Um por um ---\")\nfor produto in produtos:\n    print(\"-\", produto)\n\n# Lista de números: somar e achar o maior\nquantidades = [10, 25, 7, 40]\nprint(\"Soma:\", sum(quantidades))\nprint(\"Maior:\", max(quantidades))\n"}, {"path": "Faculdade ADS/02-C/01-ola.c", "code": "// C — primeiro programa\n// A linguagem C é antiga e é a base de muitas outras.\n// Na faculdade ela aparece para ensinar como o computador\n// funciona por dentro.\n\n#include <stdio.h>   // traz o printf (mostrar texto)\n\nint main() {\n    // printf mostra texto na tela; \\n pula a linha\n    printf(\"Olá, Raylan!\\n\");\n    printf(\"Meu primeiro programa em C.\\n\");\n    return 0;        // 0 quer dizer: terminou sem erro\n}\n"}, {"path": "Faculdade ADS/02-C/02-variaveis-if.c", "code": "// C — variáveis e if\n// Em C você declara o TIPO de cada variável:\n// int = inteiro, double = número com vírgula, char = letra.\n\n#include <stdio.h>\n\nint main() {\n    int idade = 22;\n    double nota = 7.5;\n\n    // %d mostra inteiro, %.1f mostra decimal com 1 casa\n    printf(\"Idade: %d\\n\", idade);\n    printf(\"Nota: %.1f\\n\", nota);\n\n    if (nota >= 7) {\n        printf(\"Aprovado!\\n\");\n    } else if (nota >= 5) {\n        printf(\"Recuperação.\\n\");\n    } else {\n        printf(\"Reprovado.\\n\");\n    }\n\n    if (idade >= 18) {\n        printf(\"Maior de idade.\\n\");\n    }\n    return 0;\n}\n"}, {"path": "Faculdade ADS/02-C/03-laco.c", "code": "// C — laço for\n// for (começo; condição; passo) repete o bloco.\n\n#include <stdio.h>\n\nint main() {\n    // Contagem de 1 até 5\n    for (int i = 1; i <= 5; i++) {\n        printf(\"Contagem: %d\\n\", i);\n    }\n\n    printf(\"--- Tabuada do 3 ---\\n\");\n    for (int i = 1; i <= 10; i++) {\n        printf(\"3 x %d = %d\\n\", i, 3 * i);\n    }\n\n    // Somando de 1 até 100\n    int soma = 0;\n    for (int i = 1; i <= 100; i++) {\n        soma = soma + i;\n    }\n    printf(\"Soma de 1 a 100: %d\\n\", soma);\n    return 0;\n}\n"}, {"path": "Faculdade ADS/03-CSharp/01-ola.cs", "code": "// C# — primeiro programa\n// C# (lê-se \"cê xarp\") é da Microsoft e é muito usado\n// em empresas, sistemas internos e jogos (Unity).\n// Ele é parecido com Java, que você já estuda.\n\nusing System;        // traz o Console\nusing System.Text;   // para os acentos saírem certos\n\nclass Programa\n{\n    static void Main()\n    {\n        Console.OutputEncoding = Encoding.UTF8;\n        Console.WriteLine(\"Olá, Raylan!\");\n        Console.WriteLine(\"Meu primeiro programa em C#.\");\n\n        string nome = \"Raylan\";\n        int idade = 22;\n        Console.WriteLine(\"Nome: \" + nome);\n        Console.WriteLine(\"Idade: \" + idade);\n    }\n}\n"}, {"path": "Faculdade ADS/03-CSharp/02-classe-produto.cs", "code": "// C# — classe e objeto\n// Classe é o molde; objeto é a coisa criada a partir dele.\n// É o mesmo conceito de POO que você vê no Java.\n\nusing System;\nusing System.Text;   // para os acentos saírem certos\n\nclass Produto\n{\n    public string Nome;\n    public double Preco;\n    public int Quantidade;\n\n    public double ValorTotal()\n    {\n        return Preco * Quantidade;\n    }\n}\n\nclass Programa\n{\n    static void Main()\n    {\n        Console.OutputEncoding = Encoding.UTF8;\n        Produto arroz = new Produto();\n        arroz.Nome = \"Arroz\";\n        arroz.Preco = 25.90;\n        arroz.Quantidade = 3;\n\n        Produto feijao = new Produto();\n        feijao.Nome = \"Feijão\";\n        feijao.Preco = 8.50;\n        feijao.Quantidade = 5;\n\n        Console.WriteLine(arroz.Nome + \": R$ \" + arroz.ValorTotal());\n        Console.WriteLine(feijao.Nome + \": R$ \" + feijao.ValorTotal());\n        Console.WriteLine(\"Total: R$ \" + (arroz.ValorTotal() + feijao.ValorTotal()));\n    }\n}\n"}, {"path": "Faculdade ADS/04-Logica/01-o-que-e-algoritmo.md", "code": "# Lógica — o que é um algoritmo\n\nAlgoritmo é uma sequência de passos para resolver um problema.\nVocê já faz isso no trabalho: conferir mercadoria é um algoritmo.\n\n## Exemplo: conferência de mercadoria\n\n1. Pegar a nota com a quantidade esperada\n2. Contar os volumes um por um\n3. Comparar o contado com o esperado\n4. Se igual: marcar OK\n5. Se menor: anotar quanto faltou\n6. Se maior: anotar quanto sobrou\n\n## As 3 peças de todo programa\n\n- **Entrada** — o que o programa recebe (teclado, arquivo, banco)\n- **Processamento** — as contas e decisões\n- **Saída** — o que ele mostra (tela, relatório)\n\n## Como pensar antes de programar\n\n1. Escreva os passos em português, na ordem.\n2. Teste os passos na cabeça com um exemplo simples.\n3. Só depois traduza para a linguagem (Java, Python...).\n\nQuem domina a lógica aprende qualquer linguagem depois.\nA linguagem muda; a lógica fica.\n"}, {"path": "Faculdade ADS/04-Logica/02-desconto.py", "code": "# Lógica na prática — desconto de 10%\n# Primeiro os passos em português:\n#   1. Entrada: preço do produto\n#   2. Processamento: desconto = preço x 10%\n#   3. Processamento: preço final = preço - desconto\n#   4. Saída: mostrar preço, desconto e preço final\n\npreco = 200.00\n\ndesconto = preco * 0.10\npreco_final = preco - desconto\n\nprint(\"Preço:\", preco)\nprint(\"Desconto de 10%:\", desconto)\nprint(\"Preço final:\", preco_final)\n\n# Exercício: mude o preço e o percentual (0.10 = 10%)\n# e execute de novo. Depois tente com if: desconto só\n# se o preço for maior que 100.\n"}, {"path": "Faculdade ADS/05-Banco-de-dados-SQL/01-criar-e-consultar.sql", "code": "-- SQL — criar tabela, inserir e consultar\n-- SQL é a linguagem dos bancos de dados. Quase todo sistema\n-- guarda as informações em tabelas, como planilhas ligadas.\n-- Aqui roda o SQLite; na vaga da Flex pedem SQL Server,\n-- Oracle e PostgreSQL — o SQL básico é quase o mesmo.\n\n-- Estas duas linhas só deixam a saída bonita aqui no editor\n.mode column\n.headers on\n\n-- CREATE TABLE cria a tabela (as colunas e os tipos)\nCREATE TABLE produto (\n    id INTEGER PRIMARY KEY,\n    nome TEXT,\n    preco REAL,\n    quantidade INTEGER\n);\n\n-- INSERT coloca linhas na tabela\nINSERT INTO produto (id, nome, preco, quantidade) VALUES\n    (1, 'Arroz', 25.90, 40),\n    (2, 'Feijão', 8.50, 120),\n    (3, 'Óleo', 6.99, 15),\n    (4, 'Café', 18.00, 8);\n\n-- SELECT consulta: * quer dizer \"todas as colunas\"\nSELECT * FROM produto;\n\n-- SELECT com filtro (WHERE) e ordem (ORDER BY)\nSELECT nome, quantidade\nFROM produto\nWHERE quantidade < 20\nORDER BY quantidade;\n"}, {"path": "Faculdade ADS/05-Banco-de-dados-SQL/02-join-conferencia.sql", "code": "-- SQL — JOIN: juntar duas tabelas\n-- Exemplo do seu trabalho: a tabela de produtos e a tabela\n-- de conferência (quanto era esperado x quanto foi contado).\n\n.mode column\n.headers on\n\nCREATE TABLE produto (\n    id INTEGER PRIMARY KEY,\n    nome TEXT\n);\n\nCREATE TABLE conferencia (\n    id INTEGER PRIMARY KEY,\n    produto_id INTEGER,\n    esperado INTEGER,\n    contado INTEGER\n);\n\nINSERT INTO produto VALUES\n    (1, 'Arroz'),\n    (2, 'Feijão'),\n    (3, 'Óleo');\n\nINSERT INTO conferencia VALUES\n    (1, 1, 100, 100),\n    (2, 2, 50, 47),\n    (3, 3, 30, 32);\n\n-- JOIN liga as tabelas pelo produto_id = id\n-- CASE decide o texto conforme a diferença\nSELECT\n    p.nome,\n    c.esperado,\n    c.contado,\n    CASE\n        WHEN c.contado = c.esperado THEN 'OK'\n        WHEN c.contado < c.esperado THEN 'FALTANDO'\n        ELSE 'SOBRANDO'\n    END AS situacao\nFROM conferencia c\nJOIN produto p ON p.id = c.produto_id;\n"}, {"path": "Faculdade ADS/06-Web-HTML-CSS-JS/index.html", "code": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Minha página — ADS</title>\n  <!-- O CSS é o visual; ele fica em outro arquivo -->\n  <link rel=\"stylesheet\" href=\"estilo.css\">\n</head>\n<body>\n  <h1>Olá, Raylan!</h1>\n  <p>HTML é a estrutura da página: títulos, textos e botões.</p>\n  <p>Cliques no botão: <strong id=\"contador\">0</strong></p>\n  <button id=\"botao\">Clique aqui</button>\n  <!-- O JavaScript é o comportamento (o que acontece ao clicar) -->\n  <script src=\"script.js\"><\/script>\n</body>\n</html>\n"}, {"path": "Faculdade ADS/06-Web-HTML-CSS-JS/estilo.css", "code": "/* CSS — o visual da página: cores, tamanhos, espaçamento */\n\nbody {\n  font-family: sans-serif;\n  background: #101828;\n  color: #ffffff;\n  padding: 24px;\n}\n\nh1 {\n  color: #4da3ff;\n}\n\nbutton {\n  background: #2ea043;\n  color: #ffffff;\n  border: none;\n  padding: 14px 22px;\n  border-radius: 8px;\n  font-size: 17px;\n}\n"}, {"path": "Faculdade ADS/06-Web-HTML-CSS-JS/script.js", "code": "// JavaScript — o comportamento da página\n// Este arquivo roda na prévia do index.html (no navegador)\n// e também sozinho aqui no editor, pelo botão Executar.\n\nlet cliques = 0;\n\nfunction clicar() {\n  cliques = cliques + 1;\n  console.log(\"Cliques:\", cliques);\n  return cliques;\n}\n\nif (typeof document !== \"undefined\") {\n  // Estamos na página: ligar o botão ao contador\n  const botao = document.getElementById(\"botao\");\n  const contador = document.getElementById(\"contador\");\n  botao.addEventListener(\"click\", function () {\n    contador.textContent = clicar();\n  });\n} else {\n  // Estamos no editor: só testar a função\n  clicar();\n  clicar();\n  clicar();\n}\n"}, {"path": "Vaga Flex/00-comece-aqui.md", "code": "# Vaga Flex — comece aqui\n\nA vaga de Analista de Sistemas da Flex (Flextronics Manaus)\npede, resumindo:\n\n- Ensino superior em TI (é o ADS da UniNorte)\n- Banco de dados: SQL Server, Oracle ou PostgreSQL\n- Análise de requisitos e UML\n- Métodos ágeis: Scrum, Kanban (e noções de XP, RUP, PMBOK)\n- Windows e Linux, redes e protocolos\n- Qualidade e testes de software\n- Inglês avançado\n- Desejável: APIs REST e integração de sistemas\n\n## O que tem aqui\n\n- 01-Java — reforço da linguagem que você já estuda\n- 02-SQL-avancado — consultas que analista usa todo dia\n- 03-APIs-REST — como sistemas conversam entre si\n- 04-Testes-e-qualidade — garantir que o sistema funciona\n- 05-Leitura — resumos curtos: UML, Scrum, requisitos,\n  redes, Linux e inglês técnico\n\nVocê não precisa aprender tudo de uma vez. É um mapa:\ncada pasta é uma peça do que a vaga pede.\n"}, {"path": "Vaga Flex/01-Java/Produto.java", "code": "// Java — classe Produto (usada pela Conferencia.java)\n// Reforço de POO: atributos, construtor e método.\n\npublic class Produto {\n    String nome;\n    double preco;\n    int quantidade;\n\n    Produto(String nome, double preco, int quantidade) {\n        this.nome = nome;\n        this.preco = preco;\n        this.quantidade = quantidade;\n    }\n\n    double valorTotal() {\n        return preco * quantidade;\n    }\n}\n"}, {"path": "Vaga Flex/01-Java/Conferencia.java", "code": "// Java — classe + lista (ArrayList)\nimport java.util.ArrayList;\n\npublic class Conferencia {\n    public static void main(String[] args) {\n        // Lista de produtos: cresce conforme você adiciona\n        ArrayList<Produto> produtos = new ArrayList<>();\n        produtos.add(new Produto(\"Arroz\", 25.90, 3));\n        produtos.add(new Produto(\"Feijão\", 8.50, 5));\n        produtos.add(new Produto(\"Óleo\", 6.99, 10));\n\n        double total = 0;\n        for (Produto p : produtos) {\n            System.out.println(p.nome + \": R$ \" + p.valorTotal());\n            total = total + p.valorTotal();\n        }\n        System.out.println(\"Total geral: R$ \" + total);\n        System.out.println(\"Produtos na lista: \" + produtos.size());\n    }\n}\n"}, {"path": "Vaga Flex/01-Java/TratamentoDeErro.java", "code": "// Java — tratamento de erro (try / catch)\n// Programa profissional não quebra na cara do usuário:\n// ele prevê o erro e mostra uma mensagem clara.\n\npublic class TratamentoDeErro {\n    public static void main(String[] args) {\n        int total = 100;\n        int caixas = 0;\n\n        try {\n            // Dividir por zero dá erro em Java\n            int porCaixa = total / caixas;\n            System.out.println(\"Por caixa: \" + porCaixa);\n        } catch (ArithmeticException e) {\n            System.out.println(\"Erro: não dá para dividir por zero.\");\n            System.out.println(\"Confira a quantidade de caixas.\");\n        } finally {\n            System.out.println(\"Conferência encerrada.\");\n        }\n\n        // Outro erro comum: converter texto que não é número\n        String texto = \"abc\";\n        try {\n            int numero = Integer.parseInt(texto);\n            System.out.println(\"Número: \" + numero);\n        } catch (NumberFormatException e) {\n            System.out.println(\"Erro: '\" + texto + \"' não é um número.\");\n        }\n    }\n}\n"}, {"path": "Vaga Flex/02-SQL-avancado/01-join-e-group-by.sql", "code": "-- SQL avançado — JOIN + GROUP BY\n-- GROUP BY agrupa linhas e resume: somar, contar, tirar média.\n-- É o tipo de consulta que analista roda para relatório.\n-- Aqui roda SQLite; no SQL Server/Oracle/PostgreSQL a ideia\n-- é a mesma, muda um detalhe ou outro de sintaxe.\n\n.mode column\n.headers on\n\nCREATE TABLE categoria (\n    id INTEGER PRIMARY KEY,\n    nome TEXT\n);\n\nCREATE TABLE produto (\n    id INTEGER PRIMARY KEY,\n    nome TEXT,\n    categoria_id INTEGER,\n    preco REAL,\n    estoque INTEGER\n);\n\nINSERT INTO categoria VALUES\n    (1, 'Alimentos'),\n    (2, 'Limpeza'),\n    (3, 'Bebidas');\n\nINSERT INTO produto VALUES\n    (1, 'Arroz', 1, 25.90, 40),\n    (2, 'Feijão', 1, 8.50, 120),\n    (3, 'Sabão', 2, 4.20, 60),\n    (4, 'Detergente', 2, 2.80, 15),\n    (5, 'Refrigerante', 3, 7.00, 90),\n    (6, 'Suco', 3, 5.50, 10);\n\n-- Resumo por categoria: quantos produtos, estoque total\n-- e valor parado em estoque\nSELECT\n    c.nome AS categoria,\n    COUNT(*) AS produtos,\n    SUM(p.estoque) AS estoque_total,\n    ROUND(SUM(p.preco * p.estoque), 2) AS valor_em_estoque\nFROM produto p\nJOIN categoria c ON c.id = p.categoria_id\nGROUP BY c.nome\nORDER BY valor_em_estoque DESC;\n\n-- HAVING filtra DEPOIS de agrupar (o WHERE filtra antes)\n-- Aqui: categorias com estoque total abaixo de 100\nSELECT c.nome AS categoria, SUM(p.estoque) AS estoque_total\nFROM produto p\nJOIN categoria c ON c.id = p.categoria_id\nGROUP BY c.nome\nHAVING SUM(p.estoque) < 100;\n"}, {"path": "Vaga Flex/03-APIs-REST/01-fetch.js", "code": "// APIs REST — buscar dados de outro sistema com fetch\n// API é como dois sistemas conversam. REST é o jeito mais\n// comum: você faz um pedido (requisição) para um endereço\n// e recebe a resposta em JSON (texto organizado).\n//\n// Este exemplo busca um usuário de verdade numa API pública\n// de testes (JSONPlaceholder). Precisa de internet.\n\nasync function buscarUsuario() {\n  console.log(\"Buscando usuário 1 na API...\");\n\n  // GET = pedir informação (o fetch faz GET por padrão)\n  const resposta = await fetch(\"https://jsonplaceholder.typicode.com/users/1\");\n  console.log(\"Status da resposta:\", resposta.status); // 200 = deu certo\n\n  const usuario = await resposta.json(); // transforma em objeto\n  console.log(\"Nome:\", usuario.name);\n  console.log(\"E-mail:\", usuario.email);\n  console.log(\"Cidade:\", usuario.address.city);\n}\n\nbuscarUsuario();\n"}, {"path": "Vaga Flex/03-APIs-REST/02-o-que-e-api.md", "code": "# O que é API REST (resumo simples)\n\nImagine um restaurante: você (o sistema) pede pelo garçom\n(a API) e a cozinha (outro sistema) prepara e devolve.\nVocê não entra na cozinha; só faz o pedido do jeito certo.\n\n## Os 4 pedidos principais\n\n- **GET** — buscar informação (ex.: listar produtos)\n- **POST** — criar algo novo (ex.: cadastrar produto)\n- **PUT** — atualizar algo que existe\n- **DELETE** — apagar\n\n## Códigos de resposta (status)\n\n- **200** — deu certo\n- **201** — criado com sucesso\n- **400** — pedido errado (faltou informação)\n- **404** — não encontrado\n- **500** — erro no servidor\n\n## Por que a Flex pede isso\n\nNuma fábrica, os sistemas precisam conversar: estoque,\nprodução, qualidade, expedição. API REST é a ponte entre\neles — por isso aparece como \"desejável\" na vaga.\n\nVeja o exemplo rodando em 01-fetch.js.\n"}, {"path": "Vaga Flex/04-Testes-e-qualidade/01-teste-simples.js", "code": "// Testes — conferir se o código faz o que promete\n// Teste é um programinha que chama uma função e compara\n// o resultado com o esperado. Se mudar o código e quebrar\n// alguma coisa, o teste avisa na hora.\n\nfunction valorTotal(preco, quantidade) {\n  return preco * quantidade;\n}\n\nfunction situacao(esperado, contado) {\n  if (contado === esperado) return \"OK\";\n  if (contado < esperado) return \"FALTANDO\";\n  return \"SOBRANDO\";\n}\n\nlet passaram = 0;\nlet falharam = 0;\n\nfunction verificar(nome, obtido, esperado) {\n  if (obtido === esperado) {\n    passaram++;\n    console.log(\"✓ PASSOU:\", nome);\n  } else {\n    falharam++;\n    console.log(\"✗ FALHOU:\", nome, \"- esperado\", esperado, \"mas veio\", obtido);\n  }\n}\n\nverificar(\"valorTotal 10 x 3\", valorTotal(10, 3), 30);\nverificar(\"valorTotal 5 x 0\", valorTotal(5, 0), 0);\nverificar(\"conferência igual\", situacao(100, 100), \"OK\");\nverificar(\"conferência faltando\", situacao(100, 97), \"FALTANDO\");\nverificar(\"conferência sobrando\", situacao(100, 103), \"SOBRANDO\");\n\nconsole.log(\"---\");\nconsole.log(passaram + \" passaram, \" + falharam + \" falharam.\");\n"}, {"path": "Vaga Flex/04-Testes-e-qualidade/02-qualidade.md", "code": "# Qualidade de software (resumo simples)\n\nQualidade é o sistema funcionar certo, sem travar e sem\nperder informação — igual à inspeção que você fazia no\nCQA/IQC, só que no programa em vez do celular.\n\n## Tipos de teste\n\n- **Teste unitário** — testa uma função sozinha (veja o\n  01-teste-simples.js)\n- **Teste de integração** — testa as partes juntas\n  (sistema + banco de dados, por exemplo)\n- **Teste manual** — uma pessoa usa o sistema e procura erro\n\n## Boas práticas que a vaga valoriza\n\n- Testar antes de entregar, não depois do problema\n- Anotar o erro com passo a passo para reproduzir\n- Código organizado e comentado, para outro entender\n- Não mexer em produção sem testar antes\n\nQuem já trabalhou com qualidade de produto físico tem\nvantagem: o olhar de \"conferir antes de liberar\" é o mesmo.\n"}, {"path": "Vaga Flex/05-Leitura/UML.md", "code": "# UML (resumo simples)\n\nUML é uma linguagem de desenhos (diagramas) para planejar\num sistema antes de programar. É como a planta de uma casa:\ntodo mundo olha o desenho e entende o que vai ser construído.\n\n## Diagramas mais usados\n\n- **Casos de uso** — quem usa o sistema e o que cada um faz.\n  Ex.: \"Conferente registra entrada\", \"Gerente vê relatório\".\n- **Classes** — as classes do sistema e como se ligam.\n  Ex.: Produto tem nome e preço; Pedido tem vários Produtos.\n- **Sequência** — a ordem das conversas entre as partes.\n  Ex.: tela pede ao sistema, sistema consulta o banco,\n  banco responde, tela mostra.\n\n## Para que serve na prática\n\nAntes de escrever código, o analista desenha para alinhar\ncom o cliente e com a equipe. Erro no desenho é barato;\nerro depois de programado é caro.\n"}, {"path": "Vaga Flex/05-Leitura/Scrum-e-Kanban.md", "code": "# Scrum e Kanban (resumo simples)\n\nSão jeitos de organizar o trabalho da equipe. A vaga pede\nScrum e Kanban, e noções de XP, RUP e PMBOK.\n\n## Scrum\n\n- O trabalho é dividido em ciclos curtos chamados **sprints**\n  (geralmente 2 semanas).\n- Todo dia tem uma reunião rápida de 15 minutos (**daily**):\n  o que fiz, o que vou fazer, o que está travando.\n- No fim da sprint, a equipe mostra o que ficou pronto.\n\n## Kanban\n\n- Um quadro com colunas: **A fazer → Fazendo → Pronto**.\n- Cada tarefa é um cartão que anda pelo quadro.\n- A ideia é enxergar onde o trabalho está travado.\n\n## Os outros nomes da vaga\n\n- **XP** — programação em dupla, testes o tempo todo.\n- **RUP** — método mais antigo e detalhado, por fases.\n- **PMBOK** — guia de gestão de projetos (prazos, custos,\n  riscos). Não é só de TI.\n\nResumo: Scrum organiza por tempo; Kanban organiza pelo\nfluxo do quadro. Muita empresa usa os dois juntos.\n"}, {"path": "Vaga Flex/05-Leitura/Requisitos.md", "code": "# Análise de requisitos (resumo simples)\n\nRequisito é o que o sistema precisa fazer, na visão de quem\nvai usar. Analisar requisitos é entender o problema antes\nde sair programando.\n\n## Exemplo\n\nO setor pede: \"queremos controlar a conferência\".\nO analista pergunta:\n\n- Quem vai usar? Conferente, líder, gerente?\n- O que precisa registrar? Produto, esperado, contado, data?\n- Precisa de relatório? Para quem, com que frequência?\n- Funciona no celular ou só no computador?\n\n## Tipos de requisito\n\n- **Funcional** — o que o sistema faz\n  (ex.: \"registrar a contagem e apontar divergência\")\n- **Não funcional** — como ele se comporta\n  (ex.: \"abrir em menos de 3 segundos\", \"só com login\")\n\n## Por que importa\n\nA maior causa de sistema ruim é entender errado o pedido.\nÉ igual conferir mercadoria sem olhar a nota: você até\nconta, mas não sabe se está certo.\n"}, {"path": "Vaga Flex/05-Leitura/Redes.md", "code": "# Redes e protocolos (resumo simples)\n\nRede é computadores conversando. Protocolo é a regra da\nconversa — como o combinado de como falar e responder.\n\n## Conceitos que caem na vaga\n\n- **IP** — o endereço de cada aparelho na rede\n  (ex.: 192.168.0.10)\n- **DNS** — traduz nome em endereço: você digita o site,\n  o DNS descobre o IP dele\n- **HTTP/HTTPS** — protocolo dos sites e das APIs.\n  O S é de seguro (criptografado)\n- **TCP** — entrega confiável, confere se chegou tudo\n- **UDP** — entrega rápida, sem conferir (vídeo ao vivo,\n  jogos)\n- **Porta** — a \"porta\" do serviço dentro do aparelho:\n  site é 80/443, banco de dados tem a dele\n- **Cliente e servidor** — quem pede (cliente) e quem\n  responde (servidor)\n\n## Na prática da fábrica\n\nColetor, computador da linha, impressora de etiqueta e\nsistema central estão todos na mesma rede. Quando \"o\nsistema caiu\", muitas vezes é rede — o analista precisa\nsaber investigar.\n"}, {"path": "Vaga Flex/05-Leitura/Linux.md", "code": "# Linux e Windows (resumo simples)\n\nA vaga pede os dois. Windows você já conhece do dia a dia.\nLinux é o sistema de muitos servidores — onde os sistemas\nda empresa rodam de verdade.\n\n## Comandos básicos do Linux (terminal)\n\n- ls — lista os arquivos da pasta\n- cd pasta — entra numa pasta (cd .. volta)\n- pwd — mostra onde você está\n- mkdir nome — cria pasta\n- cp arquivo copia — copia arquivo\n- mv antigo novo — move ou renomeia\n- rm arquivo — apaga (sem lixeira, cuidado)\n- cat arquivo — mostra o conteúdo\n- grep texto arquivo — procura texto dentro do arquivo\n- sudo comando — executa como administrador\n\n## Diferenças importantes\n\n- Linux diferencia maiúscula de minúscula nos nomes\n- Permissões: cada arquivo tem dono e quem pode ler,\n  escrever e executar\n- Quase tudo se faz pelo terminal, sem mouse\n\nVocê não precisa decorar: precisa saber que existe e\npesquisar quando precisar. Com o tempo vira hábito.\n"}, {"path": "Vaga Flex/05-Leitura/Ingles-tecnico.md", "code": "# Inglês técnico (resumo simples)\n\nA vaga pede inglês avançado. Na Flex, muita documentação,\nsistema e reunião com outras plantas é em inglês.\nNão precisa ser perfeito: precisa entender e se comunicar.\n\n## Palavras que aparecem todo dia\n\n- requirement — requisito\n- deadline — prazo final\n- meeting — reunião\n- issue / bug — problema / erro\n- deploy — publicar o sistema\n- database — banco de dados\n- network — rede\n- server — servidor\n- user — usuário\n- password — senha\n- report — relatório\n- schedule — cronograma / horário\n- shift — turno\n- quality — qualidade\n- warehouse — armazém / estoque\n\n## Frases úteis\n\n- \"Could you repeat that, please?\" — Pode repetir, por favor?\n- \"I will check and get back to you.\" — Vou verificar e te retorno.\n- \"The system is down.\" — O sistema caiu.\n- \"We need to test it first.\" — Precisamos testar antes.\n\n## Como avançar\n\nUm pouco todo dia vence: 15 minutos de inglês por dia,\njunto com o bloco de estudo, já muda o jogo em 1 ano.\n"}];
+function defaultFiles(){var base=[
 {path:"src/Main.java",code:
 "public class Main {\n"+
 "    public static void main(String[] args) {\n"+
@@ -430,11 +496,11 @@ function defaultFiles(){return [
 "const nome = \"Raylan\";\n"+
 "const idade = 22;\n"+
 "console.log(\"Olá, \" + nome + \"! Você tem \" + idade + \" anos.\");\n"}
-]}
+];return base.concat(STUDY_FILES.map(function(f){return{path:f.path,code:f.code}}))}
 
 /* ============ estado salvo no aparelho (localStorage) ============ */
 var LS_KEY="editor-codigo-app-v1";
-var state={files:defaultFiles(),open:["src/Main.java","src/exemplos/Variaveis.java"],active:"src/Main.java",ytFavs:[],seen:false};
+var state={files:defaultFiles(),open:["src/Main.java","src/exemplos/Variaveis.java"],active:"src/Main.java",ytFavs:[],seen:false,packVersion:2};
 var saveTimer=null;
 function save(){
   try{
@@ -460,6 +526,16 @@ function load(){
       state.active=typeof s.active==="string"?s.active:s.files[0].path;
       state.ytFavs=Array.isArray(s.ytFavs)?s.ytFavs:[];
       state.seen=!!s.seen;
+      state.packVersion=s.packVersion||0;
+      /* migração cuidadosa: entra só o que falta (Faculdade ADS / Vaga Flex),
+         sem apagar nem sobrescrever nenhum arquivo que já é seu */
+      if(state.packVersion<2){
+        STUDY_FILES.forEach(function(f){
+          if(!state.files.some(function(x){return x.path===f.path}))
+            state.files.push({path:f.path,code:f.code});
+        });
+        state.packVersion=2;
+      }
     }
   }catch(e){}
 }
@@ -467,9 +543,17 @@ window.addEventListener("beforeunload",function(){syncFromEditor();save()});
 document.addEventListener("visibilitychange",function(){if(document.hidden){syncFromEditor();save()}});
 function fileByPath(p){for(var i=0;i<state.files.length;i++)if(state.files[i].path===p)return state.files[i];return null}
 function baseName(p){return p.split("/").pop()}
-function langOf(p){if(/\.java$/.test(p))return"java";if(/\.py$/.test(p))return"python";if(/\.js$/.test(p))return"js";return"text"}
-function icoClass(p){var l=langOf(p);return l==="python"?"ico py":l==="js"?"ico js":"ico"}
-function icoLetter(p){var l=langOf(p);return l==="python"?"py":l==="js"?"js":"C"}
+function langOf(p){
+  if(/\.java$/.test(p))return"java";if(/\.py$/.test(p))return"python";
+  if(/\.js$/.test(p))return"js";if(/\.c$/.test(p))return"c";
+  if(/\.cs$/.test(p))return"csharp";if(/\.sql$/.test(p))return"sql";
+  if(/\.html?$/.test(p))return"html";if(/\.css$/.test(p))return"css";
+  if(/\.md$/.test(p))return"md";return"text";
+}
+var LANG_ICO={java:["ico","C"],python:["ico py","py"],js:["ico js","js"],c:["ico c","C"],
+  csharp:["ico cs","C#"],sql:["ico sql","SQL"],html:["ico html","</>"],css:["ico css","#"],md:["ico md","md"],text:["ico","·"]};
+function icoClass(p){return (LANG_ICO[langOf(p)]||LANG_ICO.text)[0]}
+function icoLetter(p){return (LANG_ICO[langOf(p)]||LANG_ICO.text)[1]}
 
 /* ============ toast / modal ============ */
 var toastTimer=null;
@@ -481,21 +565,36 @@ $("modalBox").addEventListener("click",function(e){if(e.target===this)closeModal
 /* ============ árvore do projeto ============ */
 var closedDirs={};
 function renderTree(){
-  var dirs={};
+  var root={dirs:{},files:[]};
   state.files.forEach(function(f){
-    var parts=f.path.split("/");var dir=parts.slice(0,-1).join("/");
-    (dirs[dir]=dirs[dir]||[]).push(f);
+    var parts=f.path.split("/"),node=root;
+    for(var i=0;i<parts.length-1;i++){
+      var key=parts.slice(0,i+1).join("/");
+      if(!node.dirs[parts[i]])node.dirs[parts[i]]={path:key,dirs:{},files:[]};
+      node=node.dirs[parts[i]];
+    }
+    node.files.push(f);
   });
-  var html='<div class="tnode dir"><span class="ico folder">📁</span> meu-projeto-java</div>';
-  Object.keys(dirs).sort().forEach(function(dir){
-    var closed=closedDirs[dir];
-    html+='<div class="kids"><div class="tnode dir" data-dir="'+esc(dir)+'"><span>'+(closed?"▸":"▾")+'</span><span class="ico folder">📁</span> '+esc(dir.split("/").pop())+
-      (dir==="src"?' <span class="sub">· onde fica o Java</span>':"")+"</div>";
+  function dirHtml(name,node){
+    var closed=closedDirs[node.path];
+    var sub=node.path==="src"?' <span class="sub">· onde fica o Java</span>':
+      node.path==="Faculdade ADS"?' <span class="sub">· UniNorte</span>':
+      node.path==="Vaga Flex"?' <span class="sub">· Analista</span>':"";
+    var html='<div class="tnode dir" data-dir="'+esc(node.path)+'"><span>'+(closed?"▸":"▾")+'</span><span class="ico folder">📁</span> '+esc(name)+sub+"</div>";
     html+='<div class="kids'+(closed?" closed":"")+'">';
-    dirs[dir].slice().sort(function(a,b){return a.path<b.path?-1:1}).forEach(function(f){
+    Object.keys(node.dirs).sort().forEach(function(k){html+=dirHtml(k,node.dirs[k])});
+    node.files.slice().sort(function(a,b){return a.path<b.path?-1:1}).forEach(function(f){
       html+='<div class="tnode'+(f.path===state.active?" active":"")+'" data-file="'+esc(f.path)+'"><span class="'+icoClass(f.path)+'">'+icoLetter(f.path)+"</span> "+esc(baseName(f.path))+"</div>";
     });
-    html+="</div></div>";
+    return html+"</div>";
+  }
+  var html='<div class="tnode dir"><span class="ico folder">📁</span> meu-projeto-java</div>';
+  ["src"].forEach(function(k){if(root.dirs[k])html+='<div class="kids">'+dirHtml(k,root.dirs[k])+"</div>"});
+  Object.keys(root.dirs).sort().forEach(function(k){
+    if(k!=="src")html+=dirHtml(k,root.dirs[k]);
+  });
+  root.files.forEach(function(f){
+    html+='<div class="tnode'+(f.path===state.active?" active":"")+'" data-file="'+esc(f.path)+'"><span class="'+icoClass(f.path)+'">'+icoLetter(f.path)+"</span> "+esc(baseName(f.path))+"</div>";
   });
   $("treeBody").innerHTML=html;
   Array.prototype.forEach.call($("treeBody").querySelectorAll("[data-file]"),function(el){
@@ -522,7 +621,7 @@ function renderTabs(){
   var f=fileByPath(state.active);
   if(f){
     var parts=f.path.split("/");
-    $("crumb").innerHTML="meu-projeto-java › "+parts.slice(0,-1).map(esc).join(" › ")+" › <b>"+esc(baseName(f.path))+"</b>"+
+    $("crumb").innerHTML=(parts[0]==="src"?"meu-projeto-java › ":"")+parts.slice(0,-1).map(esc).join(" › ")+(parts.length>1?" › ":"")+"<b>"+esc(baseName(f.path))+"</b>"+
       (langOf(f.path)==="java"?" › class "+esc(baseName(f.path).replace(/\.java$/,"")):"");
   }
 }
@@ -702,7 +801,7 @@ $("btnNewClass2").addEventListener("click",newClassDialog);
 
 $("btnFormat").addEventListener("click",function(){
   var lang=langOf(state.active);
-  if(lang==="python"){toast("Formatar é pro Java/JS aqui.");return}
+  if(["python","sql","md","html"].indexOf(lang)>=0){toast("Formatar é pro Java, C, C#, JS e CSS aqui.");return}
   var lines=codeEl.value.split("\n"),out=[],depth=0;
   lines.forEach(function(raw){
     var line=raw.trim();
@@ -784,7 +883,7 @@ $("btnComment").addEventListener("click",function(){
   var ls=v.lastIndexOf("\n",s-1)+1;
   var le=v.indexOf("\n",s);if(le<0)le=v.length;
   var line=v.slice(ls,le);
-  var marker=langOf(state.active)==="python"?"# ":"// ";
+  var lg=langOf(state.active);var marker=lg==="python"?"# ":lg==="sql"?"-- ":"// ";
   var newLine;
   if(line.trim().indexOf(marker.trim())===0)newLine=line.replace(marker,"").replace(marker.trim(),"");
   else newLine=line.replace(/^(\s*)/,"$1"+marker);
@@ -908,41 +1007,57 @@ $("btnClearConsole").addEventListener("click",function(){consoleEl.innerHTML=""}
 $("btnHideBottom").addEventListener("click",function(){$("bottom").classList.add("closed")});
 
 /* ============ Run de verdade (Wandbox) ============ */
-var COMPILERS={java:"openjdk-jdk-21+35",python:"cpython-3.12.16",js:"nodejs-20.17.0"};
+var COMPILERS={java:"openjdk-jdk-21+35",python:"cpython-3.12.16",c:"gcc-13.2.0-c",csharp:"mono-6.12.0.199"};
+var LANG_NAMES={java:"Java",python:"Python",js:"JavaScript",c:"C",csharp:"C#",sql:"SQL",html:"HTML",css:"CSS",md:"texto"};
 var running=false;
+var lastConsoleError="";
 function stdinValue(){
   var v=$("stdin").value;
   if(!v)return "";
   return v.replace(/\\n/g,"\n").replace(/\\t/g,"\t")+"\n";
 }
+function runDone(btn){running=false;btn.disabled=false;btn.textContent="▶ Run"}
 function runCode(){
   if(running)return;
   syncFromEditor();save();
   var f=fileByPath(state.active);if(!f)return;
   var lang=langOf(f.path);
   showBottom("console");
-  consoleEl.innerHTML="";
-  if(!COMPILERS[lang]){
+  consoleEl.innerHTML="";lastConsoleError="";
+  var btn=$("btnRun");
+  if(lang==="js"){runJSLocal(f);return}
+  if(lang==="sql"){runSQL(f,btn);return}
+  if(lang==="html"){runHTMLPreview(f);return}
+  if(lang==="css"||lang==="md"||lang==="text"){
     conLine("▶ Run — "+baseName(f.path),"cmd");
-    conLine("Este tipo de arquivo não executa. Abre um .java, .py ou .js pra rodar.","err");
+    if(lang==="css")conLine("CSS é o visual da página: abre o index.html da mesma pasta e aperta Run pra ver a prévia com este estilo.","dim");
+    else conLine("Este arquivo é leitura: lê com calma aqui no editor. Pra executar, abre um .java, .py, .c, .cs, .sql, .js ou .html.","dim");
     return;
   }
-  var langName=lang==="java"?"Java":lang==="python"?"Python":"JavaScript";
+  if(!COMPILERS[lang]){
+    conLine("▶ Run — "+baseName(f.path),"cmd");
+    conLine("Este tipo de arquivo não executa.","err");
+    return;
+  }
+  var langName=LANG_NAMES[lang]||lang;
   conLine("▶ Run "+baseName(f.path)+" ("+langName+")","cmd");
   if(lang==="java"&&/Scanner|System\.in/.test(f.code)&&!$("stdin").value.trim()){
     conLine("Dica: este código lê entrada (Scanner). Escreve os valores no campo Entrada aqui em cima — ex.: Raylan\\n22 — e roda de novo se der erro.","dim");
   }
   conLine("Executando no servidor… (precisa de internet)","dim");
-  running=true;
-  var btn=$("btnRun");btn.disabled=true;btn.textContent="⏳ Rodando…";
+  running=true;btn.disabled=true;btn.textContent="⏳ Rodando…";
   var code=f.code;
   var body={compiler:COMPILERS[lang],stdin:stdinValue()};
   if(lang==="java"){
     /* no Wandbox o arquivo principal se chama prog.java: tira só o public
-       da classe principal pra compilar; o código salvo fica como você escreveu */
+       da classe principal pra compilar; o código salvo fica como você escreveu.
+       Classes juntas: manda só as .java da MESMA pasta (Produto da Vaga Flex
+       não mistura com o Produto dos exemplos). */
     code=code.replace(/^([ \t]*)public[ \t]+(?=(?:final[ \t]+|abstract[ \t]+|sealed[ \t]+)?(?:class|enum|interface|record)\b)/gm,"$1");
-    var extras=state.files.filter(function(x){return x.path!==f.path&&/\.java$/.test(x.path)})
-      .map(function(x){return{file:baseName(x.path),code:x.code}});
+    var dir=f.path.split("/").slice(0,-1).join("/");
+    var extras=state.files.filter(function(x){
+        return x.path!==f.path&&/\.java$/.test(x.path)&&x.path.split("/").slice(0,-1).join("/")===dir;
+      }).map(function(x){return{file:baseName(x.path),code:x.code}});
     if(extras.length)body.codes=extras;
   }
   body.code=code;
@@ -958,9 +1073,10 @@ function runCode(){
     if(!res.ok)throw new Error("HTTP "+res.status);
     return res.json();
   }).then(function(data){
-    var out=(data.program_output||"").replace(/\uFEFF/g,"");
-    var err=[data.compiler_error,data.program_error].filter(Boolean).join("\n").replace(/\uFEFF/g,"").trim();
-    err=err.split("prog.java").join(baseName(f.path)).split("prog.py").join(baseName(f.path)).split("prog.js").join(baseName(f.path));
+    var out=(data.program_output||"").replace(/﻿/g,"");
+    var err=[data.compiler_error,data.program_error].filter(Boolean).join("\n").replace(/﻿/g,"").trim();
+    ["prog.java","prog.py","prog.js","prog.c","prog.cs"].forEach(function(n){err=err.split(n).join(baseName(f.path))});
+    lastConsoleError=err;
     consoleEl.innerHTML="";
     conLine("▶ Run "+baseName(f.path)+" ("+langName+")","cmd");
     if(out)con(esc(out)+(out.slice(-1)==="\n"?"":"\n"));
@@ -968,15 +1084,135 @@ function runCode(){
     if(!out&&!err)conLine("(sem saída — o programa rodou mas não imprimiu nada)","dim");
     var status=(data.status==null||data.status==="")?(err?"1":"0"):String(data.status);
     conLine("Process finished with exit code "+status,status==="0"?"ok":"err");
-    if(err&&lang==="java")conLine("Confere a aba Problems — ela explica os erros mais comuns em português.","dim");
+    if(err)conLine("Dica: abre o 🤖 Agente e toca em “Explicar o erro” — ele traduz o erro em português.","dim");
   }).catch(function(){
     if(timer)clearTimeout(timer);
     consoleEl.innerHTML="";
     conLine("▶ Run "+baseName(f.path),"cmd");
     conLine("Não consegui falar com o servidor de execução (Wandbox). Confere sua internet e tenta de novo — seu código continua salvo no aparelho.","err");
-  }).then(function(){
-    running=false;btn.disabled=false;btn.textContent="▶ Run";
+    lastConsoleError="sem conexão com o servidor de execução";
+  }).then(function(){runDone(btn)});
+}
+/* JavaScript roda aqui no aparelho, numa página isolada (iframe);
+   o console.log de lá cai neste Console via postMessage */
+var jsRunSeq=0;
+window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||d.__editorJS!==jsRunSeq)return;
+  if(d.type==="log")conLine(d.text);
+  else if(d.type==="done"){
+    if(!d.logs)conLine("(sem saída — usa console.log(...) pra mostrar algo)","dim");
+    conLine("Process finished with exit code 0","ok");
+  }else if(d.type==="error"){
+    lastConsoleError=d.text;
+    conLine("Erro: "+d.text,"err");
+    if(/fetch|network|failed/i.test(d.text))conLine("Parece erro de rede: esse exemplo busca dados na internet — confere a conexão.","dim");
+    conLine("Process finished with exit code 1","err");
+  }
+});
+function runJSLocal(f){
+  conLine("▶ Run "+baseName(f.path)+" (JavaScript, no aparelho)","cmd");
+  jsRunSeq++;
+  var seq=jsRunSeq;
+  var userCode=f.code.replace(/<\/script>/gi,"<\\/script>");
+  var doc="<!doctype html><html><body><script>\n"+
+    "var seq="+seq+",logs=0;\n"+
+    "function fmt(v){if(typeof v==='string')return v;try{return JSON.stringify(v)}catch(e){return String(v)}}\n"+
+    "function send(t,text){parent.postMessage({__editorJS:seq,type:t,text:text,logs:logs},'*')}\n"+
+    "console.log=function(){logs++;send('log',Array.prototype.map.call(arguments,fmt).join(' '))};\n"+
+    "console.error=function(){logs++;send('log','ERRO: '+Array.prototype.map.call(arguments,fmt).join(' '))};\n"+
+    "console.warn=console.log;\n"+
+    "window.addEventListener('error',function(e){send('error',e.message||'erro')});\n"+
+    "window.addEventListener('unhandledrejection',function(e){send('error',String(e.reason&&e.reason.message||e.reason))});\n"+
+    "<\/script><script>\n"+userCode+"\n<\/script><script>\n"+
+    "setTimeout(function(){send('done','')},"+(/fetch|await/.test(f.code)?6000:800)+");\n"+
+    "<\/script></body></html>";
+  var old=$("jsRunner");if(old)old.remove();
+  var fr=document.createElement("iframe");
+  fr.id="jsRunner";fr.setAttribute("sandbox","allow-scripts");
+  fr.style.display="none";fr.title="Executando JavaScript";
+  document.body.appendChild(fr);
+  fr.srcdoc=doc;
+}
+/* SQL roda aqui no aparelho com SQLite (sql.js, carrega uma vez) */
+var sqlReady=null;
+function loadSQL(){
+  if(sqlReady)return sqlReady;
+  sqlReady=new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js";
+    s.onload=function(){
+      initSqlJs({locateFile:function(file){
+        return "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+file;
+      }}).then(resolve,reject);
+    };
+    s.onerror=reject;
+    document.head.appendChild(s);
   });
+  return sqlReady;
+}
+function runSQL(f,btn){
+  conLine("▶ Run "+baseName(f.path)+" (SQL — SQLite no aparelho)","cmd");
+  conLine("Carregando o banco… (só na primeira vez precisa de internet)","dim");
+  running=true;btn.disabled=true;btn.textContent="⏳ Rodando…";
+  loadSQL().then(function(SQL){
+    var db=new SQL.Database();
+    var sql=f.code.split("\n").filter(function(l){return !/^\s*\./.test(l)}).join("\n");
+    var results=db.exec(sql);
+    consoleEl.innerHTML="";
+    conLine("▶ Run "+baseName(f.path)+" (SQL — SQLite no aparelho)","cmd");
+    if(!results.length)conLine("(rodou, sem consulta pra mostrar — um SELECT mostra a tabela aqui)","dim");
+    results.forEach(function(r){
+      var widths=r.columns.map(function(c,i){
+        var w=String(c).length;
+        r.values.forEach(function(row){w=Math.max(w,String(row[i]==null?"NULL":row[i]).length)});
+        return w;
+      });
+      function line(cells){
+        return cells.map(function(c,i){
+          var s=String(c==null?"NULL":c);
+          while(s.length<widths[i])s+=" ";
+          return s;
+        }).join(" | ");
+      }
+      conLine(line(r.columns),"cmd");
+      conLine(widths.map(function(w){return new Array(w+1).join("-")}).join("-+-"),"dim");
+      r.values.forEach(function(row){conLine(line(row))});
+      conLine("("+r.values.length+" linha"+(r.values.length===1?"":"s")+")","dim");
+    });
+    conLine("Process finished with exit code 0","ok");
+    db.close();
+  }).catch(function(e){
+    lastConsoleError=String(e&&e.message||e);
+    conLine("Erro no SQL: "+lastConsoleError,"err");
+    conLine("Confere vírgulas, aspas simples nos textos e o ; no fim de cada comando.","dim");
+    conLine("Process finished with exit code 1","err");
+  }).then(function(){runDone(btn)});
+}
+/* HTML: prévia com o CSS e o JS da mesma pasta juntos */
+function runHTMLPreview(f){
+  conLine("▶ Prévia de "+baseName(f.path)+" (no aparelho)","cmd");
+  var dir=f.path.split("/").slice(0,-1).join("/");
+  function sibling(name){
+    var x=fileByPath(dir?dir+"/"+name:name);
+    return x?x.code:null;
+  }
+  var html=f.code;
+  html=html.replace(/<link[^>]*href="([^"]+\.css)"[^>]*>/gi,function(m,href){
+    var css=sibling(href.split("/").pop());
+    return css!=null?"<style>\n"+css+"\n</style>":m;
+  });
+  html=html.replace(/<script[^>]*src="([^"]+\.js)"[^>]*><\/script>/gi,function(m,src){
+    var js=sibling(src.split("/").pop());
+    return js!=null?"<script>\n"+js+"\n<\/script>":m;
+  });
+  openModal("<h2>Prévia — "+esc(baseName(f.path))+"</h2>"+
+    "<p>A página rodando aqui, com o CSS e o JS da mesma pasta. Toca no botão dela pra testar.</p>"+
+    '<iframe id="previewFrame" title="Prévia da página" sandbox="allow-scripts"></iframe>'+
+    '<div class="row"><button class="primary" id="prevClose">Voltar ao código</button></div>');
+  $("previewFrame").srcdoc=html;
+  $("prevClose").addEventListener("click",closeModal);
+  conLine("Prévia aberta ✓","ok");
 }
 $("btnRun").addEventListener("click",runCode);
 /* atalhos do teclado físico */
@@ -1194,7 +1430,7 @@ $("btnReset").addEventListener("click",function(){
   $("resetCancel").addEventListener("click",closeModal);
   $("resetOk").addEventListener("click",function(){
     var favs=state.ytFavs;
-    state={files:defaultFiles(),open:["src/Main.java","src/exemplos/Variaveis.java"],active:"src/Main.java",ytFavs:favs,seen:true};
+    state={files:defaultFiles(),open:["src/Main.java","src/exemplos/Variaveis.java"],active:"src/Main.java",ytFavs:favs,seen:true,packVersion:2};
     closeModal();$("welcome").classList.remove("open");
     renderTree();renderTabs();loadIntoEditor();save();
     toast("Exemplos restaurados ✓");
@@ -1207,10 +1443,274 @@ if(!fileByPath(state.active))state.active=state.files[0].path;
 state.open=state.open.filter(function(p){return fileByPath(p)});
 if(!state.open.length)state.open=[state.active];
 renderTree();renderTabs();loadIntoEditor();renderFavs();
-conLine("meu-projeto-java — pronto. Aperta ▶ Run pra executar de verdade (Java, Python, JavaScript).","dim");
+conLine("meu-projeto-java — pronto. Aperta ▶ Run pra executar de verdade (Java, Python, C, C#, SQL, JavaScript, HTML).","dim");
 conLine("Dica: digita sout e aperta Tab. Arquivos salvam sozinhos neste aparelho. Ctrl+S salva, Ctrl+Enter roda.","dim");
 save();
 if(!state.seen)$("welcome").classList.add("open");
+</script>
+<script>
+/* ============ Meu plano ============ */
+$("btnPlano").addEventListener("click",function(){
+  openModal("<h2>🎓 Meu plano</h2>"+
+  "<p>Do ponto onde você está até a vaga de Analista/Desenvolvedor. Um passo de cada vez — as pastas deste editor acompanham o caminho.</p>"+
+  '<div class="planStep"><span class="n">1</span><div><b>Encceja 2027 — concluir o ensino médio</b>'+
+  "<p>É a porta de entrada: sem ensino médio completo não dá pra entrar na faculdade. Fica de olho no edital de 2027 e se inscreve assim que abrir.</p></div></div>"+
+  '<div class="planStep"><span class="n">2</span><div><b>Java + Spring Boot — sua linguagem principal</b>'+
+  "<p>Continua o bloco de estudo da noite (DevDojo aqui do lado, no YouTube). Depois do Java básico: Spring Boot, que é o que as empresas usam pra fazer sistemas e APIs.</p></div></div>"+
+  '<div class="planStep"><span class="n">3</span><div><b>UniNorte — ADS EAD, polo do Centro</b>'+
+  "<p>Análise e Desenvolvimento de Sistemas a distância, polo do Centro (Av. Getúlio Vargas, 604). A pasta <b>Faculdade ADS</b> aqui do editor já adianta as matérias: Python, C, C#, lógica, SQL e web.</p></div></div>"+
+  '<div class="planStep"><span class="n">4</span><div><b>Vaga de Analista / Desenvolvedor</b>'+
+  "<p>Com diploma + Java/Spring + SQL, você se candidata às vagas de TI — tipo a de Analista de Sistemas da Flex. A pasta <b>Vaga Flex</b> mostra o que esse tipo de vaga pede: SQL avançado, APIs REST, testes, UML, Scrum, redes, Linux e inglês técnico.</p></div></div>"+
+  '<div class="row"><button id="planoADS">Abrir Faculdade ADS</button><button id="planoFlex">Abrir Vaga Flex</button></div>'+
+  '<div class="row"><button class="primary" id="planoClose">Voltar ao código</button></div>');
+  $("planoClose").addEventListener("click",closeModal);
+  $("planoADS").addEventListener("click",function(){closeModal();openFile("Faculdade ADS/00-comece-aqui.md")});
+  $("planoFlex").addEventListener("click",function(){closeModal();openFile("Vaga Flex/00-comece-aqui.md")});
+});
+
+/* ============ Agente: ajuda local (sem IA na nuvem) ============ */
+var AGENT_KEY="editor-agente-sessoes-v1";
+var agent={sessions:[],active:null};
+function agentSave(){
+  try{localStorage.setItem(AGENT_KEY,JSON.stringify(agent))}catch(e){}
+}
+function agentLoad(){
+  try{
+    var s=JSON.parse(localStorage.getItem(AGENT_KEY)||"null");
+    if(s&&Array.isArray(s.sessions))agent=s;
+  }catch(e){}
+  if(!agent.sessions.length)newSession(true);
+  if(!agent.sessions.some(function(x){return x.id===agent.active}))agent.active=agent.sessions[0].id;
+}
+function newSession(silent){
+  var n=agent.sessions.length+1;
+  var s={id:Date.now()+Math.random(),title:"Sessão "+n,msgs:[
+    {who:"bot",text:"Oi, Raylan! Sou a ajuda local deste editor. Abre um arquivo e toca em Explicar, Refatorar ou Revisar — ou me pergunta sobre o código aberto. Pra conversar de verdade com IA, é no Muse."}
+  ]};
+  agent.sessions.push(s);agent.active=s.id;
+  agentSave();renderAgent();
+  if(!silent)toast("Nova sessão criada ✓");
+}
+function curSession(){
+  for(var i=0;i<agent.sessions.length;i++)if(agent.sessions[i].id===agent.active)return agent.sessions[i];
+  return agent.sessions[0];
+}
+function renderAgent(){
+  $("agentSessions").innerHTML=agent.sessions.map(function(s){
+    return '<span class="sess'+(s.id===agent.active?" active":"")+'" data-sess="'+s.id+'">'+esc(s.title)+
+      '<button class="x" data-delsess="'+s.id+'" title="Apagar sessão">✕</button></span>';
+  }).join("");
+  Array.prototype.forEach.call($("agentSessions").querySelectorAll("[data-sess]"),function(el){
+    el.addEventListener("click",function(e){
+      if(e.target.hasAttribute("data-delsess"))return;
+      agent.active=+el.getAttribute("data-sess");agentSave();renderAgent();
+    });
+  });
+  Array.prototype.forEach.call($("agentSessions").querySelectorAll("[data-delsess]"),function(el){
+    el.addEventListener("click",function(){
+      var id=+el.getAttribute("data-delsess");
+      agent.sessions=agent.sessions.filter(function(s){return s.id!==id});
+      if(!agent.sessions.length)newSession(true);
+      if(agent.active===id)agent.active=agent.sessions[0].id;
+      agentSave();renderAgent();
+    });
+  });
+  var s=curSession();
+  $("agentMsgs").innerHTML=s.msgs.map(function(m,i){
+    var html='<div class="msg '+m.who+'">'+esc(m.text);
+    if(m.code)html+="<pre>"+esc(m.code)+"</pre>";
+    if(m.code&&m.applyTo)html+='<div class="row"><button class="primary" data-apply="'+i+'">Aplicar em '+esc(baseName(m.applyTo))+'</button><button data-copycode="'+i+'">Copiar</button></div>';
+    else if(m.code)html+='<div class="row"><button data-copycode="'+i+'">Copiar código</button></div>';
+    return html+"</div>";
+  }).join("");
+  $("agentMsgs").scrollTop=$("agentMsgs").scrollHeight;
+  Array.prototype.forEach.call($("agentMsgs").querySelectorAll("[data-copycode]"),function(el){
+    el.addEventListener("click",function(){
+      var m=curSession().msgs[+el.getAttribute("data-copycode")];
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(m.code).then(function(){toast("Código copiado ✓")});
+      else toast("Não consegui copiar neste navegador.");
+    });
+  });
+  Array.prototype.forEach.call($("agentMsgs").querySelectorAll("[data-apply]"),function(el){
+    el.addEventListener("click",function(){
+      var m=curSession().msgs[+el.getAttribute("data-apply")];
+      openModal("<h2>Aplicar no arquivo?</h2><p>Substituir o conteúdo de <b>"+esc(m.applyTo)+"</b> pelo código sugerido? O que tá lá agora sai. (Só aplica com seu OK — nada muda sozinho.)</p>"+
+        '<div class="row"><button id="applyCancel">Cancelar</button><button class="primary" id="applyOk">Aplicar</button></div>');
+      $("applyCancel").addEventListener("click",closeModal);
+      $("applyOk").addEventListener("click",function(){
+        var f=fileByPath(m.applyTo);
+        if(f){f.code=m.code;if(state.active===m.applyTo)loadIntoEditor();saveSoon()}
+        closeModal();toast("Aplicado em "+baseName(m.applyTo)+" ✓");
+      });
+    });
+  });
+}
+function agentSay(text,code,applyTo){
+  curSession().msgs.push({who:"bot",text:text,code:code||null,applyTo:applyTo||null});
+  agentSave();renderAgent();
+}
+function agentAsk(text){
+  curSession().msgs.push({who:"me",text:text});
+  agentSave();renderAgent();
+}
+
+/* --- leitura do código aberto (padrões, sem fingir IA) --- */
+function codeFacts(){
+  syncFromEditor();
+  var f=fileByPath(state.active);
+  var src=f?f.code:"";
+  return {f:f,src:src,lang:f?langOf(f.path):"text",lines:src.split("\n").length};
+}
+function explainCode(){
+  var c=codeFacts();
+  if(!c.f){agentSay("Abre um arquivo primeiro, aí eu explico o que ele faz.");return}
+  var s=c.src,parts=[];
+  parts.push("Arquivo aberto: "+c.f.path+" ("+(LANG_NAMES[c.lang]||c.lang)+", "+c.lines+" linhas). Lendo o código, é isto que ele faz:");
+  var m;
+  if(m=s.match(/class\s+(\w+)/))parts.push("• Define a classe "+m[1]+(c.lang==="java"?" — em Java, tudo fica dentro de uma classe.":" — o molde pra criar objetos."));
+  if(/static\s+void\s+main|int\s+main\s*\(|static\s+void\s+Main/.test(s))parts.push("• Tem o método main: é por onde o programa começa quando você aperta Run.");
+  if(/Scanner|System\.in/.test(s))parts.push("• Lê entrada do usuário com Scanner — escreve os valores no campo Entrada, em cima do console, antes de rodar.");
+  if(/input\s*\(|Console\.ReadLine|scanf/.test(s))parts.push("• Lê entrada do usuário — escreve os valores no campo Entrada, em cima do console.");
+  if(/\bif\s*\(|^\s*if\s+/m.test(s))parts.push("• Usa if/else pra decidir um caminho conforme uma condição (se/senão).");
+  if(/\bfor\s*\(|^\s*for\s+/m.test(s))parts.push("• Usa laço for pra repetir uma tarefa várias vezes sem copiar código.");
+  if(/\bwhile\s*\(|^\s*while\s+/m.test(s))parts.push("• Usa while: repete enquanto a condição for verdade.");
+  if(/ArrayList|lista|\[.*\]/.test(s)&&/add\(|append/.test(s))parts.push("• Guarda vários itens numa lista e percorre um por um.");
+  if(/try\s*\{/.test(s))parts.push("• Usa try/catch: prevê o erro e mostra mensagem clara em vez de quebrar.");
+  if(/System\.out\.print|print\(|printf|Console\.WriteLine|console\.log/.test(s))parts.push("• Mostra resultado na tela (é o que aparece no Console quando roda).");
+  if(/CREATE TABLE/i.test(s))parts.push("• Cria tabela(s) no banco de dados (CREATE TABLE).");
+  if(/INSERT INTO/i.test(s))parts.push("• Insere linhas na tabela (INSERT).");
+  if(/SELECT/i.test(s))parts.push("• Consulta dados com SELECT"+(/JOIN/i.test(s)?", juntando tabelas com JOIN":"")+( /GROUP BY/i.test(s)?" e agrupando com GROUP BY pra resumir":"")+".");
+  if(/fetch\s*\(/.test(s))parts.push("• Busca dados de uma API com fetch (precisa de internet) e mostra a resposta.");
+  if(/function\s+\w+|def\s+\w+/.test(s))parts.push("• Define função(ões) reutilizável(is): bloco com nome que você chama quando precisa.");
+  if(c.lang==="md")parts.push("• É um texto de leitura (resumo pra estudar), não executa. Lê com calma e volta pro código.");
+  if(c.lang==="html")parts.push("• É a estrutura de uma página. Aperta Run pra ver a prévia com o CSS e o JS da mesma pasta.");
+  if(c.lang==="css")parts.push("• É o visual da página (cores, tamanhos). Abre o index.html da pasta e aperta Run pra ver.");
+  if(parts.length===1)parts.push("• Não achei os padrões mais comuns aqui. Aperta Run e olha a saída no Console — ou me pergunta uma palavra específica do código.");
+  parts.push("Quer testar? Muda um valor, aperta ▶ Run e compara a saída.");
+  agentSay(parts.join("\n"));
+}
+function formatCodeText(src){
+  var lines=src.split("\n"),out=[],depth=0;
+  lines.forEach(function(raw){
+    var line=raw.trim();
+    if(!line){out.push("");return}
+    var d=line.charAt(0)==="}"?Math.max(0,depth-1):depth;
+    out.push(new Array(d*4+1).join(" ")+line);
+    depth=Math.max(0,depth+(line.match(/\{/g)||[]).length-(line.match(/\}/g)||[]).length);
+  });
+  return out.join("\n");
+}
+function refactorCode(){
+  var c=codeFacts();
+  if(!c.f){agentSay("Abre um arquivo primeiro.");return}
+  if(["python","sql","md","html"].indexOf(c.lang)>=0){
+    agentSay("Pra "+(LANG_NAMES[c.lang]||c.lang)+" eu não refatoro sozinho aqui — a indentação faz parte da linguagem. Dica: nomes claros nas variáveis e um comentário no topo explicando o que o arquivo faz já deixam o código bem mais legível. Quer que eu explique o arquivo? Toca em Explicar.");
+    return;
+  }
+  var formatted=formatCodeText(c.src);
+  var changed=formatted!==c.src;
+  var suggestion=formatted;
+  agentSay(changed?
+    "Refatoração simples e segura pra "+baseName(c.f.path)+": organizei a indentação (espaços) pra cada bloco ficar no nível certo. Não mudei nenhuma instrução — só o visual. Confere e, se quiser, aplica (só muda com seu OK):":
+    "O "+baseName(c.f.path)+" já tá bem indentado — não achei o que arrumar sem risco. Segue ele como está; se quiser, copia e compara. Pra refatorar de verdade (renomear, quebrar em métodos), me chama no Muse com o código.",
+    suggestion,c.f.path);
+}
+function reviewCode(){
+  var c=codeFacts();
+  if(!c.f){agentSay("Abre um arquivo primeiro.");return}
+  var notes=[];
+  if(c.lang==="java"){
+    var probs=analyze();
+    probs.forEach(function(p){notes.push((p.sev==="warn"?"⚠ ":"✕ ")+p.msg+". "+p.hint)});
+  }
+  var longLines=c.src.split("\n").filter(function(l){return l.length>100}).length;
+  if(longLines)notes.push("⚠ "+longLines+" linha(s) muito longa(s) (mais de 100 caracteres) — quebrar em duas facilita ler no celular.");
+  if(!/\/\/|#|--/.test(c.src)&&c.lang!=="md")notes.push("⚠ Sem nenhum comentário. Um comentário no topo dizendo o que o arquivo faz ajuda você mesmo daqui a um mês.");
+  if(/\b(x|y|a|b|temp|teste123)\b\s*=/.test(c.src))notes.push("⚠ Tem variável com nome genérico (x, y, temp…). Nome que diz o que guarda (ex.: quantidadeContada) deixa o código se explicar sozinho.");
+  if(/System\.out\.println\([^)]*\)\s*;\s*\n\s*System\.out\.println/.test(c.src))notes.push("• Vários println seguidos: dá pra juntar com + ou usar \\n dentro do texto. Não é erro, só encurta.");
+  if(!notes.length)notes.push("✓ Não achei problema nos checks que faço aqui (chaves, ;, aspas, nome da classe, main, comentários, linha longa). Aperta Run pra confirmar executando.");
+  agentSay("Revisão de "+baseName(c.f.path)+" (checks locais, os mesmos da aba Problems + legibilidade):\n"+notes.join("\n"));
+}
+function explainError(){
+  var c=codeFacts();
+  var err=lastConsoleError;
+  if(!err){
+    agentSay("Ainda não tenho erro registrado nesta sessão. Aperta ▶ Run no arquivo; se der erro, volta aqui e toca em “Explicar o erro” que eu traduzo a mensagem.");
+    return;
+  }
+  var tips=[];
+  if(/';' expected|expected ';'/.test(err))tips.push("Falta ponto e vírgula (;) no fim de alguma instrução. Olha o número da linha na mensagem e o fim da linha anterior.");
+  if(/cannot find symbol/.test(err))tips.push("“cannot find symbol” = você usou um nome que o Java não conhece: variável não declarada, erro de digitação no nome, ou método que não existe. Confere a escrita letra por letra.");
+  if(/class .* is public, should be declared in a file named/.test(err))tips.push("A classe public tem nome diferente do arquivo. Em Java os dois têm que ser iguais.");
+  if(/illegal start|not a statement/.test(err))tips.push("Tem algo escrito fora do lugar (chave a mais/a menos ou instrução solta). Confere as chaves { } do bloco da linha indicada.");
+  if(/NoSuchElement|InputMismatch/.test(err))tips.push("O Scanner tentou ler e não achou valor (ou achou texto onde esperava número). Escreve a entrada no campo Entrada, em cima do console — ex.: Raylan\\n22 — e roda de novo.");
+  if(/NullPointer/.test(err))tips.push("NullPointerException: você usou algo que ainda é null (não foi criado com new). Procura a linha indicada e vê qual variável não foi inicializada.");
+  if(/ArrayIndexOutOfBounds|IndexOutOfBounds/.test(err))tips.push("Você acessou uma posição que não existe na lista/vetor. Lembra: a contagem começa no 0, então uma lista de 3 itens vai de 0 a 2.");
+  if(/ArithmeticException|\/ by zero/.test(err))tips.push("Divisão por zero. Confere o divisor antes de dividir (if) — tem exemplo na pasta Vaga Flex, TratamentoDeErro.java.");
+  if(/IndentationError/.test(err))tips.push("Erro de indentação no Python: os espaços do começo da linha marcam o bloco. Alinha o bloco todo com 4 espaços.");
+  if(/SyntaxError/.test(err))tips.push("Erro de sintaxe: algo escrito fora da regra da linguagem (parêntese, dois-pontos ou aspas). Olha a linha indicada.");
+  if(/NameError|is not defined/.test(err))tips.push("Nome não definido: variável usada antes de existir ou com erro de digitação.");
+  if(/no such table|no such column/i.test(err))tips.push("O SQL não achou a tabela/coluna: confere o nome e se o CREATE TABLE rodou antes do SELECT/INSERT.");
+  if(!tips.length)tips.push("Não reconheci esse erro nos padrões que conheço. Copia a mensagem e me manda no Muse que eu explico linha por linha. Dica geral: o número da linha na mensagem é onde olhar primeiro.");
+  agentSay("Erro do último Run em "+(c.f?baseName(c.f.path):"arquivo")+":\n"+err.slice(0,600)+"\n\nEm português simples:\n"+tips.join("\n"));
+}
+var EXAMPLES={
+  java:{name:"ExemploConferencia.java",code:"public class ExemploConferencia {\n    public static void main(String[] args) {\n        int esperado = 100;\n        int contado = 97;\n\n        if (contado == esperado) {\n            System.out.println(\"Conferência OK\");\n        } else if (contado < esperado) {\n            System.out.println(\"Faltando: \" + (esperado - contado));\n        } else {\n            System.out.println(\"Sobrando: \" + (contado - esperado));\n        }\n    }\n}\n"},
+  python:{name:"exemplo-conferencia.py",code:"# Conferência em Python\nesperado = 100\ncontado = 97\n\nif contado == esperado:\n    print(\"Conferência OK\")\nelif contado < esperado:\n    print(\"Faltando:\", esperado - contado)\nelse:\n    print(\"Sobrando:\", contado - esperado)\n"},
+  sql:{name:"exemplo-consulta.sql",code:"-- Consulta simples de estoque\nCREATE TABLE produto (\n    id INTEGER PRIMARY KEY,\n    nome TEXT,\n    estoque INTEGER\n);\n\nINSERT INTO produto VALUES\n    (1, 'Arroz', 40),\n    (2, 'Café', 8);\n\nSELECT nome, estoque\nFROM produto\nWHERE estoque < 20;\n"},
+  js:{name:"exemplo-conferencia.js",code:"// Conferência em JavaScript\nconst esperado = 100;\nconst contado = 103;\n\nif (contado === esperado) {\n  console.log(\"Conferência OK\");\n} else if (contado < esperado) {\n  console.log(\"Faltando:\", esperado - contado);\n} else {\n  console.log(\"Sobrando:\", contado - esperado);\n}\n"}
+};
+function createExample(){
+  var c=codeFacts();
+  var ex=EXAMPLES[c.lang]||EXAMPLES.java;
+  agentSay("Exemplo novo em "+(LANG_NAMES[c.lang]||"Java")+", do seu trabalho de conferente (esperado x contado). Copia, cola num arquivo novo e aperta Run. Muda o valor de contado pra 100 e pra 103 e vê a resposta mudar:",ex.code,null);
+}
+function answerFree(q){
+  var t=q.toLowerCase(),c=codeFacts();
+  if(/erro|quebrou|não roda|nao roda/.test(t)){explainError();return}
+  if(/explica|o que (esse|este|o) código|o que faz/.test(t)){explainCode();return}
+  if(/refatora|arruma|organiza|melhora/.test(t)){refactorCode();return}
+  if(/revisa|confere|tá certo|ta certo/.test(t)){reviewCode();return}
+  if(/exemplo/.test(t)){createExample();return}
+  if(/scanner|entrada|ler|digitar/.test(t)){agentSay("Pra ler o que a pessoa digita em Java: import java.util.Scanner; cria Scanner scanner = new Scanner(System.in); e usa scanner.nextLine() pra texto e scanner.nextInt() pra número. Aqui no editor, os valores vão no campo Entrada, em cima do console (ex.: Raylan\\n22). Tem exemplo pronto em src/exemplos/Entrada.java.");return}
+  if(/for|laço|laco|repetir/.test(t)){agentSay("Laço for repete um bloco um número certo de vezes: for (int i = 1; i <= 5; i++) { ... } — começo, condição e passo. Digita fori e aperta Tab que eu insiro o molde (Live Template). Exemplo rodando: src/exemplos/Laco.java.");return}
+  if(/if|condição|condicao|decisão/.test(t)){agentSay("If é decisão: se a condição for verdade, faz uma coisa; senão (else), faz outra. Exemplo: if (idade >= 18) { ... } else { ... }. Vê rodando em src/exemplos/IfElse.java.");return}
+  if(/classe|objeto|poo/.test(t)){agentSay("Classe é o molde, objeto é a coisa criada dele. Produto é o molde (nome, preço); new Produto(...) cria um produto de verdade. Vê em src/exemplos/Produto.java + Loja.java, e o reforço na pasta Vaga Flex/01-Java.");return}
+  if(/sql|banco|select|tabela/.test(t)){agentSay("SQL guarda e consulta dados em tabelas. SELECT busca, WHERE filtra, JOIN junta tabelas, GROUP BY resume. Começa em Faculdade ADS/05-Banco-de-dados-SQL e depois o avançado na Vaga Flex/02-SQL-avancado — tudo roda aqui no Run.");return}
+  if(/api|rest|fetch/.test(t)){agentSay("API REST é como dois sistemas conversam: GET busca, POST cria, PUT atualiza, DELETE apaga. Tem exemplo rodando em Vaga Flex/03-APIs-REST/01-fetch.js e o resumo no 02-o-que-e-api.md.");return}
+  if(/spring/.test(t)){agentSay("Spring Boot é o próximo passo depois do Java básico: é o framework que as empresas usam pra fazer sistemas e APIs em Java. Primeiro fecha a base (variáveis, if, laços, classes, listas) — depois Spring fica bem mais fácil.");return}
+  if(/plano|encceja|uninorte|faculdade|vaga|flex/.test(t)){agentSay("Seu caminho: Encceja 2027 → Java + Spring Boot → UniNorte ADS EAD (polo do Centro) → vaga de Analista/Desenvolvedor. Toca em 🎓 Meu plano, lá em cima, pra ver passo a passo.");return}
+  agentSay("Sou a ajuda local: leio o arquivo aberto ("+(c.f?c.f.path:"nenhum")+") e o erro do console, mas não converso como IA de verdade — isso é no Muse. Aqui eu consigo: Explicar, Refatorar, Revisar, Explicar o erro e Criar exemplo (botões aqui em cima). Também respondo sobre scanner, for, if, classe, SQL, API, Spring e seu plano.");
+}
+$("btnAgent").addEventListener("click",function(){
+  var a=$("agent");
+  a.classList.toggle("open");
+  if(a.classList.contains("open"))renderAgent();
+});
+$("btnCloseAgent").addEventListener("click",function(){$("agent").classList.remove("open")});
+$("btnNewSession").addEventListener("click",function(){newSession(false)});
+Array.prototype.forEach.call(document.querySelectorAll("[data-chip]"),function(el){
+  el.addEventListener("click",function(){
+    var k=el.getAttribute("data-chip");
+    var labels={explicar:"Explicar o código aberto",refatorar:"Refatorar o código aberto",revisar:"Revisar o código aberto",erro:"Explicar o erro do console",exemplo:"Criar um exemplo"};
+    agentAsk(labels[k]);
+    if(k==="explicar")explainCode();
+    else if(k==="refatorar")refactorCode();
+    else if(k==="revisar")reviewCode();
+    else if(k==="erro")explainError();
+    else createExample();
+  });
+});
+$("agentForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var q=$("agentInput").value.trim();
+  if(!q)return;
+  $("agentInput").value="";
+  agentAsk(q);
+  answerFree(q);
+});
+agentLoad();
 </script>
 </body>
 </html>
