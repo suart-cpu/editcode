@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#007acc">
+<meta name="theme-color" content="#181818">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- manifesto e ícone embutidos: o arquivo funciona sozinho,
      sem depender de nenhum outro arquivo ao lado -->
-<link rel="manifest" href='data:application/manifest+json,{"name":"Editor de Código","short_name":"Editor Java","lang":"pt-BR","display":"standalone","orientation":"landscape","background_color":"%231e1e1e","theme_color":"%23007acc","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23007acc%27/%3E%3Cpath d=%27M64 58 34 96l30 38M128 58l30 38-30 38%27 stroke=%27white%27 stroke-width=%2716%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Editor de Código","short_name":"Editor Java","lang":"pt-BR","display":"standalone","orientation":"landscape","background_color":"%23181818","theme_color":"%23181818","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23007acc%27/%3E%3Cpath d=%27M64 58 34 96l30 38M128 58l30 38-30 38%27 stroke=%27white%27 stroke-width=%2716%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23007acc'/%3E%3Cpath d='M64 58 34 96l30 38M128 58l30 38-30 38' stroke='white' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23007acc'/%3E%3Cpath d='M64 58 34 96l30 38M128 58l30 38-30 38' stroke='white' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>Editor de Código — meu-projeto-java</title>
+<title>meu-projeto-java [Codespaces] — Editor de Código</title>
 <style>
 :root{
   --bg:#1e1e1e; --side:#252526; --activity:#333333; --panel:#1e1e1e;
@@ -385,36 +385,209 @@ body.dracula .ghInput{background:#343746;color:#f8f8f2}
 @media (orientation:landscape) and (max-width:900px){
   #sidebar{width:178px}
 }
+
+/* ===== GitHub Codespaces: VS Code web (Dark Modern/Dark+) =====
+   Barra de título com busca central, activity bar fina só de ícones,
+   abas + breadcrumb, minimap, Run|Debug e status bar escura —
+   igual ao print do Codespaces real no celular. */
+:root{--bg:#1f1f1f;--side:#181818;--activity:#181818;--panel:#181818;--line:#2b2b2b;--border:#3c3c3c;--text:#cccccc;--text2:#9d9d9d;--accent:#0078d4;--accent2:#0e639c;--sel:#2a2d2e;--fs:13px;--lh:1.5}
+body{font-family:"Segoe WPC","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+/* barra de título */
+#titlebar{flex:none;height:36px;background:#181818;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:0 6px;z-index:50}
+#titlebar button{min-width:32px;min-height:30px;color:#cccccc;display:inline-flex;align-items:center;justify-content:center;font-size:15px;border-radius:5px}
+#titlebar button:hover,#titlebar button:active{background:#2a2d2e;color:#fff}
+#titlebar button svg{width:17px;height:17px}
+#titleSearch{flex:1;min-width:0;max-width:560px;margin:0 auto;height:25px;background:#242424;border:1px solid #3c3c3c;border-radius:6px;color:#9d9d9d;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden}
+#titleSearch:hover{background:#2a2d2e;color:#e7e7e7}
+#titleSearch b{color:#cccccc;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+#titleSearch .csName{color:#8b949e;overflow:hidden;text-overflow:ellipsis}
+/* activity bar fina, só ícones */
+#activity{width:44px;background:#181818;border-right:1px solid var(--line);padding:2px 0;gap:0}
+.actBtn{position:relative;min-height:42px;padding:0;border-left:2px solid transparent;color:#868686}
+.actBtn span{display:none}
+.actBtn svg{width:22px;height:22px}
+.actBtn:hover{color:#e7e7e7}
+.actBtn.on{color:#fff;border-left-color:#0078d4}
+.actBtn:active{background:transparent}
+.actBadge{position:absolute;right:5px;bottom:5px;min-width:15px;height:15px;border-radius:8px;background:#0078d4;color:#fff;font-size:9.5px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
+.actBadge.show{display:inline-flex}
+/* sidebar */
+#sidebar{width:262px;background:#181818;border-right:1px solid var(--line)}
+.sideHead{padding:9px 12px 7px;font-size:11px;letter-spacing:.4px;color:#e7e7e7;font-weight:600;text-transform:uppercase}
+.sideHead button{min-width:28px;min-height:28px;color:#cccccc}
+#projRow{padding:3px 12px 5px;font-size:11px;letter-spacing:.4px}
+#treeBody{font-size:13px;padding:0 2px 12px}
+.tnode{min-height:26px;padding:3px 8px;border-radius:0}
+.tnode:hover{background:#2a2d2e}
+.tnode.active{background:#37373d;color:#fff}
+.kids{border-left-color:#2b2b2b}
+#searchInput{background:#242424;border-color:#3c3c3c;border-radius:4px;min-height:30px;padding:5px 9px;font-size:13px}
+/* abas + breadcrumb */
+#tabBar{background:#181818;min-height:36px;border-bottom:1px solid var(--line)}
+.tab{background:transparent;color:#9d9d9d;border-right:1px solid var(--line);min-height:36px;padding:4px 6px 4px 11px;font-size:12.5px}
+.tab.active{background:#1f1f1f;color:#fff;box-shadow:inset 0 1px 0 #0078d4}
+.tab .x{min-width:22px;min-height:22px;font-size:11px}
+#tabActions{gap:1px;padding:2px 4px}
+#btnRun{background:transparent;color:#cccccc;font-weight:500;font-size:12.5px;padding:5px 8px;min-height:30px;border-radius:5px}
+#btnRun svg{color:#89d185;width:15px;height:15px}
+#btnRun:hover,#btnRun:active{background:#2a2d2e;color:#fff}
+#btnGoLive{font-size:12px;min-height:30px;padding:5px 7px}
+#btnCodeRunner{min-height:30px;min-width:30px;color:#cccccc}
+#btnMenu{min-width:30px;min-height:30px}
+#crumb{padding:3px 14px;font-size:12px;color:#9d9d9d;background:#1f1f1f}
+#crumb b{color:#cccccc;font-weight:400}
+#crumb .sym{color:#c586c0}
+/* editor + minimap + Run|Debug */
+#gutter{width:44px}
+#gutterInner{color:#6e7681;padding-top:8px}
+#gutterInner .cur{color:#cccccc}
+#hl,#code{padding-top:8px}
+#hl{color:#d4d4d4}
+#hl .curline{background:#282828}
+#minimap{flex:none;width:54px;background:#1f1f1f;border-left:1px solid rgba(255,255,255,.04);position:relative;overflow:hidden;cursor:pointer}
+#minimapInner{position:absolute;top:0;left:5px;right:5px;padding-top:6px}
+.mmBar{height:3px;margin-bottom:1.5px;border-radius:1px;background:#5a5a5a;opacity:.75;min-width:2px}
+.mmBar.kw{background:#569cd6}.mmBar.str{background:#ce9178}.mmBar.com{background:#6a9955;opacity:.55}
+.mmBar.fn{background:#dcdcaa}.mmBar.type{background:#4ec9b0}
+#mmView{position:absolute;left:0;right:0;background:rgba(255,255,255,.09);border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);pointer-events:none}
+#codeLens{position:absolute;z-index:20;display:none;gap:5px;align-items:center;background:transparent;border-radius:4px;padding:1px 6px 1px 2px;font-size:11px;line-height:1.5;color:#9d9d9d;white-space:nowrap}
+#codeLens.show{display:flex}
+#codeLens button{color:#9d9d9d;font-size:11px;padding:1px 3px;min-height:18px;border-radius:3px}
+#codeLens button:hover{color:#fff;background:#2a2d2e}
+#codeLens .sep{color:#555}
+/* painel inferior */
+#panel{height:186px;background:#181818;border-top:1px solid var(--line)}
+.ptab{font-size:11px;letter-spacing:.4px;color:#9d9d9d;padding:7px 9px 5px;min-height:31px}
+.ptab.active{color:#e7e7e7;box-shadow:inset 0 -1px 0 #0078d4}
+#console,#termOut{font-size:12.5px}
+#stdin{background:#242424;border-color:#3c3c3c}
+/* extensões estilo Codespaces: busca + lista compacta */
+#extSearchRow{padding:0 12px 8px}
+#extSearch{width:100%;background:#242424;border:1px solid #3c3c3c;border-radius:4px;color:#fff;padding:6px 9px;font-size:13px;min-height:31px;outline:none}
+#extSearch:focus{border-color:#0078d4}
+#extList{padding:0 0 16px}
+.extSection{display:flex;align-items:center;gap:7px;padding:7px 12px 5px;font-size:12px;font-weight:600;color:#e7e7e7;white-space:nowrap;overflow:hidden}
+.extSection .count{background:#0078d4;color:#fff;border-radius:9px;font-size:10px;font-weight:700;padding:0 7px;line-height:17px}
+.extSection .chev{color:#9d9d9d;font-size:10px}
+.extRowItem{padding:7px 12px 8px;border-top:1px solid rgba(255,255,255,.03)}
+.extRowItem:hover{background:#202020}
+.extTop{display:flex;gap:9px;align-items:flex-start}
+.extBadge{width:36px;height:36px;border-radius:6px;font-size:14px}
+.extMeta{flex:1;min-width:0}
+.extName{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.extDesc{font-size:11.5px;color:#9d9d9d;margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.extPub{font-size:11.5px;color:#9d9d9d;margin-top:3px;display:flex;align-items:center;gap:5px}
+.extPub .verified{color:#0078d4;font-size:11px}
+.extGear{flex:none;min-width:28px;min-height:28px;color:#9d9d9d;font-size:15px}
+.extGear:hover{color:#fff;background:#2a2d2e}
+.extToggle{flex:none;min-height:26px;padding:3px 11px;border-radius:4px;font-size:12px;font-weight:600;background:#238636;border:1px solid #238636;color:#fff}
+.extToggle.on{background:transparent;border-color:transparent;color:#9d9d9d;font-weight:400}
+.extToggle.on:hover{background:#2a2d2e;color:#fff}
+.extExtraBox{margin-top:7px}
+.extExtraBox .extDesc{white-space:normal;line-height:1.5}
+.extAction,.themePick{min-height:30px;font-size:12px;background:#2a2d2e;border-color:#3c3c3c;color:#e7e7e7}
+.themePick.on{background:#0e639c;border-color:#0e639c}
+.extEmpty{color:#9d9d9d;font-size:12.5px;padding:10px 14px;line-height:1.5}
+/* status bar escura do Codespaces */
+#statusbar{background:#181818;color:#cccccc;border-top:1px solid var(--line);font-size:11.5px;padding:0 4px calc(0px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:calc(25px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:1px}
+#statusbar .item{padding:3px 6px;min-height:23px;color:#cccccc;border-radius:3px}
+#statusbar button.item:hover{background:#2a2d2e}
+#statusbar button.item:active{background:#37373d}
+#btnCodespaces{background:#0e639c;color:#fff;font-weight:600;border-radius:0 0 0 0;padding:3px 9px;margin-left:-4px;align-self:stretch;display:inline-flex;align-items:center}
+#btnCodespaces:hover{background:#1177bb}
+#saveState{color:#9d9d9d}
+#statusReady{color:#cccccc}
+/* teclado / modais acompanham o tema escuro */
+#kb{background:#181818}
+.key{background:#2a2a2a}
+.modal{background:#1f1f1f}
+#toast{background:#252526}
+/* Dracula continua selecionável por cima do layout Codespaces */
+body.dracula #titlebar,body.dracula #activity,body.dracula #sidebar,body.dracula #tabBar,body.dracula #panel{background:#21222c}
+body.dracula #titleSearch,body.dracula #extSearch{background:#343746;border-color:#44475a}
+body.dracula .tab.active{background:#282a36;box-shadow:inset 0 1px 0 #ff79c6}
+body.dracula #crumb,body.dracula #minimap{background:#282a36}
+body.dracula #codeLens{background:transparent}
+body.dracula #statusbar{background:#21222c}
+body.dracula #btnCodespaces{background:#6272a4}
+body.dracula .actBtn.on{border-left-color:#ff79c6}
+body.dracula .extRowItem:hover{background:#282a36}
+body.dracula .extToggle{background:#2f9e57;border-color:#2f9e57}
+body.dracula .extToggle.on{background:transparent;border-color:transparent}
+@media (orientation:portrait){
+  body:not(.forced) #sidebar{top:36px;left:44px;bottom:0;width:min(274px,74vw);box-shadow:10px 0 34px rgba(0,0,0,.55);z-index:40}
+  body:not(.forced) #live{top:36px;left:44px}
+  body:not(.forced) #activity{width:44px}
+  body:not(.forced) #panel{height:178px}
+  #minimap{width:36px}
+  #btnRunLabel{display:none}
+  #btnGoLive{font-size:11.5px;padding:5px 4px}
+  #titleSearch{font-size:11.5px}
+  #titlebar .tbOpt{display:none}
+  #statusbar .statusOpt{display:none}
+  #gitBlame{display:none}
+}
+@media (orientation:landscape) and (max-width:900px){#sidebar{width:224px}#minimap{width:42px}}
+#app.land #sidebar{width:230px}
+#app.land .actBtn{min-height:38px}
+
+/* Explorador: Estrutura do Código / Linha do Tempo / Projetos Java */
+#projRow{text-transform:none;font-size:12px;letter-spacing:0}
+#explorerSections{flex:none;max-height:46%;overflow:auto;border-top:1px solid var(--line)}
+.xSection{border-bottom:1px solid var(--line)}
+.xHead{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 12px;font-size:12px;font-weight:600;color:#e7e7e7;min-height:30px;border-radius:0}
+.xHead:hover{background:#2a2d2e}
+.xHead .chev{color:#9d9d9d;font-size:10px;width:12px;text-align:center}
+.xBody{padding:2px 4px 9px}
+.xItem{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:4px 9px 4px 22px;font-size:12.5px;color:#cccccc;min-height:27px;border-radius:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xItem:hover{background:#2a2d2e;color:#fff}
+.xItem .sym{color:#c586c0;flex:none}
+.xItem small{color:#9d9d9d;font-size:11px;margin-left:auto;padding-left:8px}
+.xEmpty{color:#9d9d9d;font-size:12px;padding:4px 12px 6px 22px;line-height:1.5}
+body.dracula .xHead{color:#f8f8f2}
+body.dracula .xHead:hover,body.dracula .xItem:hover{background:#343746}
 </style>
 </head>
 <body>
 <div id="app">
+  <header id="titlebar" aria-label="Barra de título do Codespaces">
+    <button id="tbMenu" title="Menu / ferramentas do editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button id="tbBack" class="tbOpt" title="Voltar (aba anterior)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="tbFwd" class="tbOpt" title="Avançar (próxima aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="titleSearch" title="Buscar comandos e arquivos (Ctrl+Shift+P)"><span>⌕</span><b>meu-projeto-java</b><span class="csName">[Codespaces]</span></button>
+    <button id="tbLayoutSide" class="tbOpt" title="Mostrar/esconder barra lateral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg></button>
+    <button id="tbLayoutPanel" class="tbOpt" title="Mostrar/esconder painel (Terminal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14h18"/></svg></button>
+    <button id="tbAgent" title="Agente: ajuda com o arquivo aberto"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></button>
+  </header>
   <div id="work">
     <nav id="activity" aria-label="Barra de atividades">
-      <button class="actBtn on" id="actFiles" title="Explorador (arquivos)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path d="M13 3v5h5"/></svg><span>Arquivos</span></button>
-      <button class="actBtn" id="actSearch" title="Pesquisar nos arquivos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button>
-      <button class="actBtn" id="actKb" title="Teclado do editor (mostrar/esconder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg><span>Teclado</span></button>
-      <button class="actBtn" id="actHorizontal" title="Horizontal: deitar a interface (no Chrome, tela cheia de verdade)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M4 8a8 8 0 0 1 3-4M20 16a8 8 0 0 1-3 4"/></svg><span>Horizontal</span></button>
-      <button class="actBtn" id="actExt" title="Extensões: ESLint, Dracula Theme, Live Server e Material Icon Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4a2 2 0 1 1 4 0v2h7v7h-2a2 2 0 1 0 0 4h2v3H4v-7h2a2 2 0 1 0 0-4H4V6h5z"/></svg><span>Extensões</span></button>
-      <button class="actBtn" id="actGitHub" title="GitHub: salvar o projeto na nuvem (commit + push / pull)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.2 3.2 4 2.2l.7 3.4A9.5 9.5 0 1 0 19.3 5.6l.7-3.4-2.2 1a9.6 9.6 0 0 0-11.6 0zM12 21.5c-1 0-1.8-.3-2.4-.8.2-.5.3-1.2.3-2 0-.6-.1-1.1-.3-1.6 1.6.2 3.2.2 4.8 0-.2.5-.3 1-.3 1.6 0 .8.1 1.5.3 2-.6.5-1.4.8-2.4.8z"/></svg><span>GitHub</span></button>
+      <button class="actBtn on" id="actFiles" title="Explorador" aria-label="Explorador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path d="M13 3v5h5"/></svg><span>Explorador</span></button>
+      <button class="actBtn" id="actSearch" title="Pesquisar" aria-label="Pesquisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Pesquisar</span></button>
+      <button class="actBtn" id="actGitHub" title="Controle do Código-Fonte / GitHub (salvar projetos)" aria-label="Controle do Código-Fonte e GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-5 3.4-8.4 5"/></svg><span>GitHub</span><i class="actBadge" id="scBadge"></i></button>
+      <button class="actBtn" id="actRun" title="Executar e Depurar (Run Java)" aria-label="Executar e Depurar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4.5v15l9-7.5z"/><path d="M17.5 15.5a4 4 0 1 1 4 4M19.5 13.5v3M16 17h3"/></svg><span>Run</span></button>
+      <button class="actBtn" id="actExt" title="Extensões" aria-label="Extensões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4a2 2 0 1 1 4 0v2h7v7h-2a2 2 0 1 0 0 4h2v3H4v-7h2a2 2 0 1 0 0-4H4V6h5z"/></svg><span>Extensões</span></button>
+      <button class="actBtn" id="actTest" title="Testes / Problemas" aria-label="Testes e Problemas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3h4M11 3v5.2L5.8 18a2 2 0 0 0 1.8 3h8.8a2 2 0 0 0 1.8-3L13 8.2V3"/><path d="M8 15h8"/></svg><span>Testes</span></button>
       <span class="actSpacer"></span>
-      <button class="actBtn" id="actAgent" title="Agente: ajuda com o arquivo aberto"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg><span>Agente</span></button>
-      <button class="actBtn" id="actPalette" title="Paleta de Comandos (Ctrl+Shift+P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>Comandos</span></button>
-      <button class="actBtn" id="actHelp" title="Ajuda / como instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5h.01"/></svg><span>Ajuda</span></button>
+      <button class="actBtn" id="actKb" title="Teclado do editor (mostrar/esconder)" aria-label="Teclado do editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg><span>Teclado</span></button>
+      <button class="actBtn" id="actHorizontal" title="Horizontal: deitar a interface" aria-label="Horizontal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M4 8a8 8 0 0 1 3-4M20 16a8 8 0 0 1-3 4"/></svg><span>Horizontal</span></button>
+      <button class="actBtn" id="actAgent" title="Agente / conta" aria-label="Agente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span>Agente</span></button>
+      <button class="actBtn" id="actPalette" title="Gerenciar / Paleta de Comandos (Ctrl+Shift+P)" aria-label="Paleta de Comandos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>Comandos</span></button>
+      <button class="actBtn" id="actHelp" title="Ajuda / como instalar" aria-label="Ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5h.01"/></svg><span>Ajuda</span></button>
     </nav>
     <aside id="sidebar" class="hidden">
       <div id="treeWrap">
-        <div class="sideHead">EXPLORADOR
+        <div class="sideHead">Explorador
           <span class="spacer"></span>
           <button id="btnNewFile" title="Novo arquivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path d="M13 3v5h5M12 12v6M9 15h6"/></svg></button>
           <button id="btnCollapse" title="Recolher pastas">⊟</button>
           <button id="btnCloseSide" title="Fechar explorador">✕</button>
         </div>
-        <div id="projRow">▾ MEU-PROJETO-JAVA</div>
+        <div id="projRow">▾ meu-projeto-java [Codespaces]</div>
         <div id="treeBody"></div>
+        <div id="explorerSections"></div>
       </div>
       <div id="searchView">
-        <div class="sideHead">PESQUISAR
+        <div class="sideHead">Pesquisar
           <span class="spacer"></span>
           <button id="btnCloseSearch" title="Fechar pesquisar">✕</button>
         </div>
@@ -422,14 +595,16 @@ body.dracula .ghInput{background:#343746;color:#f8f8f2}
         <div id="searchResults"></div>
       </div>
       <div id="extView">
-        <div class="sideHead">EXTENSÕES
+        <div class="sideHead">Extensões
           <span class="spacer"></span>
+          <button id="btnExtRefresh" title="Atualizar lista de extensões">↻</button>
           <button id="btnCloseExt" title="Fechar extensões">✕</button>
         </div>
+        <div id="extSearchRow"><input id="extSearch" type="text" placeholder="Pesquisar extensões…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pesquisar extensões"></div>
         <div id="extList"></div>
       </div>
       <div id="ghView">
-        <div class="sideHead">GITHUB
+        <div class="sideHead">Controle do Código-Fonte
           <span class="spacer"></span>
           <button id="btnCloseGH" title="Fechar GitHub">✕</button>
         </div>
@@ -452,15 +627,18 @@ body.dracula .ghInput{background:#343746;color:#f8f8f2}
         <div id="gutter"><div id="gutterInner"></div></div>
         <div id="codeBox">
           <pre id="hl" aria-hidden="true"></pre>
+          <div id="codeLens"><button id="lensRun" title="Executar o main">Run</button><span class="sep">|</span><button id="lensDebug" title="Depurar: roda e mostra Problemas">Debug</button></div>
           <div id="suggest" hidden></div>
           <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Editor de código"></textarea>
         </div>
+        <div id="minimap" title="Minimapa — toca pra pular no arquivo" aria-hidden="true"><div id="minimapInner"></div><div id="mmView"></div></div>
       </div>
       <div id="panel">
         <div id="panelTabs">
-          <button class="ptab active" id="tabConsole">SAÍDA</button>
           <button class="ptab" id="tabTerminal">TERMINAL</button>
           <button class="ptab" id="tabProblems">PROBLEMAS<span class="badge" id="probBadge">0</span></button>
+          <button class="ptab active" id="tabConsole">SAÍDA</button>
+          <button class="ptab" id="tabDebug">DEPURAR</button>
           <span class="spacer"></span>
           <button class="panelBtn" id="btnClearConsole" title="Limpar saída">⊘</button>
           <button class="panelBtn" id="btnHidePanel" title="Fechar painel">✕</button>
@@ -498,17 +676,22 @@ body.dracula .ghInput{background:#343746;color:#f8f8f2}
     </div>
   </section>
   <footer id="statusbar">
+    <button class="item" id="btnCodespaces" title="Codespaces / GitHub: salvar o projeto na nuvem">&gt;&lt; Codespaces: meu-projeto-java</button>
+    <button class="item" id="btnGitStatus" title="GitLens: branch e histórico local do arquivo">⎇ principal</button>
+    <button class="item statusOpt" id="btnSync" title="Sincronizar com o GitHub (push/pull)">⟳</button>
+    <button class="item" id="statusProblems" title="Ver problemas do código">⊗ <span id="statusProbCount">0</span> ⚠ <span id="statusWarnCount">0</span></button>
     <span class="item" id="saveState">salvo no aparelho ✓</span>
-    <button class="item" id="statusProblems" title="Ver problemas do código">⊗ <span id="statusProbCount">0</span></button>
-    <button class="item" id="btnGitStatus" title="GitLens: branch e histórico local do arquivo">⎇ main</button>
     <button class="item" id="btnLiveStatus" title="Live Server: Go Live / parar">◎ Go Live</button>
     <button class="item statusOpt" id="btnExtStatus" title="Extensões instaladas">Extensões</button>
     <button class="item" id="btnFlipSide" title="Girar para o outro lado">⟳ outro lado</button>
     <span class="spacer"></span>
+    <span class="item" id="statusReady">Java: Ready</span>
     <span class="item" id="statusPos">Ln 1, Col 1</span>
     <span class="item statusOpt">Espaços: 4</span>
     <span class="item statusOpt">UTF-8</span>
-    <span class="item" id="statusLang">Java</span>
+    <span class="item statusOpt">LF</span>
+    <span class="item">{ } <span id="statusLang">Java</span></span>
+    <button class="item" id="btnBell" title="Notificações / ajuda">🔔</button>
   </footer>
 </div>
 <div class="overlay" id="modalBox"><div class="modal" id="modalInner"></div></div>
@@ -532,7 +715,8 @@ function defaultFiles(){return[
   {path:"main.py",code:MAIN_PY},
   {path:"conferencia.py",code:CONFERENCIA_PY},
   {path:"conferencia.html",code:CONFERENCIA_HTML},
-  {path:"conferencia.css",code:CONFERENCIA_CSS}
+  {path:"conferencia.css",code:CONFERENCIA_CSS},
+  {path:".gitignore",code:"*.class\n"}
 ]}
 /* Pastas de estudo/planejamento saíram da interface (editor limpo).
    Nada é apagado do aparelho: elas só não aparecem mais aqui. */
@@ -544,8 +728,8 @@ function visibleFiles(){return state.files.filter(function(f){return !isHidden(f
 var LS_KEY="editor-codigo-app-v1";
 var state={files:defaultFiles(),
   open:["src/Main.java","src/Conferencia.java","conferencia.py","main.py"],
-  active:"src/Main.java",ytFavs:[],seen:false,seenV4:false,seenV5:false,packVersion:5,
-  ext:{eslint:true,dracula:true,theme:"dracula",liveServer:true,materialIcons:true,
+  active:"src/Main.java",ytFavs:[],seen:false,seenV4:false,seenV5:false,packVersion:7,
+  ext:{eslint:true,dracula:true,theme:"darkplus",liveServer:true,materialIcons:true,
     javaPack:true,spring:true,sonarlint:true,gitlens:true,errorLens:true,prettier:true,codeRunner:true},
   git:{commits:[],snapshot:{},updated:{}}};
 var migrated=false;
@@ -622,6 +806,14 @@ function load(){
       state.active="src/Main.java";
       state.packVersion=5;migrated=true;
     }
+    /* v6: visual GitHub Codespaces — Dark+ vira o padrão (igual ao
+       print), Dracula continua selecionável nas Extensões. */
+    if(state.packVersion<6){state.ext.theme="darkplus";state.packVersion=6;migrated=true}
+    /* v7: entra o .gitignore do print (*.class), só se faltar. */
+    if(state.packVersion<7){
+      if(!fileByPath(".gitignore"))state.files.push({path:".gitignore",code:"*.class\n"});
+      state.packVersion=7;migrated=true;
+    }
     state.open=state.open.filter(function(p,i){return !isHidden(p)&&fileByPath(p)&&state.open.indexOf(p)===i});
     if(isHidden(state.active)||!fileByPath(state.active))state.active=state.open[0]||"src/Main.java";
     if(!fileByPath(state.active)){state.files.push({path:"src/Main.java",code:MAIN_JAVA});state.active="src/Main.java"}
@@ -638,10 +830,10 @@ function langOf(p){
   if(/\.json$/.test(p))return"json";
   if(/\.java$/.test(p))return"java";if(/\.c$/.test(p))return"c";
   if(/\.cs$/.test(p))return"csharp";if(/\.sql$/.test(p))return"sql";
-  if(/\.md$/.test(p))return"md";return"text";
+  if(/\.md$/.test(p))return"md";if(baseName(p)===".gitignore")return"ignore";return"text";
 }
-var LANG_NAMES={python:"Python",html:"HTML",css:"CSS",js:"JavaScript",ts:"TypeScript",json:"JSON",java:"Java",c:"C",csharp:"C#",sql:"SQL",md:"Markdown",text:"Texto"};
-var LANG_ICO={python:["py","py"],html:["html","&lt;&gt;"],css:["css","#"],js:["js","JS"],ts:["js","TS"],json:["js","{}"],java:["java","J"],c:["c","C"],csharp:["cs","C#"],sql:["sql","SQL"],md:["md","md"],text:["text","·"]};
+var LANG_NAMES={python:"Python",html:"HTML",css:"CSS",js:"JavaScript",ts:"TypeScript",json:"JSON",java:"Java",c:"C",csharp:"C#",sql:"SQL",md:"Markdown",ignore:"Ignore",text:"Texto"};
+var LANG_ICO={python:["py","py"],html:["html","&lt;&gt;"],css:["css","#"],js:["js","JS"],ts:["js","TS"],json:["js","{}"],java:["java","J"],c:["c","C"],csharp:["cs","C#"],sql:["sql","SQL"],md:["md","md"],ignore:["text","git"],text:["text","·"]};
 /* Material Icon Theme: ícone desenhado por tipo de arquivo/pasta */
 function materialIco(p){
   var name=baseName(p).toLowerCase(),lang=langOf(p);
@@ -718,6 +910,7 @@ function renderTree(){
   Object.keys(root.dirs).sort().forEach(function(k){html+=dirHtml(k,root.dirs[k],0)});
   root.files.slice().sort(fileSort).forEach(function(f){html+=fileHtml(f,0)});
   $("treeBody").innerHTML=html||'<div class="srEmpty">Nenhum arquivo. Toca em ＋ pra criar.</div>';
+  if(typeof renderExplorerSections==="function")renderExplorerSections();
   Array.prototype.forEach.call($("treeBody").querySelectorAll("[data-file]"),function(el){
     el.addEventListener("click",function(){
       openFile(el.getAttribute("data-file"));
@@ -744,7 +937,7 @@ function setSidebar(open,mode){
   if(open&&gh)openGitHubPanel();
 }
 $("actFiles").addEventListener("click",function(){
-  var open=$("sidebar").classList.contains("hidden")||$("sidebar").classList.contains("searching");
+  var sb=$("sidebar"),open=sb.classList.contains("hidden")||sb.classList.contains("searching")||sb.classList.contains("exting")||sb.classList.contains("ghing");
   setSidebar(open,false);
 });
 $("actSearch").addEventListener("click",function(){
@@ -817,10 +1010,16 @@ function renderTabs(){
     el.addEventListener("click",function(){closeTab(el.getAttribute("data-close"))});
   });
   var parts=state.active.split("/");
-  $("crumbText").innerHTML=parts.map(function(p,i){
-    return i===parts.length-1?"<b>"+esc(p)+"</b>":esc(p);
-  }).join(" &nbsp;›&nbsp; ");
+  if(parts.length===1)parts=["Espaços de trabalho","meu-projeto-java",parts[0]];
+  var crumbs=parts.map(function(p,i){
+    return i===parts.length-1?icoHtml(state.active)+" <b>"+esc(p)+"</b>":esc(p);
+  });
+  var syms=breadcrumbSymbols();
+  syms.forEach(function(x){crumbs.push('<span class="sym">◇</span> '+esc(x))});
+  $("crumbText").innerHTML=crumbs.join(" &nbsp;›&nbsp; ");
   $("statusLang").textContent=LANG_NAMES[langOf(state.active)]||"Texto";
+  $("statusReady").textContent=(LANG_NAMES[langOf(state.active)]||"Texto")+": Ready";
+  updateScBadge();
   $("btnRunLabel").textContent=runLabel();
   updateGitBlame();
 }
@@ -933,11 +1132,13 @@ function renderCode(){
   gutterEl.innerHTML=g;
   var col=codeEl.selectionStart-(src.lastIndexOf("\n",codeEl.selectionStart-1)+1)+1;
   $("statusPos").textContent="Ln "+(cur+1)+", Col "+col;
+  renderMinimap(src);
   syncScroll();
 }
 function syncScroll(){
   hlEl.scrollTop=codeEl.scrollTop;hlEl.scrollLeft=codeEl.scrollLeft;
   gutterEl.style.transform="translateY("+(-codeEl.scrollTop)+"px)";
+  updateCodeLens();updateMmView();
 }
 function syncFromEditor(){
   var f=fileByPath(state.active);
@@ -1271,6 +1472,7 @@ var EXTENSIONS=[
  {id:"prettier",name:"Prettier",pub:"Prettier",badge:"prettier",label:"✦",desc:"Formatador de código: indentação, espaços e quebras de JS/TS, Java, CSS, HTML e JSON. Atalho Ctrl+Shift+F."},
  {id:"codeRunner",name:"Code Runner",pub:"Jun Han",badge:"runner",label:"▶▷",desc:"Roda o arquivo atual — ou só o trecho selecionado — com o botão ▶▷ ou Ctrl+Alt+N."}
 ];
+var extQuery="",extExpanded=null;
 function extOn(id){return !!(state.ext&&state.ext[id])}
 function extExtra(x){
   if(x.id==="eslint")return '<div class="extRow"><button class="extAction" data-ext-action="eslint-test">Testar num app.js</button><button class="extAction" data-ext-action="problems">Ver Problemas</button></div>';
@@ -1286,14 +1488,43 @@ function extExtra(x){
   if(x.id==="codeRunner")return '<div class="extRow"><button class="extAction" data-ext-action="runner">Rodar arquivo/seleção</button></div>';
   return "";
 }
+var EXT_RECOMMENDED=[
+ {name:"Debugger for Java",pub:"Microsoft",badge:"java",label:"☕",desc:"Depuração Java: Run | Debug acima do main.",note:"Aqui o Debug já fica acima do main, no editor — toca em Run | Debug."},
+ {name:"Gradle for Java",pub:"Microsoft",badge:"java",label:"G",desc:"Gerencia projetos Gradle for Java.",note:"Neste editor o Java roda direto, sem Gradle. No Codespaces ele entra pelo Extension Pack."},
+ {name:"Language Support for Java",pub:"Red Hat",badge:"java",label:"J",desc:"Java Linting, IntelliSense e navegação.",note:"O autocomplete e os avisos de Java já vêm do Extension Pack for Java daqui."},
+ {name:"Maven for Java",pub:"Microsoft",badge:"java",label:"M",desc:"Gerencia projetos Maven for Java.",note:"Neste editor o Java roda direto, sem Maven. No Codespaces ele entra pelo Extension Pack."},
+ {name:"Portuguese (Brazil)",pub:"Microsoft",badge:"material",label:"PT",desc:"Português (Brasil) — pacote de idioma.",note:"Este editor já está em português do Brasil ✓"},
+ {name:"Project Manager for Java",pub:"Microsoft",badge:"java",label:"☕",desc:"Gerencia projetos Java e dependências.",note:"Seus projetos ficam no Explorador e salvam no GitHub pelo painel de Controle do Código-Fonte."},
+ {name:"Test Runner for Java",pub:"Microsoft",badge:"java",label:"✓",desc:"Run and debug JUnit e TestNG.",note:"O teste do Conferencia.java roda no fim do Run Java — e os avisos ficam em Problemas."},
+ {name:"Git History",pub:"Don Jayamanne",badge:"gitlens",label:"⎇",desc:"View git log, file history e comparação.",note:"O histórico local já aparece no GitLens: branch na status bar e blame da linha."}
+];
+function extRowHtml(x,recommended){
+  var on=recommended?false:extOn(x.id);
+  var btn=recommended
+    ?'<button class="extToggle" data-ext-rec="'+esc(x.name)+'">Instalar</button>'
+    :'<button class="extToggle'+(on?" on":"")+'" data-ext-toggle="'+x.id+'" aria-pressed="'+on+'" title="'+(on?"Ativada — tocar pra desativar":"Ativar")+'">'+(on?"✓ Ativada":"Ativar")+"</button>";
+  var extra="";
+  if(!recommended&&extExpanded===x.id)
+    extra='<div class="extExtraBox"><p class="extDesc">'+esc(x.desc)+"</p>"+extExtra(x)+"</div>";
+  return '<div class="extRowItem"><div class="extTop"><span class="extBadge '+x.badge+'">'+x.label+'</span>'+
+    '<span class="extMeta"><span class="extName">'+esc(x.name)+'</span>'+
+    '<p class="extDesc">'+esc(x.desc)+"</p>"+
+    '<span class="extPub"><span class="verified">✓</span>'+esc(x.pub)+"</span></span>"+
+    (recommended?"":'<button class="extGear" data-ext-gear="'+x.id+'" title="Opções e ações da extensão">⚙</button>')+
+    "</div>"+extra+'<div class="extRow" style="justify-content:flex-end;margin-top:6px">'+btn+"</div></div>";
+}
 function renderExtensions(){
   var on=EXTENSIONS.filter(function(x){return extOn(x.id)}).length;
-  $("extList").innerHTML='<div class="extIntro"><b>'+on+" de "+EXTENSIONS.length+" extensões ligadas.</b> Liga ou desliga cada uma — a escolha fica salva neste aparelho e nenhum arquivo seu é apagado.</div>"+
-    EXTENSIONS.map(function(x){
-      return '<div class="extCard"><div class="extHead"><span class="extBadge '+x.badge+'">'+x.label+'</span><span><span class="extName">'+esc(x.name)+'</span><br><span class="extPub">'+esc(x.pub)+'</span></span></div>'+
-      '<p class="extDesc">'+esc(x.desc)+"</p>"+extExtra(x)+
-      '<div class="extRow"><button class="extToggle'+(extOn(x.id)?" on":"")+'" data-ext-toggle="'+x.id+'" aria-pressed="'+extOn(x.id)+'">'+(extOn(x.id)?"✓ Ativada — tocar pra desligar":"Desativada — tocar pra ativar")+"</button></div></div>";
-    }).join("");
+  var q=extQuery.trim().toLowerCase();
+  function match(x){return !q||(x.name+" "+x.pub+" "+x.desc).toLowerCase().indexOf(q)>=0}
+  var mine=EXTENSIONS.filter(match),rec=EXT_RECOMMENDED.filter(match);
+  var html='<div class="extSection"><span class="chev">▾</span><span>Codespaces: meu-projeto-java</span><span class="count">'+on+"</span></div>";
+  html+=mine.length?mine.map(function(x){return extRowHtml(x,false)}).join("")
+    :'<div class="extEmpty">Nenhuma extensão sua bate com “'+esc(extQuery)+'”.</div>';
+  html+='<div class="extSection"><span class="chev">▾</span><span>Recomendados</span><span class="count">'+rec.length+"</span></div>";
+  html+=rec.length?rec.map(function(x){return extRowHtml(x,true)}).join("")
+    :'<div class="extEmpty">Nada recomendado pra essa busca.</div>';
+  $("extList").innerHTML=html;
   Array.prototype.forEach.call($("extList").querySelectorAll("[data-ext-toggle]"),function(el){
     el.addEventListener("click",function(){
       var id=el.getAttribute("data-ext-toggle");
@@ -1302,6 +1533,20 @@ function renderExtensions(){
       applyExtensions();renderExtensions();save();
       var x=EXTENSIONS.filter(function(e){return e.id===id})[0];
       toast(x.name+(state.ext[id]?" ativada ✓":" desativada"));
+    });
+  });
+  Array.prototype.forEach.call($("extList").querySelectorAll("[data-ext-gear]"),function(el){
+    el.addEventListener("click",function(){
+      var id=el.getAttribute("data-ext-gear");
+      extExpanded=extExpanded===id?null:id;
+      renderExtensions();
+    });
+  });
+  Array.prototype.forEach.call($("extList").querySelectorAll("[data-ext-rec]"),function(el){
+    el.addEventListener("click",function(){
+      var name=el.getAttribute("data-ext-rec");
+      var x=EXT_RECOMMENDED.filter(function(e){return e.name===name})[0];
+      toast(x.name+": "+x.note);
     });
   });
   Array.prototype.forEach.call($("extList").querySelectorAll("[data-theme]"),function(el){
@@ -1333,7 +1578,7 @@ function applyExtensions(){
   var dracula=extOn("dracula")&&state.ext.theme==="dracula";
   document.body.classList.toggle("dracula",dracula);
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",dracula?"#44475a":"#007acc");
+  if(meta)meta.setAttribute("content",dracula?"#44475a":"#181818");
   $("btnGoLive").style.display=extOn("liveServer")?"":"none";
   $("btnLiveStatus").style.display=extOn("liveServer")?"":"none";
   $("btnCodeRunner").style.display=extOn("codeRunner")?"":"none";
@@ -1493,7 +1738,7 @@ function sonarAnalyze(f,lines,lang){
 /* ---------- Autocomplete Java / Spring ---------- */
 var JAVA_COMPLETIONS=[
  {label:"System.out.println",detail:"imprimir linha",insert:'System.out.println("");',back:3},
- {label:"System.out.print",detail:"imprimir sem quebra",insert:'System.out.print'+'("");',back:3},
+ {label:"System.out.print",detail:"imprimir sem quebra",insert:'System.out.'+'print("");',back:3},
  {label:"public static void main",detail:"método main (psvm)",insert:"public static void main(String[] args) {\n    \n}",back:2},
  {label:"String",detail:"texto",insert:"String "},
  {label:"Scanner",detail:"ler entrada do teclado",insert:"Scanner leitor = new Scanner(System.in);"},
@@ -1667,7 +1912,7 @@ function updateGitBlame(line){
   if(!el||!extOn("gitlens"))return;
   var n=line||(codeEl.value.slice(0,codeEl.selectionStart).split("\n").length);
   el.textContent="⎇ main · Raylan, "+gitWhen(state.active)+" · linha "+n;
-  $("btnGitStatus").textContent="⎇ main"+(gitDirtyFiles().length?"*":"");
+  $("btnGitStatus").textContent="⎇ principal"+(gitDirtyFiles().length?"*":"");
 }
 function showGitLens(){
   syncFromEditor();
@@ -2192,7 +2437,8 @@ function renderProblems(){
   var badge=$("probBadge");
   badge.textContent=n;
   badge.className="badge"+(problems.some(function(p){return !p.warn})?" bad":"");
-  $("statusProbCount").textContent=n;
+  $("statusProbCount").textContent=problems.filter(function(p){return !p.warn}).length;
+  $("statusWarnCount").textContent=problems.filter(function(p){return p.warn}).length;
   $("problems").innerHTML=n?problems.map(function(p,i){
     return '<div class="prob'+(p.warn?" warn":"")+'" data-prob="'+i+'"><span class="dot">'+(p.warn?"!":"✕")+"</span><span>"+(p.source?'<span class="probSrc '+esc(p.source.toLowerCase().replace(/[^a-z]/g,""))+'">'+esc(p.source)+"</span>":"")+"<b>Linha "+p.line+":</b> "+esc(p.msg)+"<small>"+esc(p.hint)+"</small></span></div>";
   }).join(""):'<div class="probNone">Nenhum problema achado neste arquivo ✓</div>';
@@ -2830,7 +3076,7 @@ function showHelp(){
     $("resetOk").addEventListener("click",function(){
       var favs=state.ytFavs,ext=state.ext,git=state.git;
       state={files:defaultFiles(),open:["src/Main.java","src/Conferencia.java","conferencia.py","main.py"],
-        active:"src/Main.java",ytFavs:favs,seen:true,seenV4:true,seenV5:true,packVersion:5,ext:ext,git:git};
+        active:"src/Main.java",ytFavs:favs,seen:true,seenV4:true,seenV5:true,packVersion:7,ext:ext,git:git};
       closeModal();
       loadIntoEditor();renderTabs();renderTree();applyExtensions();save();
       toast("Editor restaurado ✓");
@@ -2839,22 +3085,191 @@ function showHelp(){
 }
 $("actHelp").addEventListener("click",showHelp);
 
+
+/* ============ GitHub Codespaces: barra de título, minimap, Run|Debug ============ */
+function breadcrumbSymbols(){
+  var f=fileByPath(state.active);if(!f)return[];
+  var out=[],m;
+  if(langOf(state.active)==="java"){
+    m=f.code.match(/public\s+class\s+(\w+)/)||f.code.match(/\bclass\s+(\w+)/);
+    if(m)out.push(m[1]);
+    if(/static\s+void\s+main\s*\(/.test(f.code))out.push("main(String[])");
+  }else if(langOf(state.active)==="python"){
+    m=f.code.match(/^class\s+(\w+)/m);if(m)out.push(m[1]);
+    if(/^def\s+main\s*\(/m.test(f.code))out.push("main()");
+  }
+  return out;
+}
+function updateScBadge(){
+  var n=0;
+  try{n=typeof gitDirtyFiles==="function"?gitDirtyFiles().length:0}catch(e){}
+  var b=$("scBadge");if(!b)return;
+  b.textContent=n;b.classList.toggle("show",n>0);
+}
+function mainLineIndex(){
+  var lines=codeEl.value.split("\n");
+  for(var i=0;i<lines.length;i++)
+    if(/static\s+void\s+main\s*\(/.test(lines[i])||/^def\s+main\s*\(/.test(lines[i]))return i;
+  return -1;
+}
+function updateCodeLens(){
+  var lens=$("codeLens");if(!lens)return;
+  var idx=mainLineIndex(),lang=langOf(state.active);
+  if(idx<0||(lang!=="java"&&lang!=="python")){lens.classList.remove("show");return}
+  var cs=getComputedStyle(codeEl);
+  var lh=parseFloat(cs.lineHeight);
+  if(!isFinite(lh)||lh<8)lh=parseFloat(cs.fontSize)*1.5;
+  if(!isFinite(lh)||lh<=0)lh=19.5;
+  var allLines=codeEl.value.split("\n");
+  var line=allLines[idx]||"",prev=allLines[idx-1]||"";
+  var indent=(line.match(/^\s*/)[0]||"").replace(/\t/g,"    ").length;
+  var ch=parseFloat(cs.fontSize)*0.6;
+  var top=8+idx*lh-codeEl.scrollTop-lh*0.98;
+  lens.style.top=top+"px";
+  var afterPrev=prev.replace(/\t/g,"    ").length+2;
+  lens.style.left=(8+Math.max(indent,Math.min(afterPrev,64))*ch-codeEl.scrollLeft)+"px";
+  lens.classList.toggle("show",top>-4&&top<codeEl.clientHeight-6);
+}
+function renderMinimap(src){
+  var inner=$("minimapInner");if(!inner)return;
+  var lines=src.split("\n"),html="",max=Math.min(lines.length,420);
+  for(var i=0;i<max;i++){
+    var l=lines[i],t=l.trim();
+    if(!t){html+='<div class="mmBar" style="width:0;opacity:0"></div>';continue}
+    var cls="mmBar";
+    if(/^(\/\/|#|\/\*|\*)/.test(t))cls+=" com";
+    else if(/^(public|private|class|import|def|function|return|if|for|while)\b/.test(t))cls+=" kw";
+    else if(/"/.test(t)&&/System\.out|print/.test(t))cls+=" str";
+    else if(/^[A-Z]/.test(t))cls+=" type";
+    else if(/\(/.test(t))cls+=" fn";
+    var indent=(l.match(/^\s*/)[0]||"").length;
+    var w=Math.max(8,Math.min(100,indent*3+t.length*1.15));
+    html+='<div class="'+cls+'" style="width:'+w+'%;margin-left:'+Math.min(38,indent*2.2)+'%"></div>';
+  }
+  inner.innerHTML=html;
+  updateMmView();
+}
+function updateMmView(){
+  var view=$("mmView"),mm=$("minimap");if(!view||!mm)return;
+  var total=Math.max(1,codeEl.scrollHeight),h=mm.clientHeight;
+  var vh=Math.max(22,h*codeEl.clientHeight/total);
+  var top=(h-vh)*(total<=codeEl.clientHeight?0:codeEl.scrollTop/(total-codeEl.clientHeight));
+  view.style.height=vh+"px";view.style.top=top+"px";
+}
+$("minimap").addEventListener("click",function(e){
+  var r=this.getBoundingClientRect();
+  var ratio=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+  codeEl.scrollTop=ratio*Math.max(0,codeEl.scrollHeight-codeEl.clientHeight);
+  syncScroll();
+});
+$("lensRun").addEventListener("click",function(){runCode()});
+$("lensDebug").addEventListener("click",function(){showPanel("problems");runCode()});
+$("actRun").addEventListener("click",function(){runCode()});
+$("actTest").addEventListener("click",function(){showPanel("problems")});
+$("tabDebug").addEventListener("click",function(){showPanel("problems");toast("Depurar: Run | Debug fica acima do main; erros e avisos em Problemas")});
+$("tbMenu").addEventListener("click",toolsMenu);
+$("titleSearch").addEventListener("click",openPalette);
+$("tbAgent").addEventListener("click",showAgent);
+function cycleTab(dir){
+  if(state.open.length<2)return;
+  var i=state.open.indexOf(state.active);
+  openFile(state.open[(i+dir+state.open.length)%state.open.length]);
+}
+$("tbBack").addEventListener("click",function(){cycleTab(-1)});
+$("tbFwd").addEventListener("click",function(){cycleTab(1)});
+$("tbLayoutSide").addEventListener("click",function(){$("actFiles").click()});
+$("tbLayoutPanel").addEventListener("click",function(){
+  if($("panel").classList.contains("closed"))showPanel("terminal");
+  else $("panel").classList.add("closed");
+});
+$("btnCodespaces").addEventListener("click",function(){setSidebar(true,"github")});
+$("btnSync").addEventListener("click",function(){setSidebar(true,"github");toast("Sincronizar: commit + push ou pull no painel do GitHub")});
+$("btnBell").addEventListener("click",showHelp);
+$("extSearch").addEventListener("input",function(){extQuery=this.value;renderExtensions()});
+$("btnExtRefresh").addEventListener("click",function(){renderExtensions();toast("Extensões atualizadas ✓")});
+window.addEventListener("resize",function(){updateCodeLens();updateMmView()});
+
+
+/* Explorador: Estrutura do Código, Linha do Tempo, Projetos Java */
+var explorerOpen={outline:false,timeline:false,java:false};
+function outlineSymbols(){
+  var f=fileByPath(state.active);if(!f)return[];
+  var out=[];
+  f.code.split("\n").forEach(function(l,i){
+    var m=l.match(/^\s*(?:public\s+|private\s+|protected\s+)?(?:final\s+|abstract\s+)?(class|interface|enum)\s+(\w+)/);
+    if(m){out.push({name:m[2],kind:m[1],line:i+1});return}
+    m=l.match(/^\s*(?:public|private|protected)\s+(?:static\s+)?[\w<>\[\]]+\s+(\w+)\s*\(([^)]*)\)/);
+    if(m){out.push({name:m[1]+"("+(m[1]==="main"?"String[]":"")+")",kind:"método",line:i+1});return}
+    m=l.match(/^(?:def|class)\s+(\w+)\s*\(?/);
+    if(m&&langOf(state.active)==="python")out.push({name:m[1]+(l.indexOf("def")===0?"()":""),kind:l.indexOf("def")===0?"função":"classe",line:i+1});
+  });
+  return out;
+}
+function renderExplorerSections(){
+  var box=$("explorerSections");if(!box)return;
+  function section(id,title,body){
+    return '<div class="xSection"><button class="xHead" data-xsec="'+id+'"><span class="chev">'+(explorerOpen[id]?"▾":"▸")+"</span>"+title+"</button>"+
+      (explorerOpen[id]?'<div class="xBody">'+body+"</div>":"")+"</div>";
+  }
+  var syms=outlineSymbols();
+  var outline=syms.length?syms.map(function(x){
+    return '<button class="xItem" data-xline="'+x.line+'"><span class="sym">◇</span>'+esc(x.name)+"<small>"+esc(x.kind)+" · "+x.line+"</small></button>";
+  }).join(""):'<div class="xEmpty">Nenhum símbolo neste arquivo.</div>';
+  var events=[];
+  if(state.git&&state.git.commits)state.git.commits.slice().reverse().forEach(function(c){
+    events.push({label:c.msg,when:new Date(c.time).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});
+  });
+  if(state.git&&state.git.updated)Object.keys(state.git.updated).forEach(function(path){
+    events.push({label:"Editado: "+path,when:new Date(state.git.updated[path]).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});
+  });
+  var timeline=events.length?events.slice(0,12).map(function(e){
+    return '<div class="xItem"><span class="sym">⎇</span>'+esc(e.label)+"<small>"+esc(e.when)+"</small></div>";
+  }).join(""):'<div class="xEmpty">Sem commits ainda — salva no GitHub pelo Controle do Código-Fonte.</div>';
+  var javas=visibleFiles().filter(function(f){return langOf(f.path)==="java"});
+  var proj=javas.length?javas.map(function(f){
+    return '<button class="xItem" data-xfile="'+esc(f.path)+'">'+icoHtml(f.path)+esc(baseName(f.path))+"<small>"+esc(f.path)+"</small></button>";
+  }).join(""):'<div class="xEmpty">Nenhum arquivo Java.</div>';
+  box.innerHTML=section("outline","Estrutura Do Código",outline)+
+    section("timeline","Linha Do Tempo",timeline)+
+    section("java","Projetos Java",proj);
+  Array.prototype.forEach.call(box.querySelectorAll("[data-xsec]"),function(el){
+    el.addEventListener("click",function(){
+      var id=el.getAttribute("data-xsec");explorerOpen[id]=!explorerOpen[id];renderExplorerSections();
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-xline]"),function(el){
+    el.addEventListener("click",function(){
+      goToLine(+el.getAttribute("data-xline"));
+      if(window.matchMedia("(orientation: portrait)").matches&&!document.body.classList.contains("forced"))setSidebar(false);
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-xfile]"),function(el){
+    el.addEventListener("click",function(){
+      openFile(el.getAttribute("data-xfile"));
+      if(window.matchMedia("(orientation: portrait)").matches&&!document.body.classList.contains("forced"))setSidebar(false);
+    });
+  });
+}
+
 /* ============ início ============ */
 load();
 if(window.innerWidth>=1024)setSidebar(true,false);
+if(window.innerWidth<900)$("panel").classList.add("closed");
 loadIntoEditor();
 renderTabs();
 renderTree();
 applyExtensions();
 conLine("Run Java pronto: Java roda de verdade num servidor (Wandbox, JDK 21), com entrada e erros reais.","dim");
 conLine("Projeto meu-projeto-java: src/Main.java e src/Conferencia.java na frente. Extensões no ícone de quebra-cabeça da barra lateral.","dim");
+conLine("Visual GitHub Codespaces: Dark+ padrão (Dracula nas Extensões), minimap, Run | Debug acima do main e status bar com branch principal.","dim");
 conLine("Extensões ligadas: ESLint · Dracula Theme · Live Server (Go Live) · Material Icon Theme · Java Pack · Spring Boot · SonarLint · GitLens · Error Lens · Prettier · Code Runner.","dim");
 conLine("Main.java aberto: aperta Run Java pra executar. O Conferencia.java, do lado, é a conferência em Java; o conferencia.py continua guardado como secundário.","dim");
 conLine("Arquivos salvam sozinhos neste aparelho. Ctrl+S salva, Ctrl+Enter roda.","dim");
 termLine("Terminal do projeto meu-projeto-java. Digita ajuda ou help pra ver os comandos.","dim");
 applyOrientation();
 if(migrated)save();
-if(!state.seen||!state.seenV5)showHelp();
+/* abre direto no editor, igual ao Codespaces; ajuda fica no ícone ? */
+if(!state.seen||!state.seenV5){state.seen=true;state.seenV4=true;state.seenV5=true;save()}
 </script>
 </body>
 </html>
