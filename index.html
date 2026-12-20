@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- manifesto e ícone embutidos: o arquivo funciona sozinho,
      sem depender de nenhum outro arquivo ao lado -->
-<link rel="manifest" href='data:application/manifest+json,{"name":"Editor de Código","short_name":"Editor Python","lang":"pt-BR","display":"standalone","orientation":"landscape","background_color":"%231e1e1e","theme_color":"%23007acc","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23007acc%27/%3E%3Cpath d=%27M64 58 34 96l30 38M128 58l30 38-30 38%27 stroke=%27white%27 stroke-width=%2716%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Editor de Código","short_name":"Editor Java","lang":"pt-BR","display":"standalone","orientation":"landscape","background_color":"%231e1e1e","theme_color":"%23007acc","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2736%27 fill=%27%23007acc%27/%3E%3Cpath d=%27M64 58 34 96l30 38M128 58l30 38-30 38%27 stroke=%27white%27 stroke-width=%2716%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml","purpose":"any"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23007acc'/%3E%3Cpath d='M64 58 34 96l30 38M128 58l30 38-30 38' stroke='white' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23007acc'/%3E%3Cpath d='M64 58 34 96l30 38M128 58l30 38-30 38' stroke='white' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>Editor de Código — meu-projeto-python</title>
+<title>Editor de Código — meu-projeto-java</title>
 <style>
 :root{
   --bg:#1e1e1e; --side:#252526; --activity:#333333; --panel:#1e1e1e;
@@ -267,6 +267,7 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
       <button class="actBtn" id="actKb" title="Teclado do editor (mostrar/esconder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg><span>Teclado</span></button>
       <button class="actBtn" id="actHorizontal" title="Horizontal: deitar a interface (no Chrome, tela cheia de verdade)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M4 8a8 8 0 0 1 3-4M20 16a8 8 0 0 1-3 4"/></svg><span>Horizontal</span></button>
       <span class="actSpacer"></span>
+      <button class="actBtn" id="actAgent" title="Agente: ajuda com o arquivo aberto"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg><span>Agente</span></button>
       <button class="actBtn" id="actPalette" title="Paleta de Comandos (Ctrl+Shift+P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>Comandos</span></button>
       <button class="actBtn" id="actHelp" title="Ajuda / como instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.5V14"/><path d="M12 17.5h.01"/></svg><span>Ajuda</span></button>
     </nav>
@@ -278,7 +279,7 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
           <button id="btnCollapse" title="Recolher pastas">⊟</button>
           <button id="btnCloseSide" title="Fechar explorador">✕</button>
         </div>
-        <div id="projRow">▾ MEU-PROJETO-PYTHON</div>
+        <div id="projRow">▾ MEU-PROJETO-JAVA</div>
         <div id="treeBody"></div>
       </div>
       <div id="searchView">
@@ -295,7 +296,7 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
         <div id="tabs"></div>
         <div id="tabActions">
           <button id="btnStop" title="Parar execução (Stop)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
-          <button id="btnRun" title="Executar o arquivo aberto (Ctrl+Enter)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span id="btnRunLabel">Run Python</span></button>
+          <button id="btnRun" title="Executar o arquivo aberto (Ctrl+Enter)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span id="btnRunLabel">Run Java</span></button>
           <button id="btnMenu" title="Ferramentas do editor">⋯</button>
         </div>
       </div>
@@ -320,7 +321,7 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
         <div id="console"></div>
         <div id="terminal">
           <div id="termOut"></div>
-          <form id="termForm"><span>raylan@meu-projeto-python:~$</span><input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal"></form>
+          <form id="termForm"><span id="termPrompt">raylan@meu-projeto-java:~$</span><input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal"></form>
         </div>
         <div id="problems"></div>
       </div>
@@ -369,7 +370,7 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
     <span class="item" id="statusPos">Ln 1, Col 1</span>
     <span class="item statusOpt">Espaços: 4</span>
     <span class="item statusOpt">UTF-8</span>
-    <span class="item" id="statusLang">Python</span>
+    <span class="item" id="statusLang">Java</span>
   </footer>
 </div>
 <div class="overlay" id="modalBox"><div class="modal" id="modalInner"></div></div>
@@ -380,11 +381,16 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 
 /* ============ arquivos padrão (editor limpo) ============ */
-var MAIN_PY="# main.py — arquivo principal do seu projeto Python.\n# Aperte o botão verde \"Run Python\" para executar de verdade.\n\ndef main():\n    nome = \"Raylan\"\n    print(f\"Olá, {nome}!\")\n    print(\"Python é a linguagem principal do seu editor.\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
+var MAIN_JAVA="// Main.java — o arquivo principal do seu projeto Java.\n// Aperte o botão verde \"Run Java\" para executar de verdade.\n// Java é a linguagem principal: o caminho de empresas grandes\n// e bancos (depois vem Spring Boot, SQL e APIs REST).\n\npublic class Main {\n    public static void main(String[] args) {\n        String nome = \"Raylan\";\n        System.out.println(\"Olá, \" + nome + \"!\");\n        System.out.println(\"Java é a linguagem principal do seu editor.\");\n        System.out.println(\"Abra o Conferencia.java, do lado, e aperte Run Java.\");\n    }\n}\n";
+var CONFERENCIA_JAVA="// Conferencia.java — controle de conferência de mercadorias em Java.\n// Aperte o botão verde \"Run Java\": o relatório aparece na Saída\n// embaixo e o teste roda no final para provar que funciona.\n// Sem biblioteca externa: só Java puro (o caminho de empresas\n// grandes e bancos: Java + Spring Boot mais pra frente).\n\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n// Um produto da conferência. Fica neste mesmo arquivo; a classe\n// pública é a Conferencia, igual ao nome do arquivo.\nclass ProdutoConferencia {\n    String nome;\n    int esperado;\n    Integer conferido; // null = ainda não conferiu\n\n    ProdutoConferencia(String nome, int esperado) {\n        this.nome = nome;\n        this.esperado = esperado;\n        this.conferido = null;\n    }\n}\n\npublic class Conferencia {\n    // codigo -> produto, na ordem em que foi cadastrado\n    private final Map<String, ProdutoConferencia> produtos = new LinkedHashMap<>();\n\n    public void cadastrar(String codigo, String nome, int esperado) {\n        if (codigo == null || codigo.isBlank()) {\n            throw new IllegalArgumentException(\"O código não pode ficar vazio.\");\n        }\n        if (produtos.containsKey(codigo)) {\n            throw new IllegalArgumentException(\"Código \" + codigo + \" já cadastrado.\");\n        }\n        if (esperado < 0) {\n            throw new IllegalArgumentException(\"A quantidade esperada não pode ser negativa.\");\n        }\n        produtos.put(codigo, new ProdutoConferencia(nome, esperado));\n    }\n\n    public void registrar(String codigo, int conferido) {\n        // Registrar de novo o mesmo código substitui o valor anterior.\n        ProdutoConferencia produto = produtos.get(codigo);\n        if (produto == null) {\n            throw new IllegalArgumentException(\"Produto \" + codigo + \" não cadastrado.\");\n        }\n        if (conferido < 0) {\n            throw new IllegalArgumentException(\"A quantidade conferida não pode ser negativa.\");\n        }\n        produto.conferido = conferido;\n    }\n\n    public String relatorio() {\n        StringBuilder texto = new StringBuilder();\n        texto.append(String.format(\"%-7s %-14s %8s %10s  %s%n\",\n                \"Código\", \"Produto\", \"Esperado\", \"Conferido\", \"Diferença\"));\n        int faltas = 0;\n        int sobras = 0;\n        for (Map.Entry<String, ProdutoConferencia> item : produtos.entrySet()) {\n            ProdutoConferencia p = item.getValue();\n            String conferido;\n            String situacao;\n            if (p.conferido == null) {\n                conferido = \"-\";\n                situacao = \"sem conferência\";\n            } else {\n                conferido = String.valueOf(p.conferido);\n                int diferenca = p.conferido - p.esperado;\n                if (diferenca < 0) {\n                    situacao = diferenca + \" (faltou)\";\n                    faltas += -diferenca;\n                } else if (diferenca > 0) {\n                    situacao = \"+\" + diferenca + \" (sobrou)\";\n                    sobras += diferenca;\n                } else {\n                    situacao = \"0 (bateu)\";\n                }\n            }\n            texto.append(String.format(\"%-7s %-14s %8d %10s  %s%n\",\n                    item.getKey(), p.nome, p.esperado, conferido, situacao));\n        }\n        texto.append(\"Faltas: \").append(faltas).append(\" | Sobras: \").append(sobras);\n        return texto.toString();\n    }\n\n    // Teste simples, sem biblioteca: se algo estiver errado,\n    // o programa para com a mensagem do que falhou.\n    private static void verificar(boolean condicao, String mensagem) {\n        if (!condicao) {\n            throw new AssertionError(mensagem);\n        }\n    }\n\n    private static void esperaErro(Runnable acao) {\n        try {\n            acao.run();\n        } catch (IllegalArgumentException erro) {\n            return; // deu o erro esperado\n        }\n        throw new AssertionError(\"Era para dar erro, mas não deu.\");\n    }\n\n    static void teste() {\n        Conferencia c = new Conferencia();\n        c.cadastrar(\"A1\", \"Arroz 5kg\", 10);\n        c.cadastrar(\"B2\", \"Feijão 1kg\", 20);\n        c.cadastrar(\"C3\", \"Açúcar 1kg\", 15);\n        c.cadastrar(\"D4\", \"Café 500g\", 8);\n        c.registrar(\"A1\", 8);   // faltou 2\n        c.registrar(\"B2\", 23);  // sobrou 3\n        c.registrar(\"C3\", 15);  // bateu\n        // D4 fica sem conferência de propósito.\n\n        String texto = c.relatorio();\n        verificar(texto.contains(\"-2 (faltou)\"), \"Era para mostrar -2 (faltou).\");\n        verificar(texto.contains(\"+3 (sobrou)\"), \"Era para mostrar +3 (sobrou).\");\n        verificar(texto.contains(\"0 (bateu)\"), \"Era para mostrar 0 (bateu).\");\n        verificar(texto.contains(\"sem conferência\"), \"Era para mostrar sem conferência.\");\n        verificar(texto.contains(\"Faltas: 2 | Sobras: 3\"), \"Era para mostrar Faltas: 2 | Sobras: 3.\");\n\n        // Validações: código duplicado, código vazio,\n        // quantidade negativa e produto que não existe.\n        esperaErro(() -> c.cadastrar(\"A1\", \"Outro\", 1));\n        esperaErro(() -> c.cadastrar(\"\", \"Sem código\", 1));\n        esperaErro(() -> c.cadastrar(\"E5\", \"Negativo\", -1));\n        esperaErro(() -> c.registrar(\"A1\", -1));\n        esperaErro(() -> c.registrar(\"Z9\", 1));\n    }\n\n    public static void main(String[] args) {\n        Conferencia c = new Conferencia();\n        c.cadastrar(\"A1\", \"Arroz 5kg\", 10);\n        c.cadastrar(\"B2\", \"Feijão 1kg\", 20);\n        c.cadastrar(\"C3\", \"Açúcar 1kg\", 15);\n        c.cadastrar(\"D4\", \"Café 500g\", 8);\n\n        c.registrar(\"A1\", 8);\n        c.registrar(\"B2\", 23);\n        c.registrar(\"C3\", 15);\n        // D4 ainda não foi conferido.\n\n        System.out.println(c.relatorio());\n        System.out.println();\n        teste();\n        System.out.println(\"Todos os testes passaram.\");\n    }\n}\n";
+var OLD_MAIN_PY="# main.py — arquivo principal do seu projeto Python.\n# Aperte o botão verde \"Run Python\" para executar de verdade.\n\ndef main():\n    nome = \"Raylan\"\n    print(f\"Olá, {nome}!\")\n    print(\"Python é a linguagem principal do seu editor.\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
+var MAIN_PY="# main.py — Python continua no editor, como linguagem secundária.\n# Aperte o botão verde \"Run Python\" neste arquivo para executar.\n# A principal agora é Java: src/Main.java e src/Conferencia.java.\n\ndef main():\n    nome = \"Raylan\"\n    print(f\"Olá, {nome}!\")\n    print(\"Python é a linguagem secundária do seu editor.\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
 var CONFERENCIA_PY="# conferencia.py — controle de conferência de mercadorias.\n# Aperte o botão verde \"Run Python\": o relatório aparece no\n# console embaixo e o teste roda no final para provar que funciona.\n# Sem biblioteca externa: só Python puro.\n\n\nclass Conferencia:\n    def __init__(self):\n        # codigo -> {\"nome\": ..., \"esperado\": ..., \"conferido\": ...}\n        self.produtos = {}\n\n    def cadastrar(self, codigo, nome, esperado):\n        if not codigo.strip():\n            raise ValueError(\"O código não pode ficar vazio.\")\n        if codigo in self.produtos:\n            raise ValueError(f\"Código {codigo} já cadastrado.\")\n        if esperado < 0:\n            raise ValueError(\"A quantidade esperada não pode ser negativa.\")\n        self.produtos[codigo] = {\n            \"nome\": nome,\n            \"esperado\": esperado,\n            \"conferido\": None,  # None = ainda não conferiu\n        }\n\n    def registrar(self, codigo, conferido):\n        # Registrar de novo o mesmo código substitui o valor anterior.\n        if codigo not in self.produtos:\n            raise ValueError(f\"Produto {codigo} não cadastrado.\")\n        if conferido < 0:\n            raise ValueError(\"A quantidade conferida não pode ser negativa.\")\n        self.produtos[codigo][\"conferido\"] = conferido\n\n    def relatorio(self):\n        linhas = [\n            f\"{'Código':<7} {'Produto':<14} {'Esperado':>8} {'Conferido':>10}  Diferença\"\n        ]\n        faltas = 0\n        sobras = 0\n        for codigo, p in self.produtos.items():\n            if p[\"conferido\"] is None:\n                conferido = \"-\"\n                situacao = \"sem conferência\"\n            else:\n                conferido = p[\"conferido\"]\n                diferenca = p[\"conferido\"] - p[\"esperado\"]\n                if diferenca < 0:\n                    situacao = f\"{diferenca:+d} (faltou)\"\n                    faltas += -diferenca\n                elif diferenca > 0:\n                    situacao = f\"{diferenca:+d} (sobrou)\"\n                    sobras += diferenca\n                else:\n                    situacao = \"0 (bateu)\"\n            linhas.append(\n                f\"{codigo:<7} {p['nome']:<14} {p['esperado']:>8} {conferido:>10}  {situacao}\"\n            )\n        linhas.append(f\"Faltas: {faltas} | Sobras: {sobras}\")\n        return \"\\\\n\".join(linhas)\n\n\ndef espera_erro(funcao):\n    try:\n        funcao()\n    except ValueError:\n        return\n    raise AssertionError(\"Era para dar erro, mas não deu.\")\n\n\ndef teste():\n    c = Conferencia()\n    c.cadastrar(\"A1\", \"Arroz 5kg\", 10)\n    c.cadastrar(\"B2\", \"Feijão 1kg\", 20)\n    c.cadastrar(\"C3\", \"Açúcar 1kg\", 15)\n    c.cadastrar(\"D4\", \"Café 500g\", 8)\n    c.registrar(\"A1\", 8)    # faltou 2\n    c.registrar(\"B2\", 23)   # sobrou 3\n    c.registrar(\"C3\", 15)   # bateu\n    # D4 fica sem conferência de propósito.\n\n    texto = c.relatorio()\n    assert \"-2 (faltou)\" in texto\n    assert \"+3 (sobrou)\" in texto\n    assert \"0 (bateu)\" in texto\n    assert \"sem conferência\" in texto\n    assert \"Faltas: 2 | Sobras: 3\" in texto\n\n    # Validações: código duplicado, código vazio,\n    # quantidade negativa e produto que não existe.\n    espera_erro(lambda: c.cadastrar(\"A1\", \"Outro\", 1))\n    espera_erro(lambda: c.cadastrar(\"\", \"Sem código\", 1))\n    espera_erro(lambda: c.cadastrar(\"E5\", \"Negativo\", -1))\n    espera_erro(lambda: c.registrar(\"A1\", -1))\n    espera_erro(lambda: c.registrar(\"Z9\", 1))\n\n\ndef main():\n    c = Conferencia()\n    c.cadastrar(\"A1\", \"Arroz 5kg\", 10)\n    c.cadastrar(\"B2\", \"Feijão 1kg\", 20)\n    c.cadastrar(\"C3\", \"Açúcar 1kg\", 15)\n    c.cadastrar(\"D4\", \"Café 500g\", 8)\n\n    c.registrar(\"A1\", 8)\n    c.registrar(\"B2\", 23)\n    c.registrar(\"C3\", 15)\n    # D4 ainda não foi conferido.\n\n    print(c.relatorio())\n    print()\n    teste()\n    print(\"Todos os testes passaram.\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
 var CONFERENCIA_HTML="<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Conferência de Mercadorias</title>\n  <!-- O CSS fica no arquivo conferencia.css, ao lado deste.\n       É ele que deixa a página bonita: cores, espaços e tabela. -->\n  <link rel=\"stylesheet\" href=\"conferencia.css\">\n</head>\n<body>\n  <main class=\"cartao\">\n    <header>\n      <h1>Conferência de Mercadorias</h1>\n      <p class=\"subtitulo\">Relatório visual do programa <strong>conferencia.py</strong></p>\n    </header>\n\n    <!-- Resumo em destaque: os mesmos totais do relatório em Python -->\n    <section class=\"resumo\" aria-label=\"Resumo da conferência\">\n      <div class=\"resumo-item faltas\">\n        <span class=\"resumo-numero\">2</span>\n        <span class=\"resumo-rotulo\">Faltas</span>\n      </div>\n      <div class=\"resumo-item sobras\">\n        <span class=\"resumo-numero\">3</span>\n        <span class=\"resumo-rotulo\">Sobras</span>\n      </div>\n    </section>\n    <p class=\"linha-resumo\">Faltas: 2 | Sobras: 3</p>\n\n    <table>\n      <caption>Produtos conferidos</caption>\n      <thead>\n        <tr>\n          <th scope=\"col\">Código</th>\n          <th scope=\"col\">Produto</th>\n          <th scope=\"col\" class=\"numero\">Esperado</th>\n          <th scope=\"col\" class=\"numero\">Conferido</th>\n          <th scope=\"col\">Situação</th>\n        </tr>\n      </thead>\n      <tbody>\n        <!-- Faltou: conferido menor que o esperado (vermelho) -->\n        <tr class=\"linha-faltou\">\n          <td><span class=\"codigo\">A1</span></td>\n          <td>Arroz 5kg</td>\n          <td class=\"numero\">10</td>\n          <td class=\"numero\">8</td>\n          <td><span class=\"situacao faltou\">-2 · faltou</span></td>\n        </tr>\n        <!-- Sobrou: conferido maior que o esperado (laranja) -->\n        <tr class=\"linha-sobrou\">\n          <td><span class=\"codigo\">B2</span></td>\n          <td>Feijão 1kg</td>\n          <td class=\"numero\">20</td>\n          <td class=\"numero\">23</td>\n          <td><span class=\"situacao sobrou\">+3 · sobrou</span></td>\n        </tr>\n        <!-- Bateu: conferido igual ao esperado (verde) -->\n        <tr class=\"linha-bateu\">\n          <td><span class=\"codigo\">C3</span></td>\n          <td>Açúcar 1kg</td>\n          <td class=\"numero\">15</td>\n          <td class=\"numero\">15</td>\n          <td><span class=\"situacao bateu\">0 · bateu</span></td>\n        </tr>\n        <!-- Sem conferência: ainda não contou (cinza) -->\n        <tr class=\"linha-sem\">\n          <td><span class=\"codigo\">D4</span></td>\n          <td>Café 500g</td>\n          <td class=\"numero\">8</td>\n          <td class=\"numero\">-</td>\n          <td><span class=\"situacao sem\">sem conferência</span></td>\n        </tr>\n      </tbody>\n    </table>\n\n    <!-- Legenda das cores -->\n    <ul class=\"legenda\">\n      <li><span class=\"ponto ponto-faltou\"></span> faltou</li>\n      <li><span class=\"ponto ponto-sobrou\"></span> sobrou</li>\n      <li><span class=\"ponto ponto-bateu\"></span> bateu</li>\n      <li><span class=\"ponto ponto-sem\"></span> sem conferência</li>\n    </ul>\n\n    <p class=\"rodape\">\n      Mesmos dados de exemplo do <strong>conferencia.py</strong>.\n      Para mudar o visual, edite o <strong>conferencia.css</strong> e aperte Run de novo aqui.\n    </p>\n  </main>\n</body>\n</html>\n";
 var CONFERENCIA_CSS="/* conferencia.css — o visual da página conferencia.html.\n   HTML é a estrutura (o que aparece); CSS é o visual\n   (cores, tamanhos, espaços). Mexa aqui e aperte Run\n   no conferencia.html para ver o resultado. */\n\n/* A página inteira: fundo escuro e fonte do próprio celular */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  padding: 16px 12px 32px;\n  min-height: 100vh;\n  background: linear-gradient(160deg, #0b1220, #16233c);\n  color: #e8edf5;\n  font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n}\n\n/* O cartão central que guarda o relatório */\n.cartao {\n  max-width: 560px;\n  margin: 0 auto;\n  padding: 22px 18px;\n  background: #1b2740;\n  border: 1px solid #2c3d5f;\n  border-radius: 20px;\n  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);\n}\n\nh1 {\n  margin: 0;\n  font-size: 24px;\n  line-height: 1.2;\n}\n\n.subtitulo {\n  margin: 6px 0 0;\n  color: #9db0cc;\n  font-size: 14px;\n}\n\n/* Resumo em destaque: dois blocos lado a lado */\n.resumo {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n  margin-top: 20px;\n}\n\n.resumo-item {\n  padding: 14px;\n  border-radius: 16px;\n  text-align: center;\n}\n\n.resumo-item.faltas {\n  background: rgba(248, 113, 113, 0.14);\n  border: 1px solid rgba(248, 113, 113, 0.55);\n  color: #fca5a5;\n}\n\n.resumo-item.sobras {\n  background: rgba(251, 191, 36, 0.13);\n  border: 1px solid rgba(251, 191, 36, 0.55);\n  color: #fcd34d;\n}\n\n.resumo-numero {\n  display: block;\n  font-size: 34px;\n  font-weight: 800;\n  line-height: 1;\n}\n\n.resumo-rotulo {\n  display: block;\n  margin-top: 4px;\n  font-size: 13px;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n\n.linha-resumo {\n  margin: 12px 0 0;\n  text-align: center;\n  font-size: 16px;\n  font-weight: 700;\n}\n\n/* A tabela do relatório */\ntable {\n  width: 100%;\n  margin-top: 18px;\n  border-collapse: collapse;\n  font-size: 14px;\n}\n\ncaption {\n  padding-bottom: 8px;\n  text-align: left;\n  color: #9db0cc;\n  font-size: 13px;\n  font-weight: 700;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n\nth {\n  padding: 8px 6px;\n  text-align: left;\n  color: #9db0cc;\n  font-size: 11px;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n  border-bottom: 2px solid #2c3d5f;\n}\n\ntd {\n  padding: 13px 6px;\n  vertical-align: middle;\n  border-bottom: 1px solid #263453;\n}\n\n.numero {\n  text-align: center;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Um leve fundo colorido em cada linha, conforme a situação */\n.linha-faltou { background: rgba(248, 113, 113, 0.07); }\n.linha-sobrou { background: rgba(251, 191, 36, 0.07); }\n.linha-bateu  { background: rgba(74, 222, 128, 0.06); }\n.linha-sem    { background: rgba(148, 163, 184, 0.06); color: #aebbd2; }\n\n/* O código do produto, como uma etiquetinha */\n.codigo {\n  display: inline-block;\n  padding: 3px 8px;\n  border-radius: 8px;\n  background: #0f1930;\n  border: 1px solid #2c3d5f;\n  font-family: ui-monospace, Consolas, monospace;\n  font-weight: 700;\n}\n\n/* A etiqueta da situação: uma cor para cada caso */\n.situacao {\n  display: inline-block;\n  padding: 4px 9px;\n  border-radius: 999px;\n  font-size: 12.5px;\n  font-weight: 700;\n  white-space: nowrap;\n}\n\n.situacao.faltou {\n  background: rgba(248, 113, 113, 0.18);\n  color: #fca5a5;\n}\n\n.situacao.sobrou {\n  background: rgba(251, 191, 36, 0.18);\n  color: #fcd34d;\n}\n\n.situacao.bateu {\n  background: rgba(74, 222, 128, 0.16);\n  color: #86efac;\n}\n\n.situacao.sem {\n  background: rgba(148, 163, 184, 0.18);\n  color: #c3cede;\n  white-space: normal;\n}\n\n/* Legenda das cores, embaixo da tabela */\n.legenda {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px 16px;\n  margin: 16px 0 0;\n  padding: 0;\n  list-style: none;\n  color: #9db0cc;\n  font-size: 13px;\n}\n\n.ponto {\n  display: inline-block;\n  width: 10px;\n  height: 10px;\n  margin-right: 5px;\n  border-radius: 50%;\n  vertical-align: -1px;\n}\n\n.ponto-faltou { background: #f87171; }\n.ponto-sobrou { background: #fbbf24; }\n.ponto-bateu  { background: #4ade80; }\n.ponto-sem    { background: #94a3b8; }\n\n.rodape {\n  margin: 18px 0 0;\n  color: #8496b5;\n  font-size: 13px;\n  line-height: 1.55;\n}\n\n/* Celular estreito: fonte um pouco menor para a tabela caber */\n@media (max-width: 400px) {\n  .cartao { padding: 18px 12px; }\n  h1 { font-size: 21px; }\n  table { font-size: 13px; }\n  th, td { padding-left: 4px; padding-right: 4px; }\n  .situacao { font-size: 11.5px; padding: 3px 7px; }\n}\n";
 function defaultFiles(){return[
+  {path:"src/Main.java",code:MAIN_JAVA},
+  {path:"src/Conferencia.java",code:CONFERENCIA_JAVA},
   {path:"main.py",code:MAIN_PY},
   {path:"conferencia.py",code:CONFERENCIA_PY},
   {path:"conferencia.html",code:CONFERENCIA_HTML},
@@ -392,15 +398,15 @@ function defaultFiles(){return[
 ]}
 /* Pastas de estudo/planejamento saíram da interface (editor limpo).
    Nada é apagado do aparelho: elas só não aparecem mais aqui. */
-var HIDDEN_DIRS=["Plano 3 Anos Python","Faculdade ADS","Vaga Flex",".idea","out"];
+var HIDDEN_DIRS=["Plano 3 Anos Python","Plano 3 Anos Java","Faculdade ADS","Vaga Flex",".idea","out"];
 function isHidden(p){for(var i=0;i<HIDDEN_DIRS.length;i++){if(p===HIDDEN_DIRS[i]||p.indexOf(HIDDEN_DIRS[i]+"/")===0)return true}return false}
 function visibleFiles(){return state.files.filter(function(f){return !isHidden(f.path)})}
 
 /* ============ estado salvo no aparelho (autosave) ============ */
 var LS_KEY="editor-codigo-app-v1";
 var state={files:defaultFiles(),
-  open:["conferencia.html","conferencia.py","conferencia.css","main.py"],
-  active:"conferencia.html",ytFavs:[],seen:false,seenV4:false,packVersion:4};
+  open:["src/Main.java","src/Conferencia.java","conferencia.py","main.py"],
+  active:"src/Main.java",ytFavs:[],seen:false,seenV4:false,seenV5:false,packVersion:5};
 var migrated=false;
 var saveTimer=null;
 function save(){
@@ -424,7 +430,7 @@ function load(){
     state.open=Array.isArray(s.open)?s.open:[];
     state.active=typeof s.active==="string"?s.active:s.files[0].path;
     state.ytFavs=Array.isArray(s.ytFavs)?s.ytFavs.filter(function(f){return f&&f.url&&f.label}):[];
-    state.seen=!!s.seen;state.seenV4=!!s.seenV4;
+    state.seen=!!s.seen;state.seenV4=!!s.seenV4;state.seenV5=!!s.seenV5;
     state.packVersion=s.packVersion||0;
     /* v4: editor limpo estilo VS Code — entram conferencia.py/html/css
        e main.py só se faltarem. Nenhum arquivo seu é apagado nem
@@ -438,9 +444,32 @@ function load(){
       state.active="conferencia.html";
       state.packVersion=4;migrated=true;
     }
+    /* v5: Java vira a principal (foco empresa grande/banco) — entram
+       src/Main.java e src/Conferencia.java só se faltarem, abrindo na
+       frente. Nenhum arquivo seu é apagado nem sobrescrito: só o
+       main.py de exemplo intocado ganha o texto de secundário, e um
+       Main.java solto na raiz muda pra src/ com o conteúdo intacto.
+       Python continua guardado como secundário. */
+    if(state.packVersion<5){
+      var looseMain=fileByPath("Main.java");
+      if(looseMain&&!fileByPath("src/Main.java")){
+        looseMain.path="src/Main.java";
+        state.open=state.open.map(function(x){return x==="Main.java"?"src/Main.java":x});
+        if(state.active==="Main.java")state.active="src/Main.java";
+      }
+      defaultFiles().forEach(function(f){
+        if(!state.files.some(function(x){return x.path===f.path}))state.files.push(f);
+      });
+      var py=fileByPath("main.py");
+      if(py&&py.code===OLD_MAIN_PY)py.code=MAIN_PY;
+      var frontJava=["src/Main.java","src/Conferencia.java"];
+      state.open=frontJava.concat(state.open.filter(function(x){return frontJava.indexOf(x)<0}));
+      state.active="src/Main.java";
+      state.packVersion=5;migrated=true;
+    }
     state.open=state.open.filter(function(p,i){return !isHidden(p)&&fileByPath(p)&&state.open.indexOf(p)===i});
-    if(isHidden(state.active)||!fileByPath(state.active))state.active=state.open[0]||"main.py";
-    if(!fileByPath(state.active)){state.files.push({path:"main.py",code:MAIN_PY});state.active="main.py"}
+    if(isHidden(state.active)||!fileByPath(state.active))state.active=state.open[0]||"src/Main.java";
+    if(!fileByPath(state.active)){state.files.push({path:"src/Main.java",code:MAIN_JAVA});state.active="src/Main.java"}
     if(state.open.indexOf(state.active)<0)state.open.unshift(state.active);
   }catch(e){}
 }
@@ -456,7 +485,7 @@ function langOf(p){
   if(/\.md$/.test(p))return"md";return"text";
 }
 var LANG_NAMES={python:"Python",html:"HTML",css:"CSS",js:"JavaScript",java:"Java",c:"C",csharp:"C#",sql:"SQL",md:"Markdown",text:"Texto"};
-var LANG_ICO={python:["py","py"],html:["html","&lt;&gt;"],css:["css","#"],js:["js","JS"],java:["java","C"],c:["c","C"],csharp:["cs","C#"],sql:["sql","SQL"],md:["md","md"],text:["text","·"]};
+var LANG_ICO={python:["py","py"],html:["html","&lt;&gt;"],css:["css","#"],js:["js","JS"],java:["java","J"],c:["c","C"],csharp:["cs","C#"],sql:["sql","SQL"],md:["md","md"],text:["text","·"]};
 function icoHtml(p){var i=LANG_ICO[langOf(p)]||LANG_ICO.text;return '<span class="fico '+i[0]+'">'+i[1]+"</span>"}
 
 /* ============ toast / modal ============ */
@@ -468,7 +497,7 @@ $("modalBox").addEventListener("click",function(e){if(e.target===this)closeModal
 
 /* ============ explorador (árvore) ============ */
 var closedDirs={};
-var ROOT_ORDER={"main.py":0,"conferencia.py":1,"conferencia.html":2,"conferencia.css":3};
+var ROOT_ORDER={"src/Main.java":0,"src/Conferencia.java":1,"main.py":2,"conferencia.py":3,"conferencia.html":4,"conferencia.css":5};
 function fileSort(a,b){
   var ra=ROOT_ORDER[a.path],rb=ROOT_ORDER[b.path];
   if(ra!=null||rb!=null)return (ra==null?9:ra)-(rb==null?9:rb);
@@ -497,8 +526,8 @@ function renderTree(){
     return html+"</div>";
   }
   var html="";
-  root.files.slice().sort(fileSort).forEach(function(f){html+=fileHtml(f,0)});
   Object.keys(root.dirs).sort().forEach(function(k){html+=dirHtml(k,root.dirs[k],0)});
+  root.files.slice().sort(fileSort).forEach(function(f){html+=fileHtml(f,0)});
   $("treeBody").innerHTML=html||'<div class="srEmpty">Nenhum arquivo. Toca em ＋ pra criar.</div>';
   Array.prototype.forEach.call($("treeBody").querySelectorAll("[data-file]"),function(el){
     el.addEventListener("click",function(){
@@ -586,7 +615,11 @@ function renderTabs(){
     return i===parts.length-1?"<b>"+esc(p)+"</b>":esc(p);
   }).join(" &nbsp;›&nbsp; ");
   $("statusLang").textContent=LANG_NAMES[langOf(state.active)]||"Texto";
-  $("btnRunLabel").textContent=langOf(state.active)==="python"?"Run Python":"Run";
+  $("btnRunLabel").textContent=runLabel();
+}
+function runLabel(){
+  var lang=langOf(state.active);
+  return lang==="java"?"Run Java":lang==="python"?"Run Python":"Run";
 }
 function openFile(p){
   if(!fileByPath(p))return;
@@ -601,7 +634,7 @@ function closeTab(p){
   syncFromEditor();
   state.open.splice(i,1);
   if(state.active===p){
-    state.active=state.open[Math.min(i,state.open.length-1)]||"main.py";
+    state.active=state.open[Math.min(i,state.open.length-1)]||"src/Main.java";
     if(!fileByPath(state.active))state.active=visibleFiles()[0].path;
     if(state.open.indexOf(state.active)<0)state.open.push(state.active);
     loadIntoEditor();
@@ -768,6 +801,12 @@ function moveCursor(dir){
 }
 /* atalhos de código: mainpy, classepy, forpy… + Tab/Enter */
 var TEMPLATES={
+  psvm:{label:"psvm — método main do Java",make:function(ind){return{text:"public static void main(String[] args) {\n"+ind+"    \n"+ind+"}",back:ind.length+2}}},
+  sout:{label:"sout — System.out.println",make:function(){return{text:'System.out.println("");',back:3}}},
+  mainjava:{label:"mainjava — classe Java com main",make:function(ind){return{text:"public class Main {\n"+ind+"    public static void main(String[] args) {\n"+ind+'        System.out.println("Olá, Raylan!");\n'+ind+"    }\n"+ind+"}",back:0}}},
+  classejava:{label:"classejava — classe Java (POO)",make:function(ind){return{text:"public class Produto {\n"+ind+"    private String nome;\n"+ind+"    private double preco;\n\n"+ind+"    public Produto(String nome, double preco) {\n"+ind+"        this.nome = nome;\n"+ind+"        this.preco = preco;\n"+ind+"    }\n"+ind+"}",back:0}}},
+  forjava:{label:"forjava — laço for em Java",make:function(ind){return{text:"for (int i = 1; i <= 10; i++) {\n"+ind+"    System.out.println(i);\n"+ind+"}",back:0}}},
+  ifjava:{label:"ifjava — if/else em Java",make:function(ind){return{text:"if (valor >= 7) {\n"+ind+'    System.out.println("Aprovado");\n'+ind+"} else {\n"+ind+'    System.out.println("Reprovado");\n'+ind+"}",back:0}}},
   mainpy:{label:"mainpy — estrutura main do Python",make:function(ind){return{text:"def main():\n"+ind+"    print(\"Olá, Raylan!\")\n\n"+ind+"if __name__ == \"__main__\":\n"+ind+"    main()",back:0}}},
   classepy:{label:"classepy — classe Python (POO)",make:function(ind){return{text:"class Produto:\n"+ind+"    def __init__(self, nome, preco):\n"+ind+"        self.nome = nome\n"+ind+"        self.preco = preco",back:0}}},
   forpy:{label:"forpy — laço for em Python",make:function(ind){return{text:"for i in range(1, 11):\n"+ind+"    print(i)",back:0}}},
@@ -777,7 +816,7 @@ var TEMPLATES={
 function tryExpandTemplate(){
   var v=codeEl.value,s=codeEl.selectionStart;
   var before=v.slice(0,s);
-  var m=before.match(/(mainpy|classepy|printpy|forpy|ifpy)$/);
+  var m=before.match(/(mainjava|classejava|forjava|ifjava|psvm|sout|mainpy|classepy|printpy|forpy|ifpy)$/);
   if(!m)return false;
   var word=m[1];
   var lineStart=before.lastIndexOf("\n")+1;
@@ -801,6 +840,11 @@ codeEl.addEventListener("beforeinput",function(e){
 /* ============ arquivos: novo, renomear, apagar, baixar, copiar ============ */
 function templateFor(path){
   var lang=langOf(path),name=baseName(path).replace(/\.[^.]+$/,"");
+  if(lang==="java"){
+    var cls=name.replace(/[^A-Za-z0-9_]/g,"")||"Main";
+    if(/^[0-9]/.test(cls))cls="C"+cls;
+    return"public class "+cls+" {\n    public static void main(String[] args) {\n        System.out.println(\"Olá, Raylan!\");\n    }\n}\n";
+  }
   if(lang==="python")return"# "+baseName(path)+"\n\n\ndef main():\n    print(\"Olá, Raylan!\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
   if(lang==="html")return"<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>"+name+"</title>\n  <link rel=\"stylesheet\" href=\""+name+".css\">\n</head>\n<body>\n  <h1>Olá, Raylan!</h1>\n</body>\n</html>\n";
   if(lang==="css")return"/* "+baseName(path)+" — o visual da página */\n\nbody {\n  font-family: sans-serif;\n  background: #101828;\n  color: #ffffff;\n  padding: 24px;\n}\n";
@@ -810,14 +854,14 @@ function templateFor(path){
 }
 function newFileDialog(){
   openModal("<h2>Novo arquivo</h2>"+
-    "<p>Nome com extensão — <b>.py</b> Python, <b>.html</b> página, <b>.css</b> visual, <b>.js</b> JavaScript. Pra pasta, usa barra: <b>exemplos/teste.py</b></p>"+
-    '<input type="text" id="nfName" placeholder="ex.: teste.py" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+    "<p>Nome com extensão — <b>.java</b> Java (principal), <b>.py</b> Python, <b>.html</b> página, <b>.css</b> visual, <b>.js</b> JavaScript. Pra pasta, usa barra: <b>src/Teste.java</b></p>"+
+    '<input type="text" id="nfName" placeholder="ex.: src/Teste.java" autocomplete="off" autocapitalize="off" spellcheck="false">'+
     '<div class="row"><button id="nfCancel">Cancelar</button><button class="primary" id="nfCreate">Criar arquivo</button></div>');
   var input=$("nfName");input.focus();
   function create(){
     var path=input.value.trim().replace(/^\/+/,"");
     if(!path){toast("Escreve um nome pro arquivo");return}
-    if(!/\.[A-Za-z0-9]+$/.test(path))path+=".py";
+    if(!/\.[A-Za-z0-9]+$/.test(path))path+=".java";
     if(fileByPath(path)){toast("Já existe "+path);return}
     state.files.push({path:path,code:templateFor(path)});
     closeModal();openFile(path);save();
@@ -857,7 +901,7 @@ function deleteDialog(){
   $("delOk").addEventListener("click",function(){
     state.files=state.files.filter(function(f){return f.path!==p});
     state.open=state.open.filter(function(x){return x!==p});
-    if(!visibleFiles().length)state.files.push({path:"main.py",code:MAIN_PY});
+    if(!visibleFiles().length)state.files.push({path:"src/Main.java",code:MAIN_JAVA});
     state.active=state.open[0]||visibleFiles()[0].path;
     if(state.open.indexOf(state.active)<0)state.open.push(state.active);
     closeModal();loadIntoEditor();renderTabs();renderTree();save();
@@ -966,6 +1010,7 @@ function paletteItems(){
     {label:"Formatar código",run:formatCode},
     {label:"Aumentar fonte do código",run:function(){setFont(fontSize+1)}},
     {label:"Diminuir fonte do código",run:function(){setFont(fontSize-1)}},
+    {label:"Agente: ajuda com o arquivo aberto",run:function(){showAgent()}},
     {label:"Terminal do projeto",run:function(){showPanel("terminal")}},
     {label:"Problemas do código",run:function(){showPanel("problems")}},
     {label:"Ajuda / como instalar",run:function(){showHelp()}}
@@ -1015,6 +1060,14 @@ function analyze(){
       if(/^\s*(if|elif|for|while|def|class)\b[^#]*$/.test(l)&&!/:\s*(#.*)?$/.test(l)&&!/\\\s*$/.test(l)&&l.trim().length>3)
         problems.push({line:i+1,warn:true,msg:"Falta dois-pontos no fim?",hint:"Linha de if/for/def termina com : — confere se não esqueceu."});
     });
+  }
+  if(lang==="java"){
+    var pub=f.code.match(/public\s+(?:final\s+|abstract\s+)?class\s+([A-Za-z_$][\w$]*)/);
+    var fileCls=baseName(f.path).replace(/\.java$/,"");
+    if(pub&&pub[1]!==fileCls)
+      problems.push({line:1,warn:false,msg:"A classe pública é "+pub[1]+", mas o arquivo é "+fileCls+".java",hint:"Em Java, a classe public tem que ter o mesmo nome do arquivo. Renomeia um dos dois."});
+    if(!/\bmain\s*\(/.test(f.code))
+      problems.push({line:1,warn:true,msg:"Sem método main neste arquivo",hint:"Pra rodar direto, precisa de public static void main(String[] args). Digita psvm e aperta Tab."});
   }
   if(["python","js","java","c","csharp","css"].indexOf(lang)>=0){
     var clean=f.code.replace(/"(\\.|[^"\\])*"|'(\\.|[^'\\])*'/g,"").replace(/#[^\n]*|\/\/[^\n]*/g,"");
@@ -1069,25 +1122,48 @@ function termLine(text,cls){
   out.innerHTML+='<span class="'+(cls||"")+'">'+esc(text)+"</span>\n";
   out.scrollTop=out.scrollHeight;
 }
+var termCwd="";
+function termPromptText(){return "raylan@meu-projeto-java:~"+(termCwd?"/"+termCwd:"")+"$"}
 $("termForm").addEventListener("submit",function(e){
   e.preventDefault();
   var raw=$("termInput").value.trim();$("termInput").value="";
-  termLine("raylan@meu-projeto-python:~$ "+raw,"cmd");
+  termLine(termPromptText()+" "+raw,"cmd");
   if(!raw)return;
   var parts=raw.split(/\s+/),cmd=parts[0].toLowerCase(),arg=parts.slice(1).join(" ");
-  if(cmd==="help")termLine("Comandos: ls · cat arquivo · python arquivo.py · pwd · echo texto · date · whoami · clear");
+  function findFile(q){
+    q=(q||"").toLowerCase();
+    return visibleFiles().filter(function(f){
+      return f.path.toLowerCase()===q||baseName(f.path).toLowerCase()===q||
+        (termCwd&&(termCwd+"/"+baseName(f.path)).toLowerCase()===q);
+    })[0];
+  }
+  if(cmd==="help"||cmd==="ajuda")termLine("Comandos: java src/Main.java · java src/Conferencia.java · python3 main.py · ls · cd pasta · cd .. · pwd · cat arquivo · echo texto · date · whoami · clear");
   else if(cmd==="ls")visibleFiles().slice().sort(fileSort).forEach(function(f){termLine(f.path)});
+  else if(cmd==="cd"){
+    if(!arg||arg==="~"||arg==="/")termCwd="";
+    else if(arg==="..")termCwd=termCwd.split("/").slice(0,-1).join("/");
+    else{
+      var dest=(termCwd?termCwd+"/":"")+arg.replace(/\/$/,"");
+      var exists=visibleFiles().some(function(f){return f.path.indexOf(dest+"/")===0});
+      if(exists)termCwd=dest;else termLine("cd: pasta não achada: "+arg+" — tenta ls");
+    }
+    $("termPrompt").textContent=termPromptText();
+  }
   else if(cmd==="cat"){
-    var cf=visibleFiles().filter(function(f){return f.path.toLowerCase()===arg.toLowerCase()||baseName(f.path).toLowerCase()===arg.toLowerCase()})[0];
+    var cf=findFile(arg);
     if(cf)termLine(cf.code);else termLine("cat: arquivo não achado — tenta ls");
   }
+  else if(cmd==="java"||cmd==="javac"){
+    var jf=findFile(arg||"src/Main.java");
+    if(!jf)termLine("java: arquivo não achado — tenta ls pra ver os nomes");
+    else{openFile(jf.path);runCode()}
+  }
   else if(cmd==="python"||cmd==="python3"){
-    var q=(arg||"main.py").toLowerCase();
-    var pf=visibleFiles().filter(function(f){return f.path.toLowerCase()===q||baseName(f.path).toLowerCase()===q})[0];
+    var pf=findFile(arg||"main.py");
     if(!pf)termLine("python: arquivo não achado — tenta ls pra ver os nomes");
     else{openFile(pf.path);runCode()}
   }
-  else if(cmd==="pwd")termLine("/home/raylan/meu-projeto-python");
+  else if(cmd==="pwd")termLine("/home/raylan/meu-projeto-java"+(termCwd?"/"+termCwd:""));
   else if(cmd==="echo")termLine(arg);
   else if(cmd==="date")termLine(new Date().toLocaleString("pt-BR"));
   else if(cmd==="whoami")termLine("raylan");
@@ -1104,7 +1180,7 @@ function setRunning(on){
   $("btnRun").disabled=on;
   $("btnKbRun").disabled=on;
   $("btnKbRun").textContent=on?"Rodando…":"▶ Run";
-  $("btnRunLabel").textContent=on?"Rodando…":(langOf(state.active)==="python"?"Run Python":"Run");
+  $("btnRunLabel").textContent=on?"Rodando…":runLabel();
 }
 function stdinValue(){
   var v=$("stdin").value;
@@ -1127,7 +1203,7 @@ function runCode(){
       var htmlIrmao=state.files.filter(function(x){return /\.html?$/.test(x.path)&&x.path.split("/").slice(0,-1).join("/")===f.path.split("/").slice(0,-1).join("/")})[0];
       conLine("CSS é o visual da página: abre o "+(htmlIrmao?baseName(htmlIrmao.path):"arquivo .html")+" e aperta Run pra ver a página com este estilo.","dim");
       if(htmlIrmao)conLine("Dica: toca na aba "+baseName(htmlIrmao.path)+" ali em cima.","dim");
-    }else conLine("Este arquivo é leitura. Pra executar, abre um .py, .html, .js ou .sql.","dim");
+    }else conLine("Este arquivo é leitura. Pra executar, abre um .java, .py, .html, .js ou .sql.","dim");
     return;
   }
   if(!COMPILERS[lang]){conLine("Este tipo de arquivo não executa.","err");return}
@@ -1135,6 +1211,8 @@ function runCode(){
   conLine("▶ Run "+baseName(f.path)+" ("+langName+")","cmd");
   if(lang==="python"&&/\binput\s*\(/.test(f.code)&&!$("stdin").value.trim())
     conLine("Dica: este código lê entrada com input(). Escreve os valores no campo Entrada aqui em cima — ex.: Raylan\\n22.","dim");
+  if(lang==="java"&&/Scanner/.test(f.code)&&!$("stdin").value.trim())
+    conLine("Dica: este código lê entrada com Scanner. Escreve os valores no campo Entrada aqui em cima — ex.: Raylan\\n22.","dim");
   conLine("Executando… (precisa de internet)","dim");
   setRunning(true);runStopped=false;
   var code=f.code,body={compiler:COMPILERS[lang],stdin:stdinValue()};
@@ -1739,29 +1817,96 @@ document.addEventListener("fullscreenchange",function(){
 window.addEventListener("resize",function(){applyOrientation()});
 window.addEventListener("orientationchange",function(){setTimeout(applyOrientation,80)});
 
+
+/* ============ agente: ajuda com o arquivo aberto ============
+   No site (arquivo único, sem servidor) o agente não conversa
+   sozinho: ele resume o arquivo, aponta os problemas achados e
+   monta a pergunta com o código pra você colar no Muse. O agente
+   que conversa e edita fica no Editor de Código dentro do Muse. */
+function agentSummary(){
+  syncFromEditor();
+  var f=fileByPath(state.active);if(!f)return"";
+  var lang=LANG_NAMES[langOf(f.path)]||"Texto";
+  var lines=f.code.split("\n").length;
+  var names=[];
+  var re=/(?:class|interface|enum)\s+([A-Za-z_$][\w$]*)|def\s+([A-Za-z_]\w*)/g,m;
+  while((m=re.exec(f.code))&&names.length<8)names.push(m[1]||m[2]);
+  analyze();
+  var out=f.path+" ("+lang+", "+lines+" linhas).";
+  if(names.length)out+=" Classes/funções: "+names.join(", ")+".";
+  out+=problems.length?" Problemas achados: "+problems.map(function(x){return"linha "+x.line+": "+x.msg}).join("; ")+"."
+                       :" Nenhum problema achado na conferência rápida.";
+  if(lastConsoleError)out+=" Último erro da Saída: "+lastConsoleError.split("\n")[0];
+  return out;
+}
+function agentPrompt(pergunta){
+  syncFromEditor();
+  var f=fileByPath(state.active);
+  return pergunta+"\n\nArquivo: "+(f?f.path:"")+"\n```\n"+(f?f.code:"")+"```"+
+    (lastConsoleError?"\nErro que apareceu:\n"+lastConsoleError:"")+
+    "\nExplica em português simples, passo a passo.";
+}
+function copyText(text,okMsg){
+  function done(){toast(okMsg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("Não deu pra copiar — seleciona o código na mão")}
+    ta.remove();
+  }
+}
+function showAgent(){
+  openModal("<h2>Agente ✦</h2>"+
+    "<p><b>"+esc(state.active)+"</b></p>"+
+    "<p>"+esc(agentSummary())+"</p>"+
+    '<input type="text" id="agentQ" placeholder="Sua dúvida sobre este código…" autocomplete="off">'+
+    '<div class="row"><button id="agentExplain">Explicar arquivo</button>'+
+    '<button id="agentFix">Corrigir erro</button></div>'+
+    '<div class="row"><button id="agentClose">Fechar</button>'+
+    '<button class="primary" id="agentAsk">Copiar pergunta + código</button></div>'+
+    "<p class='note'>Aqui no site o agente monta a pergunta com seu código e copia — cola no Muse pra resposta completa. O agente que conversa e edita direto fica no Editor de Código dentro do Muse.</p>");
+  $("agentClose").addEventListener("click",closeModal);
+  $("agentAsk").addEventListener("click",function(){
+    var q=$("agentQ").value.trim()||"Explica este código e aponta o que melhorar.";
+    copyText(agentPrompt(q),"Pergunta + código copiados ✓ cola no Muse");
+  });
+  $("agentExplain").addEventListener("click",function(){
+    copyText(agentPrompt("Explica este arquivo linha por linha, como pra quem tá aprendendo Java."),"Pedido de explicação copiado ✓");
+  });
+  $("agentFix").addEventListener("click",function(){
+    copyText(agentPrompt(lastConsoleError?"Este código deu o erro abaixo. Corrige e explica o que tava errado.":"Revisa este código, acha erros e corrige explicando."),"Pedido de correção copiado ✓");
+  });
+}
+$("actAgent").addEventListener("click",showAgent);
+
 /* ============ ajuda / boas-vindas ============ */
 function showHelp(){
   openModal("<h2>Editor de Código 📱</h2>"+
-    "<p>Seu editor estilo <b>VS Code</b>, limpo: só seu código — <b>main.py</b>, <b>conferencia.py</b>, <b>conferencia.html</b> e <b>conferencia.css</b>. Abre no <b>conferencia.html</b>: aperta <b>Run</b> pra ver a página colorida; no <b>conferencia.py</b>, <b>Run Python</b> mostra o relatório e o teste.</p>"+
+    "<p>Seu editor estilo <b>VS Code</b>, limpo: <b>Java é a principal</b> (foco empresa grande e banco) — projeto <b>meu-projeto-java</b>, abrindo no <b>src/Main.java</b> com o <b>src/Conferencia.java</b> ao lado. Aperta <b>Run Java</b> pra executar de verdade. Python continua guardado como secundário (<b>main.py</b>, <b>conferencia.py</b>), sem apagar nada.</p>"+
     "<p><b>Pra instalar (uma vez só):</b></p>"+
     "<ol><li>Abre esta página no <b>Chrome</b> do celular.</li>"+
     "<li>Toca no menu <b>⋮</b> do Chrome.</li>"+
     "<li>Toca em <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b>.</li></ol>"+
     "<p><b>YouTube:</b> toca no ícone ▶, pesquisa o vídeo e ele toca <b>ao lado do código</b>. Também aceita colar link. A pesquisa usa um serviço público (Invidious) pra trazer os resultados — só o texto pesquisado é enviado pra ele.</p>"+
     "<p><b>Horizontal:</b> toca em <b>Horizontal</b> — no Chrome ele deita de verdade (tela cheia); o <b>teclado próprio</b> abre sozinho e gira junto, com ç, símbolos de programação na camada <b>123</b>, Tab, Enter e setas. Botão <b>⌄ Esconder</b> recolhe.</p>"+
-    "<p class='note'>🐍 Arquivos <b>salvam sozinhos neste aparelho</b> enquanto você digita. <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda, <b>Ctrl+Shift+P</b> abre a Paleta de Comandos. Atalhos de código: digita <b>mainpy</b>, <b>classepy</b>, <b>forpy</b> e aperta Tab. ⚠️ O site no <b>Render</b> só muda quando você subir o arquivo novo no <b>GitHub</b>.</p>"+
+    "<p><b>Agente ✦:</b> resume o arquivo aberto, aponta problemas e copia a pergunta com o código pra colar no Muse.</p>"+
+    "<p class='note'>☕ Arquivos <b>salvam sozinhos neste aparelho</b> enquanto você digita. <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda, <b>Ctrl+Shift+P</b> abre a Paleta de Comandos. Atalhos de código: digita <b>psvm</b>, <b>sout</b>, <b>forjava</b> e aperta Tab. ⚠️ O site no <b>Render</b> só muda quando você subir o arquivo novo no <b>GitHub</b>.</p>"+
     '<div class="row"><button id="helpReset">Restaurar padrão…</button><button class="primary" id="helpOk">Bora programar</button></div>');
   $("helpOk").addEventListener("click",function(){
-    closeModal();state.seen=true;state.seenV4=true;save();
+    closeModal();state.seen=true;state.seenV4=true;state.seenV5=true;save();
   });
   $("helpReset").addEventListener("click",function(){
-    openModal("<h2>Restaurar padrão?</h2><p>Volta pros arquivos originais (main.py + conferência) e apaga suas alterações e arquivos novos <b>salvos neste aparelho</b>. Favoritos do YouTube ficam.</p>"+
+    openModal("<h2>Restaurar padrão?</h2><p>Volta pros arquivos originais (src/Main.java + Conferencia.java + Python secundário) e apaga suas alterações e arquivos novos <b>salvos neste aparelho</b>. Favoritos do YouTube ficam.</p>"+
       '<div class="row"><button id="resetCancel">Cancelar</button><button class="danger" id="resetOk">Restaurar</button></div>');
     $("resetCancel").addEventListener("click",closeModal);
     $("resetOk").addEventListener("click",function(){
       var favs=state.ytFavs;
-      state={files:defaultFiles(),open:["conferencia.html","conferencia.py","conferencia.css","main.py"],
-        active:"conferencia.html",ytFavs:favs,seen:true,seenV4:true,packVersion:4};
+      state={files:defaultFiles(),open:["src/Main.java","src/Conferencia.java","conferencia.py","main.py"],
+        active:"src/Main.java",ytFavs:favs,seen:true,seenV4:true,seenV5:true,packVersion:5};
       closeModal();
       loadIntoEditor();renderTabs();renderTree();save();
       toast("Editor restaurado ✓");
@@ -1776,13 +1921,14 @@ if(window.innerWidth>=1024)setSidebar(true,false);
 loadIntoEditor();
 renderTabs();
 renderTree();
-conLine("Editor pronto — conferencia.html aberto: aperta Run pra ver a página com CSS.","dim");
-conLine("No conferencia.py, Run Python mostra o relatório e “Todos os testes passaram.”","dim");
+conLine("Run Java pronto: Java roda de verdade num servidor (Wandbox, JDK 21), com entrada e erros reais.","dim");
+conLine("Projeto meu-projeto-java: src/Main.java e src/Conferencia.java na frente. YouTube com pesquisa no ícone ▶ da barra lateral.","dim");
+conLine("Main.java aberto: aperta Run Java pra executar. O Conferencia.java, do lado, é a conferência em Java; o conferencia.py continua guardado como secundário.","dim");
 conLine("Arquivos salvam sozinhos neste aparelho. Ctrl+S salva, Ctrl+Enter roda.","dim");
-termLine("Terminal do projeto — digita help pra ver os comandos.","dim");
+termLine("Terminal do projeto meu-projeto-java. Digita ajuda ou help pra ver os comandos.","dim");
 applyOrientation();
 if(migrated)save();
-if(!state.seen||!state.seenV4)showHelp();
+if(!state.seen||!state.seenV5)showHelp();
 </script>
 </body>
 </html>
