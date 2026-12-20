@@ -44,7 +44,6 @@ body.forced.flip #app{transform:rotate(-90deg) translateX(-100%)}
 .actBtn svg{width:22px;height:22px}
 .actBtn.on{color:#fff;border-left-color:#fff}
 .actBtn:active{background:#3a3a3a}
-#actYT{color:#ff6b6b}#actYT.on{color:#fff}
 .actSpacer{flex:1}
 /* ===== explorador / busca ===== */
 #sidebar{flex:none;width:216px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
@@ -141,43 +140,6 @@ body.forced.flip #app{transform:rotate(-90deg) translateX(-100%)}
 .prob.warn .dot{background:#8a6d00}
 .prob small{display:block;color:var(--text2);margin-top:1px;line-height:1.45}
 .probNone{color:var(--text2);padding:10px 8px;font-size:13px}
-/* ===== YouTube ao lado do código ===== */
-#yt{flex:none;width:var(--ytw);max-width:62vw;background:#181818;border-left:1px solid var(--line);display:none;flex-direction:column;min-height:0;position:relative;z-index:25}
-#yt.open{display:flex}
-#ytHead{display:flex;align-items:center;gap:4px;padding:5px 8px;flex:none}
-#ytHead .ytlogo{background:#f03;color:#fff;border-radius:5px;padding:3px 7px;font-weight:800;font-size:11px;flex:none}
-#ytTitle{flex:1;min-width:0;font-size:13px;color:var(--bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ytHead button{min-width:32px;min-height:32px;font-size:13px;color:var(--text);padding:3px 7px;white-space:nowrap}
-#ytHead button.on{background:var(--accent);color:#fff}
-#ytSearchRow{display:flex;gap:6px;padding:2px 8px 6px;flex:none}
-#ytSearch{flex:1;min-width:0;background:#121212;border:1px solid var(--border);border-radius:18px;color:#fff;padding:8px 14px;font-size:13.5px;min-height:38px;outline:none}
-#ytSearch:focus{border-color:#1c62b9}
-#btnYTSearch{background:#222;border:1px solid var(--border);border-radius:18px;color:#fff;padding:4px 16px;font-size:13px;min-height:38px;flex:none}
-#ytChips{display:flex;gap:6px;padding:0 8px 8px;flex:none;overflow-x:auto;scrollbar-width:none}
-#ytChips::-webkit-scrollbar{display:none}
-.chip{background:#272727;color:#fff;font-size:12.5px;padding:5px 12px;border-radius:8px;min-height:32px;white-space:nowrap;flex:none}
-.chip.on{background:#fff;color:#0f0f0f;font-weight:600}
-#ytStage{flex:none;position:relative;background:#000;aspect-ratio:16/9;width:100%}
-#ytFrame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-#ytEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--text2);font-size:13.5px;line-height:1.6;background:#1e1e1e}
-#ytList{flex:1;overflow:auto;min-height:0;padding:6px 8px 14px}
-#ytListHead{display:flex;align-items:center;padding:2px 2px 6px;font-size:12.5px;color:var(--text2)}
-#ytListHead button{min-width:30px;min-height:30px;color:var(--text2)}
-.ytRes{display:flex;gap:10px;width:100%;text-align:left;padding:6px 4px;border-radius:8px;align-items:flex-start}
-.ytRes:active{background:#272727}
-.ytRes img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#272727}
-.ytRes .meta{min-width:0;flex:1}
-.ytRes .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.35;color:#f1f1f1}
-.ytRes .c{font-size:12px;color:#aaa;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ytMsg{color:var(--text2);font-size:13.5px;line-height:1.6;padding:12px 6px;text-align:center}
-.ytMsg .row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.ytMsg button,.ytMsg a{background:#272727;color:#fff;font-size:13px;padding:8px 16px;border-radius:18px;min-height:38px;text-decoration:none;display:inline-flex;align-items:center}
-.fav{display:flex;align-items:center;gap:6px;padding:3px 0}
-.fav button:first-child{flex:1;text-align:left;padding:8px 10px;background:#1f1f1f;border:1px solid var(--border);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:40px;color:var(--text)}
-.fav .del{min-width:34px;min-height:40px;color:var(--text2)}
-#app.videonly #activity,#app.videonly #sidebar,#app.videonly #center{display:none}
-#app.videonly #yt{flex:1;width:auto;max-width:none;border-left:0}
-#app.videonly #ytStage{flex:1;aspect-ratio:auto}
 /* ===== teclado próprio do editor ===== */
 #kb{display:none;flex:none;background:#181818;border-top:1px solid var(--line);user-select:none;-webkit-user-select:none}
 #kb.open{display:block}
@@ -234,6 +196,175 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
 #previewFrame{width:100%;height:56dvh;border:1px solid var(--border);border-radius:6px;background:#fff}
 #toast{position:fixed;left:50%;bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);background:#252526;color:var(--bright);border:1px solid var(--border);border-radius:6px;padding:10px 16px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.5)}
 #toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ===== Extensões: Material Icon Theme ===== */
+.mico{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}
+.mico svg{width:18px;height:18px}
+.tab .mico{width:16px;height:16px}.tab .mico svg{width:16px;height:16px}
+.srFile .mico{vertical-align:-4px;margin-right:5px}
+/* ===== Extensões: painel ===== */
+#extView{display:none;flex-direction:column;min-height:0;flex:1}
+#sidebar.exting #extView{display:flex}
+#sidebar.exting #treeWrap{display:none}
+#extList{flex:1;overflow:auto;padding:2px 10px 14px}
+.extIntro{font-size:12.5px;line-height:1.55;color:var(--text2);padding:2px 2px 10px}
+.extCard{border:1px solid var(--border);border-radius:8px;padding:11px;margin-bottom:10px;background:rgba(127,127,127,.06)}
+.extHead{display:flex;gap:9px;align-items:flex-start}
+.extBadge{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
+.extBadge.eslint{background:#4b32c3}.extBadge.dracula{background:#282a36;border:1px solid #6272a4;color:#f1fa8c}
+.extBadge.live{background:#41205e;color:#c586ff}.extBadge.material{background:#263238;color:#4fc3f7}
+.extName{font-size:14px;font-weight:700;color:var(--bright);line-height:1.25}
+.extPub{font-size:11.5px;color:var(--text2);margin-top:1px}
+.extDesc{font-size:12.5px;line-height:1.5;color:var(--text);margin:8px 0 0}
+.extRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.extToggle{flex:1;min-height:36px;padding:6px 10px;border-radius:5px;border:1px solid var(--border);background:#3a3d41;color:#fff;font-size:13px;font-weight:600}
+.extToggle.on{background:var(--accent2);border-color:var(--accent2)}
+.extAction{min-height:36px;padding:6px 10px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:12.5px}
+.themePick{flex:1;min-height:36px;padding:6px 8px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:12.5px}
+.themePick.on{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:700}
+.extIcons{display:flex;gap:6px;align-items:center;margin-top:9px;color:var(--text2);font-size:11.5px;flex-wrap:wrap}
+/* ===== Extensões: Live Server ===== */
+#btnGoLive{display:inline-flex;align-items:center;gap:5px;color:#c586ff;font-weight:700;font-size:12.5px;padding:6px 8px;min-height:34px;white-space:nowrap;border:1px solid transparent}
+#btnGoLive.on{color:#fff;background:#5e35b1;border-color:#7e57c2}
+#live{flex:none;width:var(--ytw);max-width:62vw;background:#f5f5f5;border-left:1px solid var(--line);display:none;flex-direction:column;min-height:0;position:relative;z-index:25}
+#live.open{display:flex}
+#liveHead{display:flex;align-items:center;gap:4px;padding:5px 8px;flex:none;background:var(--side);color:var(--text)}
+#liveDot{width:9px;height:9px;border-radius:50%;background:#50fa7b;flex:none;box-shadow:0 0 0 3px rgba(80,250,123,.18)}
+#liveTitle{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveTitle b{color:var(--bright)}
+#liveHead button{min-width:32px;min-height:32px;font-size:13px;color:var(--text);padding:3px 7px;white-space:nowrap}
+#liveAddr{flex:none;padding:5px 12px;font-family:var(--mono);font-size:11.5px;color:var(--text2);background:var(--side);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveFrame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+#app.liveonly #activity,#app.liveonly #sidebar,#app.liveonly #center{display:none}
+#app.liveonly #live{flex:1;width:auto;max-width:none;border-left:0}
+/* ===== Extensões: ESLint no editor ===== */
+#hl .lintLine{display:block;margin:0 -14px 0 -8px;padding:0 14px 0 8px;box-shadow:inset 3px 0 0 #cca700;background:rgba(204,167,0,.07)}
+#hl .lintLine.lintErr{box-shadow:inset 3px 0 0 #f14c4c;background:rgba(241,76,76,.08)}
+#hl .curline.lintLine{background:#2a2d2e}
+#gutterInner .lintWarn{color:#e2c08d;text-decoration:underline wavy #cca700 1px;text-underline-offset:3px}
+#gutterInner .lintErr{color:#f48771;text-decoration:underline wavy #f14c4c 1px;text-underline-offset:3px}
+.probSrc{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;background:#4b32c3;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+/* ===== Extensões: Dracula Theme ===== */
+body.dracula{--bg:#282a36;--side:#21222c;--activity:#191a21;--panel:#21222c;--line:#191a21;--border:#44475a;--text:#f8f8f2;--text2:#a6accd;--bright:#ffffff;--accent:#bd93f9;--accent2:#6272a4;--sel:#44475a;--green:#2f9e57;--red:#ff5555;--orange:#ffb86c}
+body.dracula .actBtn{color:#a6accd}
+body.dracula .actBtn.on{color:#f8f8f2;border-left-color:#ff79c6}
+body.dracula .actBtn:active{background:#343746}
+body.dracula .tnode:hover,body.dracula .srFile:hover,body.dracula .prob:hover{background:#343746}
+body.dracula .tnode.active{background:#44475a;color:#f8f8f2}
+body.dracula .kids{border-left-color:#44475a}
+body.dracula #searchInput,body.dracula #stdin,body.dracula .modal input[type=text]{background:#343746;color:#f8f8f2}
+body.dracula .tab{background:#21222c;color:#a6accd;border-right-color:#191a21}
+body.dracula .tab.active{background:#282a36;color:#f8f8f2;box-shadow:inset 0 1px 0 #ff79c6}
+body.dracula .tab .x{color:#a6accd}
+body.dracula #crumb{color:#a6accd}
+body.dracula #gutterInner{color:#6272a4}
+body.dracula #gutterInner .cur{color:#f8f8f2}
+body.dracula #hl{color:#f8f8f2}
+body.dracula #hl .curline{background:#343746}
+body.dracula #hl .lintLine{background:rgba(241,250,140,.07);box-shadow:inset 3px 0 0 #f1fa8c}
+body.dracula #hl .lintLine.lintErr{background:rgba(255,85,85,.09);box-shadow:inset 3px 0 0 #ff5555}
+body.dracula #hl .curline.lintLine{background:#343746}
+body.dracula #code{caret-color:#f8f8f2}
+body.dracula #code::selection{background:rgba(68,71,90,.9)}
+body.dracula .t-kw{color:#ff79c6}body.dracula .t-ctl{color:#ff79c6}
+body.dracula .t-str{color:#f1fa8c}body.dracula .t-num{color:#bd93f9}
+body.dracula .t-com{color:#6272a4}body.dracula .t-fn{color:#50fa7b}
+body.dracula .t-type{color:#8be9fd;font-style:italic}
+body.dracula .t-tag{color:#ff79c6}body.dracula .t-attr{color:#50fa7b}
+body.dracula .t-prop{color:#8be9fd}body.dracula .t-sel{color:#50fa7b}
+body.dracula .ptab{color:#a6accd}
+body.dracula .ptab.active{color:#f8f8f2;box-shadow:inset 0 -1px 0 #ff79c6}
+body.dracula #console{color:#f8f8f2}
+body.dracula #console .cmd,body.dracula #console .ok,body.dracula #termOut .cmd{color:#50fa7b}
+body.dracula #console .err{color:#ff5555}
+body.dracula #console .dim,body.dracula #termOut .dim{color:#a6accd}
+body.dracula #termForm span{color:#50fa7b}
+body.dracula #statusbar{background:#44475a;color:#f8f8f2}
+body.dracula #kb{background:#191a21}
+body.dracula .key{background:#343746;border-color:#44475a;color:#f8f8f2}
+body.dracula .key.special{background:#21222c;color:#f8f8f2}
+body.dracula .key.accent{background:#6272a4;border-color:#6272a4}
+body.dracula .key.on,body.dracula .key:active{background:#bd93f9;color:#282a36}
+body.dracula .kbBarBtn{background:#21222c;border-color:#44475a}
+body.dracula #btnKbHide{background:#6272a4;border-color:#6272a4}
+body.dracula .modal{background:#21222c;border-color:#44475a}
+body.dracula .modal .note{background:#343746;border-color:#6272a4}
+body.dracula .modal .row button{background:#343746}
+body.dracula .modal .row button.primary{background:#6272a4;border-color:#6272a4}
+body.dracula .pick{background:#282a36}
+body.dracula #paletteList .pick:hover,body.dracula #paletteList .pick.sel{background:#44475a}
+body.dracula #toast{background:#21222c;border-color:#44475a}
+body.dracula .extCard{background:rgba(68,71,90,.35)}
+body.dracula .extToggle,body.dracula .themePick.on{background:#6272a4;border-color:#6272a4}
+body.dracula .extToggle:not(.on){background:#343746}
+body.dracula #btnGoLive{color:#bd93f9}
+body.dracula #btnGoLive.on{background:#6272a4;border-color:#bd93f9;color:#fff}
+
+
+/* ===== Extensões: Java Pack / Spring / SonarLint / GitLens / Error Lens / Prettier / Code Runner ===== */
+.extBadge.java{background:#e76f00}.extBadge.spring{background:#6db33f}
+.extBadge.sonar{background:#c92d40}.extBadge.gitlens{background:#3f51b5}
+.extBadge.errorlens{background:#8a6d00}.extBadge.prettier{background:#1a2b34;color:#56b3b4}
+.extBadge.runner{background:#2f6b39}
+#btnCodeRunner{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:34px;color:#89d185;font-size:13px;font-weight:800;padding:4px 6px}
+#btnCodeRunner:active{background:var(--sel)}
+#crumb{display:flex;align-items:center;gap:10px}
+#crumbText{flex:none}
+#gitBlame{flex:1;min-width:0;text-align:right;color:var(--text2);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#suggest{position:absolute;left:52px;bottom:10px;z-index:35;width:min(340px,calc(100% - 62px));max-height:46%;overflow:auto;background:var(--side);border:1px solid var(--border);border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:4px}
+#suggest[hidden]{display:none}
+.sugHead{font-size:10.5px;letter-spacing:.5px;color:var(--text2);padding:5px 9px 3px;font-weight:700}
+.sug{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;padding:8px 9px;border-radius:5px;min-height:38px}
+.sug:active,.sug:hover{background:var(--sel)}
+.sug b{font-family:var(--mono);font-size:13px;color:var(--bright);font-weight:600;white-space:nowrap}
+.sug small{color:var(--text2);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug .tag{flex:none;font-size:9.5px;font-weight:800;border-radius:4px;padding:1px 5px;background:#e76f00;color:#fff}
+.sug .tag.spring{background:#6db33f}
+#hl .errorLens{margin-left:20px;padding:0 8px;border-radius:4px;background:rgba(204,167,0,.16);color:#e2c08d;font-size:.86em;white-space:pre}
+#hl .errorLens.err{background:rgba(241,76,76,.16);color:#f48771}
+body.dracula #hl .errorLens{background:rgba(241,250,140,.14);color:#f1fa8c}
+body.dracula #hl .errorLens.err{background:rgba(255,85,85,.16);color:#ff8f8f}
+.probSrc.sonarlint{background:#c92d40}.probSrc.java{background:#e76f00}
+.probSrc.spring{background:#4c8c2b}.probSrc.editor{background:#555}
+.blameList{font-family:var(--mono);font-size:12px;line-height:1.65;max-height:46dvh;overflow:auto;background:rgba(127,127,127,.08);border:1px solid var(--border);border-radius:6px;padding:10px 12px;white-space:pre}
+
+
+/* ===== GitHub: salvar projetos na nuvem ===== */
+#ghView{display:none;flex-direction:column;min-height:0;flex:1}
+#sidebar.ghing #ghView{display:flex}
+#sidebar.ghing #treeWrap{display:none}
+#ghBody{flex:1;overflow:auto;padding:2px 10px 14px;font-size:13px}
+.ghStep{border:1px solid var(--border);border-radius:8px;padding:11px;margin-bottom:10px;background:rgba(127,127,127,.06)}
+.ghStep h3{margin:0 0 7px;font-size:13.5px;color:var(--bright)}
+.ghStep p{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:var(--text)}
+.ghStep ol{margin:0 0 8px;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--text)}
+.ghStep a{color:#58a6ff}
+body.dracula .ghStep a{color:#8be9fd}
+.ghInput{width:100%;background:#3c3c3c;border:1px solid transparent;border-radius:5px;color:#fff;padding:9px 10px;font-size:13px;min-height:40px;outline:none;margin-bottom:8px}
+.ghInput:focus{border-color:var(--accent)}
+body.dracula .ghInput{background:#343746;color:#f8f8f2}
+.ghBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 13px;border-radius:6px;border:1px solid var(--border);background:#3a3d41;color:#fff;font-size:13px;font-weight:600}
+.ghBtn.primary{background:#238636;border-color:#238636}
+.ghBtn.blue{background:var(--accent2);border-color:var(--accent2)}
+.ghBtn:disabled{opacity:.5}
+.ghRow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ghRow .ghBtn{flex:1}
+.ghUser{display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.ghAvatar{flex:none;width:34px;height:34px;border-radius:50%;background:#238636;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ghRepo{display:block;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--border);border-radius:7px;margin-bottom:7px;background:transparent;color:var(--text);min-height:44px}
+.ghRepo.on{border-color:#238636;background:rgba(35,134,54,.14)}
+.ghRepo b{color:var(--bright);font-size:13.5px}
+.ghRepo small{display:block;color:var(--text2);font-size:11.5px;margin-top:2px;line-height:1.45}
+.ghBadge{display:inline-block;font-size:10px;font-weight:700;border:1px solid var(--border);border-radius:10px;padding:0 7px;margin-left:6px;color:var(--text2);vertical-align:1px}
+.ghFile{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:7px 9px;border-radius:6px;min-height:38px;color:var(--text);font-size:12.5px;font-family:var(--mono)}
+.ghFile .box{flex:none;width:19px;height:19px;border-radius:5px;border:1.5px solid var(--text2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.ghFile.on .box{background:#238636;border-color:#238636}
+.ghFile span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ghLog{font-family:var(--mono);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;background:rgba(127,127,127,.09);border:1px solid var(--border);border-radius:6px;padding:9px 11px;max-height:220px;overflow:auto}
+#ghLog:empty{display:none}
+.ghToggle{flex:1;min-height:40px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px}
+.ghToggle.on{background:var(--accent2);color:#fff;font-weight:700}
+
 /* ===== deitado (real ou forçado): tudo compacto ===== */
 #app.land{--lh:1.45}
 #app.land #panel{height:150px}
@@ -242,10 +373,10 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
 #app.land .actBtn svg{width:20px;height:20px}
 #app.land #crumb{padding:2px 14px;font-size:12px}
 #app.land #editorWrap{min-height:60px}
-/* ===== em pé: explorador e YouTube viram gavetas ===== */
+/* ===== em pé: explorador e Live Server viram gavetas ===== */
 @media (orientation:portrait){
   body:not(.forced) #sidebar{position:fixed;top:0;left:54px;bottom:0;z-index:40;width:250px;box-shadow:8px 0 30px rgba(0,0,0,.5)}
-  body:not(.forced) #yt{position:fixed;top:0;left:50px;right:0;bottom:0;width:auto;max-width:none;box-shadow:-8px 0 30px rgba(0,0,0,.5)}
+  body:not(.forced) #live{position:fixed;top:0;left:50px;right:0;bottom:0;width:auto;max-width:none;box-shadow:-8px 0 30px rgba(0,0,0,.5);z-index:45}
   body:not(.forced) #panel{height:200px}
   body:not(.forced) #saveState{display:none}
   body:not(.forced) #activity{width:50px}
@@ -253,7 +384,6 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
 }
 @media (orientation:landscape) and (max-width:900px){
   #sidebar{width:178px}
-  #yt{max-width:56vw}
 }
 </style>
 </head>
@@ -263,9 +393,10 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
     <nav id="activity" aria-label="Barra de atividades">
       <button class="actBtn on" id="actFiles" title="Explorador (arquivos)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8z"/><path d="M13 3v5h5"/></svg><span>Arquivos</span></button>
       <button class="actBtn" id="actSearch" title="Pesquisar nos arquivos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span></button>
-      <button class="actBtn" id="actYT" title="YouTube: pesquisar e assistir ao lado do código"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2C23 15.85 23 12 23 12zM9.8 15.5v-7l6 3.5z"/></svg><span>YouTube</span></button>
       <button class="actBtn" id="actKb" title="Teclado do editor (mostrar/esconder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg><span>Teclado</span></button>
       <button class="actBtn" id="actHorizontal" title="Horizontal: deitar a interface (no Chrome, tela cheia de verdade)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M4 8a8 8 0 0 1 3-4M20 16a8 8 0 0 1-3 4"/></svg><span>Horizontal</span></button>
+      <button class="actBtn" id="actExt" title="Extensões: ESLint, Dracula Theme, Live Server e Material Icon Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4a2 2 0 1 1 4 0v2h7v7h-2a2 2 0 1 0 0 4h2v3H4v-7h2a2 2 0 1 0 0-4H4V6h5z"/></svg><span>Extensões</span></button>
+      <button class="actBtn" id="actGitHub" title="GitHub: salvar o projeto na nuvem (commit + push / pull)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.2 3.2 4 2.2l.7 3.4A9.5 9.5 0 1 0 19.3 5.6l.7-3.4-2.2 1a9.6 9.6 0 0 0-11.6 0zM12 21.5c-1 0-1.8-.3-2.4-.8.2-.5.3-1.2.3-2 0-.6-.1-1.1-.3-1.6 1.6.2 3.2.2 4.8 0-.2.5-.3 1-.3 1.6 0 .8.1 1.5.3 2-.6.5-1.4.8-2.4.8z"/></svg><span>GitHub</span></button>
       <span class="actSpacer"></span>
       <button class="actBtn" id="actAgent" title="Agente: ajuda com o arquivo aberto"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg><span>Agente</span></button>
       <button class="actBtn" id="actPalette" title="Paleta de Comandos (Ctrl+Shift+P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>Comandos</span></button>
@@ -290,21 +421,38 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
         <input id="searchInput" type="text" placeholder="Buscar nos arquivos…" autocomplete="off" autocapitalize="off" spellcheck="false">
         <div id="searchResults"></div>
       </div>
+      <div id="extView">
+        <div class="sideHead">EXTENSÕES
+          <span class="spacer"></span>
+          <button id="btnCloseExt" title="Fechar extensões">✕</button>
+        </div>
+        <div id="extList"></div>
+      </div>
+      <div id="ghView">
+        <div class="sideHead">GITHUB
+          <span class="spacer"></span>
+          <button id="btnCloseGH" title="Fechar GitHub">✕</button>
+        </div>
+        <div id="ghBody"></div>
+      </div>
     </aside>
     <section id="center">
       <div id="tabBar">
         <div id="tabs"></div>
         <div id="tabActions">
           <button id="btnStop" title="Parar execução (Stop)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+          <button id="btnGoLive" title="Live Server: Go Live — prévia ao vivo do HTML, recarrega ao editar">◎ Go Live</button>
+          <button id="btnCodeRunner" title="Code Runner: rodar o arquivo atual (ou o trecho selecionado) — Ctrl+Alt+N">▶▷</button>
           <button id="btnRun" title="Executar o arquivo aberto (Ctrl+Enter)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span id="btnRunLabel">Run Java</span></button>
           <button id="btnMenu" title="Ferramentas do editor">⋯</button>
         </div>
       </div>
-      <div id="crumb"></div>
+      <div id="crumb"><span id="crumbText"></span><span id="gitBlame" title="GitLens: quem mexeu nesta linha (histórico local do aparelho)"></span></div>
       <div id="editorWrap">
         <div id="gutter"><div id="gutterInner"></div></div>
         <div id="codeBox">
           <pre id="hl" aria-hidden="true"></pre>
+          <div id="suggest" hidden></div>
           <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Editor de código"></textarea>
         </div>
       </div>
@@ -326,29 +474,16 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
         <div id="problems"></div>
       </div>
     </section>
-    <aside id="yt" aria-label="YouTube: pesquisar e assistir ao lado do código">
-      <div id="ytHead">
-        <span class="ytlogo">▶</span>
-        <span id="ytTitle">YouTube</span>
-        <button id="btnYTMinus" title="Diminuir o vídeo (mais código)">−</button>
-        <button id="btnYTPlus" title="Aumentar o vídeo (menos código)">+</button>
-        <button id="btnOnlyVideo" title="Só vídeo (esconder o código)">Só vídeo</button>
-        <button id="btnCloseYT" title="Fechar YouTube">✕</button>
+    <aside id="live" aria-label="Live Server: prévia ao vivo da página">
+      <div id="liveHead">
+        <span id="liveDot"></span>
+        <span id="liveTitle"><b>Live Server</b></span>
+        <button id="btnLiveReload" title="Recarregar a prévia">↻</button>
+        <button id="btnLiveFull" title="Só a prévia (tela cheia do editor)">⛶</button>
+        <button id="btnLiveStop" title="Parar o Live Server">■ Parar</button>
       </div>
-      <form id="ytSearchRow">
-        <input id="ytSearch" type="text" placeholder="Pesquisar no YouTube ou colar link…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Pesquisar no YouTube ou colar link">
-        <button id="btnYTSearch" type="submit">Buscar</button>
-      </form>
-      <div id="ytChips">
-        <button class="chip" id="chipLogica">Lógica de Programação</button>
-        <button class="chip" id="chipFavs">★ Favoritos</button>
-        <button class="chip" id="chipFavAdd" title="Salvar o vídeo atual nos favoritos">＋ Favoritar atual</button>
-      </div>
-      <div id="ytStage">
-        <iframe id="ytFrame" title="Vídeo do YouTube" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        <div id="ytEmpty">Pesquisa um vídeo aqui em cima —<br>ele toca ao lado do seu código.</div>
-      </div>
-      <div id="ytList"><div class="ytMsg">Pesquisa aqui em cima e toca num resultado pra assistir ao lado do código.<br><small>A pesquisa usa um serviço público (Invidious) pra trazer os resultados — só o texto que você pesquisar é enviado pra ele.</small></div></div>
+      <div id="liveAddr">127.0.0.1:5500</div>
+      <iframe id="liveFrame" title="Prévia ao vivo da página (Live Server)" sandbox="allow-scripts"></iframe>
     </aside>
   </div>
   <section id="kb" aria-label="Teclado do editor">
@@ -365,6 +500,9 @@ body.forced #statusbar #btnFlipSide{display:inline-flex}
   <footer id="statusbar">
     <span class="item" id="saveState">salvo no aparelho ✓</span>
     <button class="item" id="statusProblems" title="Ver problemas do código">⊗ <span id="statusProbCount">0</span></button>
+    <button class="item" id="btnGitStatus" title="GitLens: branch e histórico local do arquivo">⎇ main</button>
+    <button class="item" id="btnLiveStatus" title="Live Server: Go Live / parar">◎ Go Live</button>
+    <button class="item statusOpt" id="btnExtStatus" title="Extensões instaladas">Extensões</button>
     <button class="item" id="btnFlipSide" title="Girar para o outro lado">⟳ outro lado</button>
     <span class="spacer"></span>
     <span class="item" id="statusPos">Ln 1, Col 1</span>
@@ -406,7 +544,10 @@ function visibleFiles(){return state.files.filter(function(f){return !isHidden(f
 var LS_KEY="editor-codigo-app-v1";
 var state={files:defaultFiles(),
   open:["src/Main.java","src/Conferencia.java","conferencia.py","main.py"],
-  active:"src/Main.java",ytFavs:[],seen:false,seenV4:false,seenV5:false,packVersion:5};
+  active:"src/Main.java",ytFavs:[],seen:false,seenV4:false,seenV5:false,packVersion:5,
+  ext:{eslint:true,dracula:true,theme:"dracula",liveServer:true,materialIcons:true,
+    javaPack:true,spring:true,sonarlint:true,gitlens:true,errorLens:true,prettier:true,codeRunner:true},
+  git:{commits:[],snapshot:{},updated:{}}};
 var migrated=false;
 var saveTimer=null;
 function save(){
@@ -431,6 +572,20 @@ function load(){
     state.active=typeof s.active==="string"?s.active:s.files[0].path;
     state.ytFavs=Array.isArray(s.ytFavs)?s.ytFavs.filter(function(f){return f&&f.url&&f.label}):[];
     state.seen=!!s.seen;state.seenV4=!!s.seenV4;state.seenV5=!!s.seenV5;
+    if(s.ext&&typeof s.ext==="object"){
+      state.ext={eslint:s.ext.eslint!==false,dracula:s.ext.dracula!==false,
+        theme:s.ext.theme==="darkplus"?"darkplus":"dracula",
+        liveServer:s.ext.liveServer!==false,materialIcons:s.ext.materialIcons!==false,
+        javaPack:s.ext.javaPack!==false,spring:s.ext.spring!==false,
+        sonarlint:s.ext.sonarlint!==false,gitlens:s.ext.gitlens!==false,
+        errorLens:s.ext.errorLens!==false,prettier:s.ext.prettier!==false,
+        codeRunner:s.ext.codeRunner!==false};
+    }
+    if(s.git&&typeof s.git==="object"){
+      state.git={commits:Array.isArray(s.git.commits)?s.git.commits:[],
+        snapshot:s.git.snapshot&&typeof s.git.snapshot==="object"?s.git.snapshot:{},
+        updated:s.git.updated&&typeof s.git.updated==="object"?s.git.updated:{}};
+    }
     state.packVersion=s.packVersion||0;
     /* v4: editor limpo estilo VS Code — entram conferencia.py/html/css
        e main.py só se faltarem. Nenhum arquivo seu é apagado nem
@@ -479,14 +634,48 @@ function fileByPath(p){for(var i=0;i<state.files.length;i++)if(state.files[i].pa
 function baseName(p){return p.split("/").pop()}
 function langOf(p){
   if(/\.py$/.test(p))return"python";if(/\.html?$/.test(p))return"html";
-  if(/\.css$/.test(p))return"css";if(/\.js$/.test(p))return"js";
+  if(/\.css$/.test(p))return"css";if(/\.tsx?$/.test(p))return"ts";if(/\.(js|jsx|mjs|cjs)$/.test(p))return"js";
+  if(/\.json$/.test(p))return"json";
   if(/\.java$/.test(p))return"java";if(/\.c$/.test(p))return"c";
   if(/\.cs$/.test(p))return"csharp";if(/\.sql$/.test(p))return"sql";
   if(/\.md$/.test(p))return"md";return"text";
 }
-var LANG_NAMES={python:"Python",html:"HTML",css:"CSS",js:"JavaScript",java:"Java",c:"C",csharp:"C#",sql:"SQL",md:"Markdown",text:"Texto"};
-var LANG_ICO={python:["py","py"],html:["html","&lt;&gt;"],css:["css","#"],js:["js","JS"],java:["java","J"],c:["c","C"],csharp:["cs","C#"],sql:["sql","SQL"],md:["md","md"],text:["text","·"]};
-function icoHtml(p){var i=LANG_ICO[langOf(p)]||LANG_ICO.text;return '<span class="fico '+i[0]+'">'+i[1]+"</span>"}
+var LANG_NAMES={python:"Python",html:"HTML",css:"CSS",js:"JavaScript",ts:"TypeScript",json:"JSON",java:"Java",c:"C",csharp:"C#",sql:"SQL",md:"Markdown",text:"Texto"};
+var LANG_ICO={python:["py","py"],html:["html","&lt;&gt;"],css:["css","#"],js:["js","JS"],ts:["js","TS"],json:["js","{}"],java:["java","J"],c:["c","C"],csharp:["cs","C#"],sql:["sql","SQL"],md:["md","md"],text:["text","·"]};
+/* Material Icon Theme: ícone desenhado por tipo de arquivo/pasta */
+function materialIco(p){
+  var name=baseName(p).toLowerCase(),lang=langOf(p);
+  function badge(bg,label,fg,size){return '<span class="mico"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="'+bg+'"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+(size||8.5)+'" font-weight="bold" fill="'+(fg||"#fff")+'">'+label+"</text></svg></span>"}
+  function doc(color,label){return '<span class="mico"><svg viewBox="0 0 24 24"><path d="M6 2.5h8L19.5 8v13.5h-13.5z" fill="'+color+'"/><path d="M14 2.5V8h5.5z" fill="rgba(255,255,255,.45)"/>'+(label?'<text x="12.5" y="17.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="bold" fill="#fff">'+label+"</text>":"")+"</svg></span>"}
+  if(name==="package.json")return badge("#cb3837","npm","#fff",6.5);
+  if(name===".gitignore"||name===".gitattributes")return badge("#f05033","git","#fff",7);
+  if(/^eslint\.config\./.test(name)||name===".eslintrc.json"||name===".eslintrc.js")return badge("#4b32c3","ES","#fff",8);
+  if(name==="readme.md")return doc("#42a5f5","i");
+  if(lang==="java")return '<span class="mico"><svg viewBox="0 0 24 24"><path d="M8 3c-1.2 1.6 1.2 2.4 0 4M12.5 3c-1.2 1.6 1.2 2.4 0 4" stroke="#f89820" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4.5 10h13l-1.4 8.2a2.4 2.4 0 0 1-2.4 2H8.3a2.4 2.4 0 0 1-2.4-2z" fill="#e76f00"/><path d="M17.5 11.5h1.6a2.6 2.6 0 0 1 0 5.2h-2" fill="none" stroke="#e76f00" stroke-width="1.8"/></svg></span>';
+  if(lang==="python")return '<span class="mico"><svg viewBox="0 0 24 24"><path d="M11 3H8a4 4 0 0 0-4 4v4h7z" fill="#3776ab"/><path d="M13 21h3a4 4 0 0 0 4-4v-4h-7z" fill="#ffd343"/><circle cx="8.2" cy="6.4" r="1.15" fill="#fff"/><circle cx="15.8" cy="17.6" r="1.15" fill="#282a36"/></svg></span>';
+  if(lang==="html")return badge("#e44d26","&lt;/&gt;","#fff",7.5);
+  if(lang==="css")return badge("#264de4","#","#fff",11);
+  if(/\.tsx$/.test(name)||/\.jsx$/.test(name))return '<span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="1.4"><circle cx="12" cy="12" r="1.9" fill="#61dafb" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></span>';
+  if(lang==="js")return badge("#f7df1e","JS","#1e1e1e",8.5);
+  if(lang==="ts")return badge("#3178c6","TS","#fff",8.5);
+  if(lang==="json")return badge("#f5c518","{}","#1e1e1e",8.5);
+  if(lang==="md")return doc("#519aba","M");
+  if(lang==="sql")return '<span class="mico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="#a179dc"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13c0 1.7-3.4 3-7.5 3s-7.5-1.3-7.5-3z" fill="#7e57c2"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" fill="none" stroke="#d1c4e9" stroke-width="1.3"/></svg></span>';
+  if(lang==="c")return badge("#659ad2","C","#fff",10);
+  if(lang==="csharp")return badge("#a179dc","C#","#fff",8);
+  return doc("#90a4ae","");
+}
+function folderIcoHtml(name,closed){
+  if(!state.ext||!state.ext.materialIcons)return '<span class="fico folder">📁</span>';
+  var colors={src:"#42a5f5",public:"#66bb6a",assets:"#ffb74d",node_modules:"#8bc34a",".vscode":"#29b6f6",test:"#ab47bc",tests:"#ab47bc"};
+  var c=colors[name.toLowerCase()]||"#90a4ae";
+  var inner=name.toLowerCase()==="src"?'<path d="M9.5 13.5 7 15.8l2.5 2.3M14.5 13.5l2.5 2.3-2.5 2.3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':"";
+  return '<span class="mico"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2.5h8A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="'+c+'" opacity="'+(closed?"1":".82")+'"/>'+inner+"</svg></span>";
+}
+function icoHtml(p){
+  if(state.ext&&state.ext.materialIcons)return materialIco(p);
+  var i=LANG_ICO[langOf(p)]||LANG_ICO.text;return '<span class="fico '+i[0]+'">'+i[1]+"</span>";
+}
 
 /* ============ toast / modal ============ */
 var toastTimer=null;
@@ -519,7 +708,7 @@ function renderTree(){
   }
   function dirHtml(name,node,depth){
     var closed=closedDirs[node.path];
-    var html='<div class="tnode" data-dir="'+esc(node.path)+'" style="padding-left:'+(8+depth*10)+'px"><span class="chev">'+(closed?"▸":"▾")+'</span><span class="fico folder">📁</span><span>'+esc(name)+"</span></div>";
+    var html='<div class="tnode" data-dir="'+esc(node.path)+'" style="padding-left:'+(8+depth*10)+'px"><span class="chev">'+(closed?"▸":"▾")+'</span>'+folderIcoHtml(name,closed)+"<span>"+esc(name)+"</span></div>";
     html+='<div class="kids'+(closed?" closed":"")+'">';
     Object.keys(node.dirs).sort().forEach(function(k){html+=dirHtml(k,node.dirs[k],depth+1)});
     node.files.slice().sort(fileSort).forEach(function(f){html+=fileHtml(f,depth+1)});
@@ -539,13 +728,20 @@ function renderTree(){
     el.addEventListener("click",function(){var d=el.getAttribute("data-dir");closedDirs[d]=!closedDirs[d];renderTree()});
   });
 }
-function setSidebar(open,search){
-  var sb=$("sidebar");
+function setSidebar(open,mode){
+  /* mode: false = explorador, true/"search" = buscar, "ext" = extensões */
+  var sb=$("sidebar"),search=mode===true||mode==="search",ext=mode==="ext",gh=mode==="github";
   sb.classList.toggle("hidden",!open);
   sb.classList.toggle("searching",!!(open&&search));
-  $("actFiles").classList.toggle("on",!!(open&&!search));
+  sb.classList.toggle("exting",!!(open&&ext));
+  sb.classList.toggle("ghing",!!(open&&gh));
+  $("actFiles").classList.toggle("on",!!(open&&!search&&!ext&&!gh));
   $("actSearch").classList.toggle("on",!!(open&&search));
+  $("actExt").classList.toggle("on",!!(open&&ext));
+  $("actGitHub").classList.toggle("on",!!(open&&gh));
   if(open&&search)setTimeout(function(){$("searchInput").focus()},60);
+  if(open&&ext)renderExtensions();
+  if(open&&gh)openGitHubPanel();
 }
 $("actFiles").addEventListener("click",function(){
   var open=$("sidebar").classList.contains("hidden")||$("sidebar").classList.contains("searching");
@@ -557,6 +753,16 @@ $("actSearch").addEventListener("click",function(){
 });
 $("btnCloseSide").addEventListener("click",function(){setSidebar(false)});
 $("btnCloseSearch").addEventListener("click",function(){setSidebar(false)});
+$("actExt").addEventListener("click",function(){
+  var open=$("sidebar").classList.contains("hidden")||!$("sidebar").classList.contains("exting");
+  setSidebar(open,"ext");
+});
+$("btnCloseExt").addEventListener("click",function(){setSidebar(false)});
+$("actGitHub").addEventListener("click",function(){
+  var open=$("sidebar").classList.contains("hidden")||!$("sidebar").classList.contains("ghing");
+  setSidebar(open,"github");
+});
+$("btnCloseGH").addEventListener("click",function(){setSidebar(false)});
 $("btnCollapse").addEventListener("click",function(){
   visibleFiles().forEach(function(f){
     var parts=f.path.split("/");
@@ -576,7 +782,7 @@ $("searchInput").addEventListener("input",function(){
     });
   });
   box.innerHTML=out.length?out.map(function(r,i){
-    return '<div class="srFile" data-sr="'+i+'"><b>'+esc(baseName(r.path))+"</b>"+(r.line?" <small style='display:inline'>linha "+r.line+"</small>":"")+"<small>"+esc(r.text)+"</small></div>";
+    return '<div class="srFile" data-sr="'+i+'">'+icoHtml(r.path)+"<b>"+esc(baseName(r.path))+"</b>"+(r.line?" <small style='display:inline'>linha "+r.line+"</small>":"")+"<small>"+esc(r.text)+"</small></div>";
   }).join(""):'<div class="srEmpty">Nada achado pra “'+esc(q)+'”.</div>';
   Array.prototype.forEach.call(box.querySelectorAll("[data-sr]"),function(el){
     el.addEventListener("click",function(){
@@ -611,11 +817,12 @@ function renderTabs(){
     el.addEventListener("click",function(){closeTab(el.getAttribute("data-close"))});
   });
   var parts=state.active.split("/");
-  $("crumb").innerHTML=parts.map(function(p,i){
+  $("crumbText").innerHTML=parts.map(function(p,i){
     return i===parts.length-1?"<b>"+esc(p)+"</b>":esc(p);
   }).join(" &nbsp;›&nbsp; ");
   $("statusLang").textContent=LANG_NAMES[langOf(state.active)]||"Texto";
   $("btnRunLabel").textContent=runLabel();
+  updateGitBlame();
 }
 function runLabel(){
   var lang=langOf(state.active);
@@ -692,14 +899,37 @@ function highlightCss(src){
 }
 function curLineIndex(){return codeEl.value.slice(0,codeEl.selectionStart).split("\n").length-1}
 function renderCode(){
+  syncFromEditor();
   var src=codeEl.value;
   var lines=highlight(src,langOf(state.active)).split("\n");
   var cur=curLineIndex();
-  hlEl.innerHTML=lines.map(function(l,idx){
-    return idx===cur?'<span class="curline">'+(l||" ")+"</span>":(l||" ");
-  }).join("\n")+"\n";
+  analyze();
+  var lint={};
+  problems.forEach(function(pr){if(!lint[pr.line]||!pr.warn)lint[pr.line]=pr.warn?"warn":"err"});
+  var firstProb={};
+  problems.forEach(function(pr){if(!firstProb[pr.line])firstProb[pr.line]=pr});
+  var hlHtml="";
+  lines.forEach(function(l,idx){
+    var cls=[];
+    if(idx===cur)cls.push("curline");
+    if(lint[idx+1]){cls.push("lintLine");if(lint[idx+1]==="err")cls.push("lintErr")}
+    var lens="";
+    if(state.ext&&state.ext.errorLens&&firstProb[idx+1]){
+      var pr=firstProb[idx+1];
+      lens='<span class="errorLens'+(pr.warn?"":" err")+'">'+(pr.warn?"⚠ ":"✕ ")+esc(pr.msg)+(pr.source?"  · "+esc(pr.source):"")+"</span>";
+    }
+    /* linha em bloco não leva \n depois, senão abre um vão vazio */
+    hlHtml+=cls.length?'<span class="'+cls.join(" ")+'">'+(l||" ")+lens+"</span>":(l||" ")+"\n";
+  });
+  hlEl.innerHTML=hlHtml+"\n";
+  updateGitBlame(cur+1);
   var count=src.split("\n").length,g="";
-  for(var i=1;i<=count;i++)g+=(i-1===cur?'<span class="cur">'+i+"</span>":i)+"\n";
+  for(var i=1;i<=count;i++){
+    var gcls=[];
+    if(i-1===cur)gcls.push("cur");
+    if(lint[i])gcls.push(lint[i]==="err"?"lintErr":"lintWarn");
+    g+=(gcls.length?'<span class="'+gcls.join(" ")+'">'+i+"</span>":i)+"\n";
+  }
   gutterEl.innerHTML=g;
   var col=codeEl.selectionStart-(src.lastIndexOf("\n",codeEl.selectionStart-1)+1)+1;
   $("statusPos").textContent="Ln "+(cur+1)+", Col "+col;
@@ -711,7 +941,10 @@ function syncScroll(){
 }
 function syncFromEditor(){
   var f=fileByPath(state.active);
-  if(f&&f.code!==codeEl.value)f.code=codeEl.value;
+  if(f&&f.code!==codeEl.value){
+    f.code=codeEl.value;
+    if(state.git)state.git.updated[f.path]=Date.now();
+  }
 }
 function loadIntoEditor(){
   var f=fileByPath(state.active);
@@ -725,10 +958,10 @@ codeEl.addEventListener("click",renderCode);
 codeEl.addEventListener("keyup",function(e){
   if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home","End","PageUp","PageDown"].indexOf(e.key)>=0)renderCode();
 });
-codeEl.addEventListener("input",function(){syncFromEditor();renderCode();renderProblems();saveSoon()});
+codeEl.addEventListener("input",function(){syncFromEditor();renderCode();renderProblems();saveSoon();scheduleLiveReload();updateSuggest()});
 function afterEdit(pos){
   if(pos!=null)codeEl.selectionStart=codeEl.selectionEnd=pos;
-  syncFromEditor();renderCode();renderProblems();saveSoon();
+  syncFromEditor();renderCode();renderProblems();saveSoon();scheduleLiveReload();updateSuggest();
 }
 var PAIRS={"(":")","[":"]","{":"}",'"':'"',"'":"'"};
 function insertText(text,cursorBack){
@@ -811,14 +1044,22 @@ var TEMPLATES={
   classepy:{label:"classepy — classe Python (POO)",make:function(ind){return{text:"class Produto:\n"+ind+"    def __init__(self, nome, preco):\n"+ind+"        self.nome = nome\n"+ind+"        self.preco = preco",back:0}}},
   forpy:{label:"forpy — laço for em Python",make:function(ind){return{text:"for i in range(1, 11):\n"+ind+"    print(i)",back:0}}},
   ifpy:{label:"ifpy — if/else em Python",make:function(ind){return{text:"if valor >= 7:\n"+ind+"    print(\"Aprovado\")\n"+ind+"else:\n"+ind+"    print(\"Reprovado\")",back:0}}},
-  printpy:{label:"printpy — print com f-string",make:function(){return{text:"print(f\"valor = {valor}\")",back:0}}}
+  printpy:{label:"printpy — print com f-string",make:function(){return{text:"print(f\"valor = {valor}\")",back:0}}},
+  springboot:{label:"springboot — classe principal do Spring Boot",spring:true,make:function(ind){return{text:"import org.springframework.boot.SpringApplication;\n"+ind+"import org.springframework.boot.autoconfigure.SpringBootApplication;\n\n"+ind+"@SpringBootApplication\n"+ind+"public class Aplicacao {\n"+ind+"    public static void main(String[] args) {\n"+ind+"        SpringApplication.run(Aplicacao.class, args);\n"+ind+"    }\n"+ind+"}",back:0}}},
+  restcontroller:{label:"restcontroller — controller REST do Spring",spring:true,make:function(ind){return{text:"import org.springframework.web.bind.annotation.GetMapping;\n"+ind+"import org.springframework.web.bind.annotation.RequestMapping;\n"+ind+"import org.springframework.web.bind.annotation.RestController;\n\n"+ind+"@RestController\n"+ind+"@RequestMapping(\"/api/produtos\")\n"+ind+"public class ProdutoController {\n\n"+ind+"    @GetMapping\n"+ind+"    public String listar() {\n"+ind+"        return \"lista de produtos\";\n"+ind+"    }\n"+ind+"}",back:0}}},
+  getmapping:{label:"getmapping — rota GET do Spring",spring:true,make:function(ind){return{text:"@GetMapping(\"/\")\n"+ind+"public String inicio() {\n"+ind+"    return \"ok\";\n"+ind+"}",back:0}}},
+  service:{label:"service — classe de serviço do Spring",spring:true,make:function(ind){return{text:"import org.springframework.stereotype.Service;\n\n"+ind+"@Service\n"+ind+"public class ProdutoService {\n\n"+ind+"}",back:0}}},
+  repository:{label:"repository — repositório JPA do Spring",spring:true,make:function(ind){return{text:"import org.springframework.data.jpa.repository.JpaRepository;\n\n"+ind+"public interface ProdutoRepository extends JpaRepository<Produto, Long> {\n"+ind+"}",back:0}}},
+  entity:{label:"entity — entidade JPA do Spring",spring:true,make:function(ind){return{text:"import jakarta.persistence.Entity;\n"+ind+"import jakarta.persistence.GeneratedValue;\n"+ind+"import jakarta.persistence.GenerationType;\n"+ind+"import jakarta.persistence.Id;\n\n"+ind+"@Entity\n"+ind+"public class Produto {\n\n"+ind+"    @Id\n"+ind+"    @GeneratedValue(strategy = GenerationType.IDENTITY)\n"+ind+"    private Long id;\n\n"+ind+"    private String nome;\n"+ind+"}",back:0}}}
 };
 function tryExpandTemplate(){
   var v=codeEl.value,s=codeEl.selectionStart;
   var before=v.slice(0,s);
-  var m=before.match(/(mainjava|classejava|forjava|ifjava|psvm|sout|mainpy|classepy|printpy|forpy|ifpy)$/);
+  var m=before.match(/(mainjava|classejava|forjava|ifjava|psvm|sout|mainpy|classepy|printpy|forpy|ifpy|springboot|restcontroller|getmapping|service|repository|entity)$/);
   if(!m)return false;
   var word=m[1];
+  if(TEMPLATES[word].spring&&!(state.ext&&state.ext.spring))return false;
+  if(/^(mainjava|classejava|forjava|ifjava|psvm|sout)$/.test(word)&&state.ext&&!state.ext.javaPack)return false;
   var lineStart=before.lastIndexOf("\n")+1;
   var ind=(before.slice(lineStart).match(/^[ \t]*/)||[""])[0];
   var t=TEMPLATES[word].make(ind);
@@ -848,6 +1089,7 @@ function templateFor(path){
   if(lang==="python")return"# "+baseName(path)+"\n\n\ndef main():\n    print(\"Olá, Raylan!\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
   if(lang==="html")return"<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>"+name+"</title>\n  <link rel=\"stylesheet\" href=\""+name+".css\">\n</head>\n<body>\n  <h1>Olá, Raylan!</h1>\n</body>\n</html>\n";
   if(lang==="css")return"/* "+baseName(path)+" — o visual da página */\n\nbody {\n  font-family: sans-serif;\n  background: #101828;\n  color: #ffffff;\n  padding: 24px;\n}\n";
+  if(lang==="ts")return"// "+baseName(path)+"\nconst nome: string = \"Raylan\";\nconsole.log(\"Olá, \" + nome + \"!\");\n";
   if(lang==="js")return"// "+baseName(path)+"\nconsole.log(\"Olá, Raylan!\");\n";
   if(lang==="md")return"# "+name+"\n\n";
   return"";
@@ -886,7 +1128,8 @@ function renameDialog(){
     fileByPath(old).path=path;
     state.open=state.open.map(function(p){return p===old?path:p});
     state.active=path;
-    closeModal();loadIntoEditor();renderTabs();renderTree();save();
+    if(liveState.path===old)liveState.path=path;
+    closeModal();loadIntoEditor();renderTabs();renderTree();save();scheduleLiveReload(true);
     toast("Renomeado pra "+path+" ✓");
   }
   $("rnOk").addEventListener("click",doRename);
@@ -904,6 +1147,7 @@ function deleteDialog(){
     if(!visibleFiles().length)state.files.push({path:"src/Main.java",code:MAIN_JAVA});
     state.active=state.open[0]||visibleFiles()[0].path;
     if(state.open.indexOf(state.active)<0)state.open.push(state.active);
+    if(liveState.path===p)stopLiveServer(true);
     closeModal();loadIntoEditor();renderTabs();renderTree();save();
     toast(p+" apagado");
   });
@@ -937,7 +1181,7 @@ function commentLine(){
   var lineEnd=v.indexOf("\n",s);if(lineEnd<0)lineEnd=v.length;
   var line=v.slice(lineStart,lineEnd);
   var lang=langOf(state.active);
-  var mark=(lang==="js"||lang==="java"||lang==="c"||lang==="csharp")?"// ":"# ";
+  var mark=(lang==="js"||lang==="ts"||lang==="java"||lang==="c"||lang==="csharp")?"// ":"# ";
   var novo;
   if(line.replace(/^\s+/,"").indexOf(mark.trim())===0){
     novo=line.replace(new RegExp("^(\\s*)"+(mark.trim()==="#"?"#":"//")+" ?"),"$1");
@@ -958,10 +1202,17 @@ function dupLine(){
 function formatCode(){
   syncFromEditor();
   var f=fileByPath(state.active);if(!f)return;
+  if(state.ext&&state.ext.prettier){
+    var r=prettierFormat(f);
+    if(r.error){toast("Prettier: "+r.error);return}
+    codeEl.value=r.code;afterEdit(Math.min(codeEl.selectionStart,r.code.length));
+    toast("Prettier formatou "+baseName(f.path)+" ✓");
+    return;
+  }
   var novo=f.code.split("\n").map(function(l){return l.replace(/[ \t]+$/,"")}).join("\n").replace(/\n{3,}/g,"\n\n");
   if(novo.slice(-1)!=="\n")novo+="\n";
   codeEl.value=novo;afterEdit(Math.min(codeEl.selectionStart,novo.length));
-  toast("Formatado ✓ (espaços sobrando fora)");
+  toast("Formatado ✓ (Prettier desligado: só espaços sobrando fora)");
 }
 var fontSize=14;
 function setFont(px){
@@ -974,7 +1225,12 @@ function toolsMenu(){
     ["Novo arquivo","nf"],["Renomear este arquivo…","rn"],["Apagar este arquivo…","del"],
     ["Baixar arquivo","dl"],["Copiar código","cp"],["Comentar / descomentar linha","cm"],
     ["Duplicar linha","dup"],["Formatar (limpar espaços)","fmt"],
-    ["Aumentar fonte","f+"],["Diminuir fonte","f-"],["Paleta de Comandos","pal"]
+    ["Aumentar fonte","f+"],["Diminuir fonte","f-"],["Paleta de Comandos","pal"],
+    ["Extensões (ESLint · Dracula · Live Server · Material Icons)","ext"],
+    [liveState.on?"Live Server: parar":"Live Server: Go Live","live"],
+    ["Prettier: formatar código","prettier"],["Code Runner: rodar arquivo/seleção","runner"],
+    ["GitLens: histórico e blame do arquivo","gitlens"],
+    ["GitHub: salvar projeto na nuvem","github"]
   ];
   openModal("<h2>"+esc(baseName(state.active))+"</h2>"+
     items.map(function(it){return '<button class="pick" data-tool="'+it[1]+'">'+it[0]+"</button>"}).join("")+
@@ -989,16 +1245,853 @@ function toolsMenu(){
       else if(t==="dup")dupLine();else if(t==="fmt")formatCode();
       else if(t==="f+")setFont(fontSize+1);else if(t==="f-")setFont(fontSize-1);
       else if(t==="pal")openPalette();
+      else if(t==="ext")setSidebar(true,"ext");
+      else if(t==="live")toggleLiveServer();
+      else if(t==="prettier")formatCode();
+      else if(t==="runner")runCodeRunner();
+      else if(t==="gitlens")showGitLens();
+      else if(t==="github")setSidebar(true,"github");
     });
   });
 }
 $("btnMenu").addEventListener("click",toolsMenu);
 
+
+/* ============ Extensões (painel estilo VS Code) ============ */
+var EXTENSIONS=[
+ {id:"eslint",name:"ESLint",pub:"Microsoft",badge:"eslint",label:"ES",desc:"Analisa JavaScript e TypeScript enquanto você digita: var, ==, console.log, variável sem uso e mais. Os avisos aparecem na linha e em Problemas."},
+ {id:"dracula",name:"Dracula Theme",pub:"Dracula Theme",badge:"dracula",label:"☾",desc:"Tema roxo do Dracula pro editor inteiro. O Dark+ padrão do VS Code continua disponível pra voltar quando quiser."},
+ {id:"liveServer",name:"Live Server",pub:"Ritwick Dey",badge:"live",label:"◎",desc:"Botão Go Live: abre a prévia do HTML ao lado do código e recarrega sozinha a cada edição ou salvamento (127.0.0.1:5500, no aparelho)."},
+ {id:"materialIcons",name:"Material Icon Theme",pub:"Philipp Kief",badge:"material",label:"◆",desc:"Ícones Material por tipo de arquivo e pasta no explorador, nas abas e na busca: Java, Python, HTML, CSS, JS, TS, JSON e mais."},
+ {id:"javaPack",name:"Extension Pack for Java",pub:"Microsoft",badge:"java",label:"☕",desc:"Autocomplete e snippets de Java (psvm, sout, forjava…), com avisos de erro: ponto e vírgula faltando, import e variável sem uso."},
+ {id:"spring",name:"Spring Boot Extension Pack",pub:"VMware",badge:"spring",label:"🍃",desc:"Snippets e ajuda de Spring Boot: restcontroller, getmapping, service, repository, entity e springboot — digita a palavra e aperta Tab."},
+ {id:"sonarlint",name:"SonarLint",pub:"SonarSource",badge:"sonar",label:"S",desc:"Avisos de qualidade e bug: catch vazio, comparar String com ==, except genérico no Python, TODO esquecido e linha gigante."},
+ {id:"gitlens",name:"GitLens",pub:"GitKraken",badge:"gitlens",label:"⎇",desc:"Blame da linha atual, branch main, arquivos alterados e commits do histórico local guardado neste aparelho."},
+ {id:"errorLens",name:"Error Lens",pub:"Alexander",badge:"errorlens",label:"⚠",desc:"Escreve o erro ou aviso na própria linha do código, do lado direito — sem precisar abrir o painel de Problemas."},
+ {id:"prettier",name:"Prettier",pub:"Prettier",badge:"prettier",label:"✦",desc:"Formatador de código: indentação, espaços e quebras de JS/TS, Java, CSS, HTML e JSON. Atalho Ctrl+Shift+F."},
+ {id:"codeRunner",name:"Code Runner",pub:"Jun Han",badge:"runner",label:"▶▷",desc:"Roda o arquivo atual — ou só o trecho selecionado — com o botão ▶▷ ou Ctrl+Alt+N."}
+];
+function extOn(id){return !!(state.ext&&state.ext[id])}
+function extExtra(x){
+  if(x.id==="eslint")return '<div class="extRow"><button class="extAction" data-ext-action="eslint-test">Testar num app.js</button><button class="extAction" data-ext-action="problems">Ver Problemas</button></div>';
+  if(x.id==="dracula")return '<div class="extRow"><button class="themePick'+(state.ext.theme==="dracula"&&extOn("dracula")?" on":"")+'" data-theme="dracula">☾ Dracula</button><button class="themePick'+(state.ext.theme!=="dracula"||!extOn("dracula")?" on":"")+'" data-theme="darkplus">Dark+ (VS Code)</button></div>';
+  if(x.id==="liveServer")return '<div class="extRow"><button class="extAction" data-ext-action="live">'+(liveState.on?"■ Parar Live Server":"◎ Go Live")+'</button></div>';
+  if(x.id==="materialIcons")return '<div class="extIcons">'+["src/Main.java","main.py","conferencia.html","conferencia.css","app.js","app.ts","package.json"].map(function(f){return materialIco(f)}).join("")+folderIcoHtml("src",false)+"<span>ícones por tipo</span></div>";
+  if(x.id==="javaPack")return '<div class="extRow"><button class="extAction" data-ext-action="java-snippets">Ver snippets Java</button></div>';
+  if(x.id==="spring")return '<div class="extRow"><button class="extAction" data-ext-action="spring-example">Criar controller de exemplo</button><button class="extAction" data-ext-action="spring-help">Ajuda Spring</button></div>';
+  if(x.id==="sonarlint")return '<div class="extRow"><button class="extAction" data-ext-action="problems">Ver avisos</button></div>';
+  if(x.id==="gitlens")return '<div class="extRow"><button class="extAction" data-ext-action="gitlens">Blame do arquivo</button><button class="extAction" data-ext-action="git-commit">Commit local</button></div>';
+  if(x.id==="errorLens")return '<div class="extRow"><button class="extAction" data-ext-action="problems">Ver Problemas</button></div>';
+  if(x.id==="prettier")return '<div class="extRow"><button class="extAction" data-ext-action="prettier">Formatar arquivo atual</button></div>';
+  if(x.id==="codeRunner")return '<div class="extRow"><button class="extAction" data-ext-action="runner">Rodar arquivo/seleção</button></div>';
+  return "";
+}
+function renderExtensions(){
+  var on=EXTENSIONS.filter(function(x){return extOn(x.id)}).length;
+  $("extList").innerHTML='<div class="extIntro"><b>'+on+" de "+EXTENSIONS.length+" extensões ligadas.</b> Liga ou desliga cada uma — a escolha fica salva neste aparelho e nenhum arquivo seu é apagado.</div>"+
+    EXTENSIONS.map(function(x){
+      return '<div class="extCard"><div class="extHead"><span class="extBadge '+x.badge+'">'+x.label+'</span><span><span class="extName">'+esc(x.name)+'</span><br><span class="extPub">'+esc(x.pub)+'</span></span></div>'+
+      '<p class="extDesc">'+esc(x.desc)+"</p>"+extExtra(x)+
+      '<div class="extRow"><button class="extToggle'+(extOn(x.id)?" on":"")+'" data-ext-toggle="'+x.id+'" aria-pressed="'+extOn(x.id)+'">'+(extOn(x.id)?"✓ Ativada — tocar pra desligar":"Desativada — tocar pra ativar")+"</button></div></div>";
+    }).join("");
+  Array.prototype.forEach.call($("extList").querySelectorAll("[data-ext-toggle]"),function(el){
+    el.addEventListener("click",function(){
+      var id=el.getAttribute("data-ext-toggle");
+      state.ext[id]=!state.ext[id];
+      if(id==="dracula"&&state.ext[id])state.ext.theme="dracula";
+      applyExtensions();renderExtensions();save();
+      var x=EXTENSIONS.filter(function(e){return e.id===id})[0];
+      toast(x.name+(state.ext[id]?" ativada ✓":" desativada"));
+    });
+  });
+  Array.prototype.forEach.call($("extList").querySelectorAll("[data-theme]"),function(el){
+    el.addEventListener("click",function(){setTheme(el.getAttribute("data-theme"));renderExtensions()});
+  });
+  Array.prototype.forEach.call($("extList").querySelectorAll("[data-ext-action]"),function(el){
+    el.addEventListener("click",function(){
+      var a=el.getAttribute("data-ext-action");
+      if(a==="eslint-test")eslintTestFile();
+      else if(a==="problems"){showPanel("problems");if(window.matchMedia("(orientation: portrait)").matches&&!document.body.classList.contains("forced"))setSidebar(false)}
+      else if(a==="live"){toggleLiveServer();renderExtensions()}
+      else if(a==="java-snippets")javaSnippetsHelp();
+      else if(a==="spring-example")springExample();
+      else if(a==="spring-help")springHelp();
+      else if(a==="gitlens")showGitLens();
+      else if(a==="git-commit")commitLocalDialog();
+      else if(a==="prettier")formatCode();
+      else if(a==="runner")runCodeRunner();
+    });
+  });
+}
+function setTheme(theme){
+  state.ext.theme=theme;
+  if(theme==="dracula")state.ext.dracula=true;
+  applyExtensions();save();
+  toast(theme==="dracula"?"Dracula Theme aplicado ☾":"Tema Dark+ aplicado");
+}
+function applyExtensions(){
+  var dracula=extOn("dracula")&&state.ext.theme==="dracula";
+  document.body.classList.toggle("dracula",dracula);
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",dracula?"#44475a":"#007acc");
+  $("btnGoLive").style.display=extOn("liveServer")?"":"none";
+  $("btnLiveStatus").style.display=extOn("liveServer")?"":"none";
+  $("btnCodeRunner").style.display=extOn("codeRunner")?"":"none";
+  $("btnGitStatus").style.display=extOn("gitlens")?"":"none";
+  $("gitBlame").style.display=extOn("gitlens")?"":"none";
+  var on=EXTENSIONS.filter(function(x){return extOn(x.id)}).length;
+  $("btnExtStatus").textContent="Extensões "+on+"/"+EXTENSIONS.length;
+  if(!extOn("liveServer")&&liveState.on)stopLiveServer(true);
+  if(!extOn("javaPack")&&!extOn("spring"))hideSuggest();
+  renderTree();renderTabs();renderCode();renderProblems();
+}
+$("btnExtStatus").addEventListener("click",function(){setSidebar(true,"ext")});
+$("btnCodeRunner").addEventListener("click",function(){runCodeRunner()});
+$("btnGitStatus").addEventListener("click",function(){showGitLens()});
+
+/* ---------- ESLint (JS/TS) ---------- */
+function stripStringsComments(line){
+  return line.replace(/"(\\.|[^"\\])*"|'(\\.|[^'\\])*'|`(\\.|[^`\\])*`/g,'""').replace(/\/\/.*$/,"");
+}
+function eslintAnalyze(f,lines){
+  var clean=f.code.split("\n").map(stripStringsComments).join("\n");
+  function push(line,warn,msg,hint){problems.push({line:line,warn:warn,msg:msg,hint:hint,source:"ESLint"})}
+  lines.forEach(function(raw,i){
+    var l=stripStringsComments(raw),n=i+1;
+    if(/^\s*var\s+/.test(l))push(n,true,"Use let ou const em vez de var (no-var)","var vaza do bloco. const pra valor que não muda, let pra valor que muda.");
+    if(/(^|[^=!<>])==(?!=)|!=(?!=)/.test(l))push(n,true,"Use === em vez de == (eqeqeq)","== compara convertendo o tipo (0 == \"\" é true). === compara tipo e valor.");
+    if(/\bconsole\.(log|warn|error|debug)\s*\(/.test(raw))push(n,true,"console no código (no-console)","Bom pra testar, mas tira antes de entregar — ou deixa só o que importa.");
+    if(/\bdebugger\b/.test(l))push(n,false,"debugger esquecido (no-debugger)","Isso pausa o programa no navegador. Apaga a linha.");
+    if(/\balert\s*\(/.test(l))push(n,true,"alert no código (no-alert)","alert trava a página. Prefere mostrar a mensagem na tela.");
+    if(/^\s*(const|let|var|return|throw)\b/.test(l)&&!/;\s*$/.test(l)&&!/[{(,]\s*$/.test(l)&&l.trim().length>3)
+      push(n,true,"Falta ponto e vírgula no fim (semi)","O ESLint pede ; no fim da instrução pra não depender da quebra de linha.");
+    if(/^\t/.test(raw))push(n,true,"Indentação com Tab (indent)","Padroniza com espaços pra o código ficar alinhado em qualquer editor.");
+  });
+  var decl=/\b(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,m;
+  while((m=decl.exec(clean))!==null){
+    var name=m[1];
+    if(name==="exports"||name==="module")continue;
+    var uses=(clean.match(new RegExp("\\b"+name.replace(/\$/g,"\\$")+"\\b","g"))||[]).length;
+    var line=clean.slice(0,m.index).split("\n").length;
+    if(uses<=1&&clean.indexOf("export")<0)
+      push(line,true,"'"+name+"' declarado e nunca usado (no-unused-vars)","Se não usa, apaga — ou usa de verdade. Variável morta confunde quem lê.");
+    if(clean.slice(m.index,m.index+3)==="let"){
+      var assigns=(clean.match(new RegExp("\\b"+name.replace(/\$/g,"\\$")+"\\s*(\\+\\+|--|[+\\-*/]?=(?!=))","g"))||[]).length;
+      if(assigns<=1)push(line,true,"'"+name+"' nunca muda: usa const (prefer-const)","let é pra valor que muda. Se não muda, const deixa a intenção clara.");
+    }
+  }
+}
+function eslintTestFile(){
+  if(!fileByPath("app.js")){
+    state.files.push({path:"app.js",code:"// app.js — teste do ESLint: corrige os avisos e vê eles sumirem.\nvar idade = 22;\nvar cidade = \"Manaus\";\n\nif (idade == \"22\") {\n  console.log(\"idade bateu\");\n}\n\nlet nome = \"Raylan\"\nconsole.log(nome);\n"});
+  }
+  openFile("app.js");showPanel("problems");save();
+  if(window.matchMedia("(orientation: portrait)").matches&&!document.body.classList.contains("forced"))setSidebar(false);
+  toast("ESLint analisando o app.js — avisos em Problemas e na linha");
+}
+
+/* ---------- Extension Pack for Java: erros ---------- */
+function javaAnalyze(f,lines){
+  function push(line,warn,msg,hint){problems.push({line:line,warn:warn,msg:msg,hint:hint,source:"Java"})}
+  lines.forEach(function(raw,i){
+    var l=raw.trim(),n=i+1;
+    if(!l||l.indexOf("//")===0||l.indexOf("*")===0||l.indexOf("@")===0)return;
+    if(/^(return|throw|break|continue)\b/.test(l)&&!/;\s*$/.test(l)&&!/[{(]\s*$/.test(l))
+      push(n,false,"Falta ponto e vírgula no fim da linha","Em Java, instrução termina com ; — sem ele o compilador para aqui.");
+    else if(/^(String|int|double|float|long|boolean|char|byte|short|var|final)\b[^;{}]*=/.test(l)&&!/;\s*$/.test(l)&&!/[{(,]\s*$/.test(l))
+      push(n,false,"Falta ponto e vírgula na declaração","Declaração de variável termina com ; em Java.");
+    else if(/^System\.out\.print/.test(l)&&!/;\s*$/.test(l))
+      push(n,false,"Falta ponto e vírgula no System.out.println","Fecha o parêntese e põe ; no fim.");
+    var cls=l.match(/^(?:public\s+|final\s+|abstract\s+)*class\s+([a-z][\w$]*)/);
+    if(cls)push(n,true,"Nome de classe começa com maiúscula: "+cls[1],"Convenção Java: classe é PascalCase (Produto, Conferencia).");
+  });
+  var imp=/^import\s+(?:static\s+)?[\w.]+\.([A-Z][\w$]*)\s*;/gm,m;
+  while((m=imp.exec(f.code))!==null){
+    var rest=f.code.replace(m[0],"");
+    if(!new RegExp("\\b"+m[1]+"\\b").test(rest))
+      push(f.code.slice(0,m.index).split("\n").length,true,"Import sem uso: "+m[1],"Import que não usa só polui. Apaga a linha do import.");
+  }
+  var decl=/^\s*(?:String|int|double|float|long|boolean|char|var)\s+([a-z][\w$]*)\s*=/gm;
+  while((m=decl.exec(f.code))!==null){
+    var uses=(f.code.match(new RegExp("\\b"+m[1]+"\\b","g"))||[]).length;
+    if(uses<=1)push(f.code.slice(0,m.index).split("\n").length,true,"Variável '"+m[1]+"' declarada e nunca usada","Se declarou, usa — senão apaga pra não confundir.");
+  }
+}
+function javaSnippetsHelp(){
+  openModal("<h2>☕ Snippets Java</h2><p>Digita a palavra no arquivo <b>.java</b> e aperta <b>Tab</b> (no teclado do editor ou físico). Enquanto digita, o <b>autocomplete</b> sugere código — toca na sugestão pra inserir.</p>"+
+    ["psvm — método main","sout — System.out.println","mainjava — classe com main","classejava — classe com construtor","forjava — laço for","ifjava — if/else"].map(function(t){return '<button class="pick">'+esc(t)+"</button>"}).join("")+
+    '<div class="row"><button class="primary" id="javaSnipOk">Entendi</button></div>');
+  $("javaSnipOk").addEventListener("click",closeModal);
+}
+
+/* ---------- Spring Boot Extension Pack ---------- */
+function springAnalyze(f,lines){
+  function push(line,warn,msg,hint){problems.push({line:line,warn:warn,msg:msg,hint:hint,source:"Spring"})}
+  var anns=["RestController","GetMapping","PostMapping","PutMapping","DeleteMapping","RequestMapping","Service","Repository","Entity","SpringBootApplication","Autowired","Component","Controller"];
+  lines.forEach(function(raw,i){
+    anns.forEach(function(a){
+      if(new RegExp("@"+a+"\\b").test(raw)&&f.code.indexOf("."+a+";")<0&&f.code.indexOf(".*")<0)
+        push(i+1,true,"@"+a+" sem import","Falta importar a anotação (ex.: org.springframework.web.bind.annotation."+a+"). Os snippets restcontroller/springboot já trazem os imports.");
+    });
+    if(/@Autowired/.test(raw))push(i+1,true,"@Autowired no campo: prefere injeção pelo construtor","Injeção pelo construtor deixa a dependência explícita e facilita testar (JUnit).");
+  });
+  if(/@RestController/.test(f.code)&&!/@RequestMapping/.test(f.code))
+    push(1,true,"@RestController sem @RequestMapping na classe","Define a rota base da API, ex.: @RequestMapping(\"/api/produtos\").");
+  if(/@SpringBootApplication/.test(f.code)&&!/\bmain\s*\(/.test(f.code))
+    push(1,false,"@SpringBootApplication sem método main","A aplicação Spring Boot arranca pelo main com SpringApplication.run(...). Digita springboot e aperta Tab.");
+}
+function springExample(){
+  var path="src/ProdutoController.java";
+  if(!fileByPath(path)){
+    state.files.push({path:path,code:"// ProdutoController.java — exemplo de API REST com Spring Boot.\n// É o próximo passo depois do Java puro: Spring Boot + APIs REST\n// é o que as vagas de banco e empresa grande pedem.\n// (Aqui no editor ele é pra estudar a estrutura; rodar de verdade\n// pede um projeto Spring Boot com Maven/Gradle.)\n\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.PathVariable;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\nimport java.util.List;\n\n@RestController\n@RequestMapping(\"/api/produtos\")\npublic class ProdutoController {\n\n    @GetMapping\n    public List<String> listar() {\n        return List.of(\"Arroz 5kg\", \"Feijão 1kg\", \"Açúcar 1kg\", \"Café 500g\");\n    }\n\n    @GetMapping(\"/{codigo}\")\n    public String buscar(@PathVariable String codigo) {\n        return \"produto \" + codigo;\n    }\n}\n"});
+    save();
+  }
+  openFile(path);
+  if(window.matchMedia("(orientation: portrait)").matches&&!document.body.classList.contains("forced"))setSidebar(false);
+  toast("Exemplo Spring aberto: @RestController + @GetMapping 🍃");
+}
+function springHelp(){
+  openModal("<h2>🍃 Ajuda Spring Boot</h2>"+
+    "<p><b>Snippets</b> (digita + Tab num .java): <b>springboot</b>, <b>restcontroller</b>, <b>getmapping</b>, <b>service</b>, <b>repository</b>, <b>entity</b>.</p>"+
+    "<p><b>Anotações que mais caem:</b></p><ul>"+
+    "<li><b>@RestController</b> — classe que responde a API REST (JSON).</li>"+
+    "<li><b>@RequestMapping(\"/api/...\")</b> — rota base da classe.</li>"+
+    "<li><b>@GetMapping / @PostMapping</b> — rota de leitura / criação.</li>"+
+    "<li><b>@Service</b> — regra de negócio. <b>@Repository</b> — banco de dados (JPA).</li>"+
+    "<li><b>@Entity</b> — classe que vira tabela. <b>@Id</b> — chave primária.</li>"+
+    "<li><b>@SpringBootApplication</b> — classe que arranca a aplicação.</li></ul>"+
+    "<p class='note'>Ordem do seu plano: Java puro → POO → Spring Boot + APIs REST + SQL. Este pack já deixa os atalhos prontos pra quando chegar lá.</p>"+
+    '<div class="row"><button class="primary" id="springHelpOk">Entendi</button></div>');
+  $("springHelpOk").addEventListener("click",closeModal);
+}
+
+/* ---------- SonarLint ---------- */
+function sonarAnalyze(f,lines,lang){
+  function push(line,warn,msg,hint){problems.push({line:line,warn:warn,msg:msg,hint:hint,source:"SonarLint"})}
+  lines.forEach(function(raw,i){
+    var n=i+1;
+    if(/\b(TODO|FIXME)\b/.test(raw))push(n,true,"TODO/FIXME esquecido no código","Ou resolve agora ou anota fora do código — TODO velho vira dívida.");
+    if(raw.length>140)push(n,true,"Linha muito longa ("+raw.length+" caracteres)","Quebra a linha pra ler sem rolar de lado, principalmente no celular.");
+    if(lang==="java"&&/(==\s*"|"\s*==|!=\s*"|"\s*!=)/.test(raw))
+      push(n,false,"Comparando String com == em Java","== compara o objeto, não o texto. Usa .equals(): nome.equals(\"Raylan\").");
+    if(lang==="python"&&/^\s*except\s*:/.test(raw))
+      push(n,true,"except genérico no Python","Captura o erro específico (except ValueError:) pra não esconder bug de verdade.");
+    if(lang==="python"&&/def\s+\w+\([^)]*=\s*(\[\]|\{\})/.test(raw))
+      push(n,false,"Valor padrão mutável em função Python","Lista/dicionário padrão é compartilhado entre chamadas. Usa None e cria dentro da função.");
+    if(lang==="python"&&/(==|!=)\s*None\b/.test(raw))
+      push(n,true,"Comparando com None usando == no Python","O certo é is None / is not None.");
+    if((lang==="js"||lang==="ts")&&/\beval\s*\(/.test(raw))
+      push(n,false,"eval() é risco de segurança","eval executa texto como código. Quase sempre dá pra fazer sem ele.");
+    if((lang==="js"||lang==="ts")&&/document\.write\s*\(/.test(raw))
+      push(n,true,"document.write() no código","Pode apagar a página inteira. Usa textContent ou innerHTML no elemento certo.");
+  });
+  var emptyCatch=/catch\s*(\([^)]*\))?\s*\{\s*\}/g,m;
+  while((m=emptyCatch.exec(f.code))!==null)
+    push(f.code.slice(0,m.index).split("\n").length,true,"catch vazio: erro engolido em silêncio","Se deu erro e ninguém fica sabendo, o bug some do radar. Mostra ou trata o erro.");
+}
+
+/* ---------- Autocomplete Java / Spring ---------- */
+var JAVA_COMPLETIONS=[
+ {label:"System.out.println",detail:"imprimir linha",insert:'System.out.println("");',back:3},
+ {label:"System.out.print",detail:"imprimir sem quebra",insert:'System.out.print'+'("");',back:3},
+ {label:"public static void main",detail:"método main (psvm)",insert:"public static void main(String[] args) {\n    \n}",back:2},
+ {label:"String",detail:"texto",insert:"String "},
+ {label:"Scanner",detail:"ler entrada do teclado",insert:"Scanner leitor = new Scanner(System.in);"},
+ {label:"ArrayList",detail:"lista que cresce",insert:"ArrayList<String> lista = new ArrayList<>();"},
+ {label:"HashMap",detail:"mapa chave → valor",insert:"HashMap<String, Integer> mapa = new HashMap<>();"},
+ {label:"for",detail:"laço for",insert:"for (int i = 0; i < 10; i++) {\n    \n}",back:2},
+ {label:"if",detail:"condicional",insert:"if () {\n    \n}",back:6},
+ {label:"try/catch",detail:"tratar erro",insert:"try {\n    \n} catch (Exception e) {\n    System.out.println(e.getMessage());\n}",back:38},
+ {label:"Integer.parseInt",detail:"texto → int",insert:"Integer.parseInt()",back:1},
+ {label:"Double.parseDouble",detail:"texto → double",insert:"Double.parseDouble()",back:1},
+ {label:"Math.max",detail:"maior valor",insert:"Math.max(, )",back:3},
+ {label:"return",detail:"devolver valor",insert:"return ;",back:1},
+ {label:"new",detail:"criar objeto",insert:"new "},
+ {label:"class",detail:"nova classe",insert:"public class Nome {\n\n}",back:3}
+];
+var SPRING_COMPLETIONS=[
+ {label:"@RestController",detail:"controller REST",insert:"@RestController",spring:true},
+ {label:"@GetMapping",detail:"rota GET",insert:'@GetMapping("/")',back:2,spring:true},
+ {label:"@PostMapping",detail:"rota POST",insert:'@PostMapping("/")',back:2,spring:true},
+ {label:"@RequestMapping",detail:"rota base",insert:'@RequestMapping("/api/")',back:2,spring:true},
+ {label:"@Service",detail:"regra de negócio",insert:"@Service",spring:true},
+ {label:"@Repository",detail:"acesso ao banco",insert:"@Repository",spring:true},
+ {label:"@Entity",detail:"tabela JPA",insert:"@Entity",spring:true},
+ {label:"ResponseEntity",detail:"resposta HTTP com status",insert:"ResponseEntity.ok()",back:1,spring:true},
+ {label:"restcontroller",detail:"snippet: controller completo + Tab",insert:"restcontroller",spring:true},
+ {label:"springboot",detail:"snippet: classe principal + Tab",insert:"springboot",spring:true}
+];
+function hideSuggest(){var b=$("suggest");if(b)b.hidden=true}
+function updateSuggest(){
+  var box=$("suggest");
+  if(!box)return;
+  if(langOf(state.active)!=="java"||(!extOn("javaPack")&&!extOn("spring"))){box.hidden=true;return}
+  var s=codeEl.selectionStart,before=codeEl.value.slice(0,s);
+  var m=before.match(/[@A-Za-z][\w@]*$/);
+  if(!m||m[0].length<2){box.hidden=true;return}
+  var word=m[0],wl=word.toLowerCase().replace(/^@/,"");
+  var items=[];
+  if(extOn("javaPack"))items=items.concat(JAVA_COMPLETIONS);
+  if(extOn("spring"))items=items.concat(SPRING_COMPLETIONS);
+  items=items.filter(function(it){
+    var l=it.label.toLowerCase().replace(/^@/,"");
+    return l.indexOf(wl)>=0&&l!==wl;
+  }).slice(0,8);
+  if(!items.length){box.hidden=true;return}
+  box.innerHTML='<div class="sugHead">'+(extOn("spring")?"JAVA + SPRING · AUTOCOMPLETE":"EXTENSION PACK FOR JAVA · AUTOCOMPLETE")+"</div>"+
+    items.map(function(it,i){
+      return '<button class="sug" data-sug="'+i+'"><span class="tag'+(it.spring?" spring":"")+'">'+(it.spring?"Spring":"Java")+"</span><b>"+esc(it.label)+"</b><small>"+esc(it.detail)+"</small></button>";
+    }).join("");
+  box.hidden=false;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-sug]"),function(el){
+    el.addEventListener("pointerdown",function(e){
+      e.preventDefault();
+      var it=items[+el.getAttribute("data-sug")];
+      var start=s-word.length;
+      codeEl.value=codeEl.value.slice(0,start)+it.insert+codeEl.value.slice(s);
+      hideSuggest();
+      afterEdit(start+it.insert.length-(it.back||0));
+      codeEl.focus();
+    });
+  });
+}
+codeEl.addEventListener("click",hideSuggest);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideSuggest()});
+
+/* ---------- Live Server ---------- */
+var liveState={on:false,path:null,timer:null};
+function buildPreviewHtml(f){
+  var dir=f.path.split("/").slice(0,-1).join("/");
+  function sibling(name){
+    var x=fileByPath(dir?dir+"/"+name:name);
+    return x?x.code:null;
+  }
+  var html=f.code;
+  html=html.replace(/<link[^>]*href="([^"]+\.css)"[^>]*>/gi,function(m,href){
+    var css=sibling(href.split("/").pop());
+    return css!=null?"<style>\n"+css.replace(/<\/style>/gi,"<\\/style>")+"\n<\/style>":m;
+  });
+  html=html.replace(/<script[^>]*src="([^"]+\.js)"[^>]*><\/script>/gi,function(m,src){
+    var js=sibling(src.split("/").pop());
+    return js!=null?"<script>\n"+js.replace(/<\/script>/gi,"<\\/script>")+"\n<\/script>":m;
+  });
+  return html;
+}
+function pickLiveFile(){
+  var f=fileByPath(state.active);
+  if(f&&langOf(f.path)==="html")return f;
+  if(f){
+    var dir=f.path.split("/").slice(0,-1).join("/");
+    var sib=state.files.filter(function(x){return langOf(x.path)==="html"&&x.path.split("/").slice(0,-1).join("/")===dir})[0];
+    if(sib)return sib;
+  }
+  return fileByPath("conferencia.html")||state.files.filter(function(x){return langOf(x.path)==="html"})[0]||null;
+}
+function liveButtons(){
+  $("btnGoLive").classList.toggle("on",liveState.on);
+  $("btnGoLive").textContent=liveState.on?"■ Port: 5500":"◎ Go Live";
+  $("btnLiveStatus").textContent=liveState.on?"■ Port: 5500":"◎ Go Live";
+}
+function startLiveServer(){
+  if(!extOn("liveServer")){toast("Live Server desativado — ativa nas Extensões");setSidebar(true,"ext");return}
+  syncFromEditor();
+  var f=pickLiveFile();
+  if(!f){toast("Nenhum arquivo .html pra servir — cria um primeiro");return}
+  liveState.on=true;liveState.path=f.path;
+  $("live").classList.add("open");
+  $("liveTitle").innerHTML="<b>Live Server</b> · "+esc(baseName(f.path));
+  $("liveAddr").textContent="http://127.0.0.1:5500/"+f.path+"  ·  prévia no aparelho, recarrega ao editar";
+  $("liveFrame").srcdoc=buildPreviewHtml(f);
+  liveButtons();
+  conLine("Live Server ligado: http://127.0.0.1:5500/"+f.path+" — edita o HTML/CSS/JS que a prévia recarrega sozinha.","ok");
+  toast("Live Server ligado ◎ "+baseName(f.path));
+}
+function stopLiveServer(silent){
+  liveState.on=false;liveState.path=null;
+  clearTimeout(liveState.timer);
+  $("live").classList.remove("open");
+  $("app").classList.remove("liveonly");
+  $("liveFrame").srcdoc="";
+  liveButtons();
+  if(!silent)toast("Live Server parado");
+}
+function toggleLiveServer(){if(liveState.on)stopLiveServer();else startLiveServer()}
+function scheduleLiveReload(immediate){
+  if(!liveState.on)return;
+  clearTimeout(liveState.timer);
+  liveState.timer=setTimeout(function(){
+    syncFromEditor();
+    var f=fileByPath(liveState.path);
+    if(!f){stopLiveServer(true);return}
+    $("liveFrame").srcdoc=buildPreviewHtml(f);
+    var d=new Date();
+    $("liveAddr").textContent="http://127.0.0.1:5500/"+f.path+"  ·  recarregado às "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2);
+  },immediate?60:380);
+}
+$("btnGoLive").addEventListener("click",toggleLiveServer);
+$("btnLiveStatus").addEventListener("click",toggleLiveServer);
+$("btnLiveStop").addEventListener("click",function(){stopLiveServer()});
+$("btnLiveReload").addEventListener("click",function(){scheduleLiveReload(true);toast("Prévia recarregada ↻")});
+$("btnLiveFull").addEventListener("click",function(){
+  var on=$("app").classList.toggle("liveonly");
+  $("btnLiveFull").textContent=on?"⛶ Código":"⛶";
+});
+
+/* ---------- GitLens (histórico local) ---------- */
+function hashCode(str){
+  var h=5381;
+  for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
+  return ("0000000"+h.toString(16)).slice(-7);
+}
+function gitDirtyFiles(){
+  if(!state.git)return[];
+  return visibleFiles().filter(function(f){return state.git.snapshot[f.path]!==hashCode(f.code)});
+}
+function gitWhen(path){
+  var t=state.git&&state.git.updated[path];
+  if(!t)return"arquivo do projeto";
+  var min=Math.floor((Date.now()-t)/60000);
+  if(min<1)return"agora mesmo";
+  if(min<60)return"há "+min+" min";
+  var h=Math.floor(min/60);
+  if(h<24)return"há "+h+" h";
+  return new Date(t).toLocaleDateString("pt-BR");
+}
+function gitStatusText(){
+  var dirty=gitDirtyFiles();
+  var last=state.git&&state.git.commits[state.git.commits.length-1];
+  return "⎇ main · "+(dirty.length?dirty.length+" arquivo(s) alterado(s) sem commit: "+dirty.map(function(f){return f.path}).join(", "):"tudo commitado ✓")+(last?" · último commit "+last.hash+" \""+last.msg+"\"":" · nenhum commit local ainda");
+}
+function updateGitBlame(line){
+  var el=$("gitBlame");
+  if(!el||!extOn("gitlens"))return;
+  var n=line||(codeEl.value.slice(0,codeEl.selectionStart).split("\n").length);
+  el.textContent="⎇ main · Raylan, "+gitWhen(state.active)+" · linha "+n;
+  $("btnGitStatus").textContent="⎇ main"+(gitDirtyFiles().length?"*":"");
+}
+function showGitLens(){
+  syncFromEditor();
+  var f=fileByPath(state.active);if(!f)return;
+  var dirty=gitDirtyFiles();
+  var lines=f.code.split("\n").slice(0,90).map(function(l,i){
+    return ("   "+(i+1)).slice(-4)+"  Raylan · "+gitWhen(f.path)+"  "+l;
+  }).join("\n");
+  var commits=state.git&&state.git.commits.length
+    ?state.git.commits.slice().reverse().map(function(c){return "<li><b>"+esc(c.hash)+"</b> "+esc(c.msg)+" <small>("+new Date(c.time).toLocaleString("pt-BR")+")</small></li>"}).join("")
+    :"<li>Nenhum commit local ainda.</li>";
+  openModal("<h2>⎇ GitLens — "+esc(baseName(f.path))+"</h2>"+
+    "<p>Branch <b>main</b> · "+(dirty.length?"<b>"+dirty.length+" arquivo(s) alterado(s)</b> sem commit":"tudo commitado ✓")+". Histórico <b>local deste aparelho</b> (não é o GitHub — pra nuvem, usa o painel GitHub).</p>"+
+    "<p><b>Blame</b> (quem mexeu em cada linha):</p><div class='blameList'>"+esc(lines)+"</div>"+
+    "<p><b>Commits locais:</b></p><ul>"+commits+"</ul>"+
+    '<div class="row"><button id="gitlensCommit">Commit local…</button><button class="primary" id="gitlensClose">Fechar</button></div>');
+  $("gitlensClose").addEventListener("click",closeModal);
+  $("gitlensCommit").addEventListener("click",commitLocalDialog);
+}
+function commitLocalDialog(){
+  syncFromEditor();
+  var dirty=gitDirtyFiles();
+  openModal("<h2>⎇ Commit local</h2><p>"+(dirty.length?dirty.length+" arquivo(s) alterado(s): <b>"+esc(dirty.map(function(f){return f.path}).join(", "))+"</b>":"Nada alterado desde o último commit — pode commitar mesmo assim pra marcar o ponto.")+"</p>"+
+    '<input type="text" id="commitMsg" value="Atualiza '+esc(baseName(state.active))+'" autocomplete="off">'+
+    '<div class="row"><button id="commitCancel">Cancelar</button><button class="primary" id="commitOk">Commit</button></div>');
+  $("commitCancel").addEventListener("click",closeModal);
+  $("commitOk").addEventListener("click",function(){
+    var msg=$("commitMsg").value.trim()||"Atualiza projeto";
+    visibleFiles().forEach(function(f){state.git.snapshot[f.path]=hashCode(f.code)});
+    var c={hash:hashCode(Date.now()+msg),msg:msg,time:Date.now(),files:visibleFiles().length};
+    state.git.commits.push(c);
+    closeModal();save();updateGitBlame();
+    toast("Commit local "+c.hash+" ✓ — "+msg);
+    conLine("⎇ commit "+c.hash+" \""+msg+"\" ("+c.files+" arquivos, histórico local)","ok");
+  });
+}
+
+/* ---------- Prettier ---------- */
+function prettierFormat(f){
+  var lang=langOf(f.path),code=f.code;
+  if(lang==="json"){
+    try{return{code:JSON.stringify(JSON.parse(code),null,2)+"\n"}}
+    catch(e){return{error:"JSON inválido — confere vírgulas e aspas"}}
+  }
+  if(lang==="html"){
+    var depth=0,out=[];
+    code.split("\n").forEach(function(raw){
+      var l=raw.trim();if(!l)return;
+      if(/^<\//.test(l))depth=Math.max(0,depth-1);
+      out.push(new Array(depth+1).join("  ")+l);
+      if(/^<[a-zA-Z][^>]*>$/.test(l)&&!/\/>$/.test(l)&&!/^<(meta|link|br|hr|img|input)\b/i.test(l)&&l.indexOf("</")<0)depth++;
+    });
+    return{code:out.join("\n")+"\n"};
+  }
+  if(["js","ts","java","c","csharp","css"].indexOf(lang)>=0){
+    var unit=(lang==="java"||lang==="c"||lang==="csharp")?"    ":"  ";
+    var src=code;
+    if(lang==="css")src=src.replace(/\{/g,"{\n").replace(/\}/g,"\n}\n").replace(/;(?!\s*\n)/g,";\n");
+    var d=0,linesOut=[],blank=0;
+    src.split("\n").forEach(function(raw){
+      var l=raw.trim().replace(/[ \t]+$/,"");
+      if(!l){blank++;if(blank<=1&&linesOut.length)linesOut.push("");return}
+      blank=0;
+      l=l.split(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\/\/.*$|\/\*[\s\S]*?\*\/)/g).map(function(seg,idx){
+        if(idx%2===1)return seg;
+        return seg
+          .replace(/\s*,\s*/g,", ")
+          .replace(/;(?=\S)/g,"; ")
+          .replace(/\s*(===|!==|==|!=|>=|<=|&&|\|\||->|=>)\s*/g," $1 ")
+          .replace(/([\w)\]])\s*=\s*(?!=)/g,"$1 = ")
+          .replace(/([\w)\]])\s*([+\-*/%])\s*(?=[\w(\[])/g,"$1 $2 ")
+          .replace(/\s+\)/g,")").replace(/\(\s+/g,"(")
+          .replace(/\b(if|for|while|switch|catch)\(/g,"$1 (");
+      }).join("");
+      if(lang==="css")l=l.replace(/^([\w-]+)\s*:\s*/,"$1: ");
+      var close=/^[})\]]/.test(l)?1:0;
+      linesOut.push(new Array(Math.max(0,d-close)+1).join(unit)+l);
+      var stripped=l.replace(/"(\\.|[^"\\])*"|'(\\.|[^'\\])*'|`(\\.|[^`\\])*`|\/\/.*$/g,"");
+      d+=(stripped.split("{").length-1)-(stripped.split("}").length-1);
+      d+=(stripped.split("(").length-1)-(stripped.split(")").length-1);
+      d+=(stripped.split("[").length-1)-(stripped.split("]").length-1);
+      if(d<0)d=0;
+    });
+    while(linesOut.length&&linesOut[linesOut.length-1]==="")linesOut.pop();
+    return{code:linesOut.join("\n")+"\n"};
+  }
+  var novo=code.split("\n").map(function(l){return l.replace(/[ \t]+$/,"")}).join("\n").replace(/\n{3,}/g,"\n\n");
+  if(novo.slice(-1)!=="\n")novo+="\n";
+  return{code:novo};
+}
+
+/* ---------- Code Runner ---------- */
+function runCodeRunner(){
+  if(!extOn("codeRunner")){toast("Code Runner desativado — ativa nas Extensões");setSidebar(true,"ext");return}
+  syncFromEditor();
+  var f=fileByPath(state.active);if(!f)return;
+  var sel=codeEl.value.slice(codeEl.selectionStart,codeEl.selectionEnd).trim();
+  if(sel&&sel!==f.code.trim()){
+    var lang=langOf(f.path);
+    if(lang==="java"&&!/class\s+\w+/.test(sel)){
+      runCode({path:"src/Main.java",code:"public class Main {\n    public static void main(String[] args) {\n"+sel.split("\n").map(function(l){return"        "+l}).join("\n")+"\n    }\n}\n"},true);
+      toast("Code Runner rodando o trecho selecionado ▶▷");
+      return;
+    }
+    if(["js","ts","python","sql"].indexOf(lang)>=0){
+      runCode({path:f.path,code:sel},true);
+      toast("Code Runner rodando o trecho selecionado ▶▷");
+      return;
+    }
+  }
+  runCode(null,true);
+}
+
+
+/* ============ GitHub: salvar projetos na nuvem ============
+   Token pessoal colado pelo Raylan, guardado só neste aparelho
+   (localStorage) e enviado apenas para api.github.com.
+   Nunca pede senha. Push/pull nunca apagam arquivo local. */
+var GH_TOKEN_KEY="editor-github-token-v1";
+var GH_REPO_KEY="editor-github-repo-v1";
+var gh={user:null,repos:[],selected:null,busy:false,log:[],
+  msg:"Atualiza projeto pelo Editor de Código",newName:"",isPrivate:false,search:"",sel:{}};
+function ghToken(){try{return localStorage.getItem(GH_TOKEN_KEY)||""}catch(e){return""}}
+function ghLogLine(text){
+  gh.log.push(text);
+  var el=$("ghLog");
+  if(el){el.textContent=gh.log.join("\n");el.scrollTop=el.scrollHeight}
+}
+function ghFetch(path,opts){
+  opts=opts||{};
+  var headers={"Accept":opts.raw?"application/vnd.github.raw+json":"application/vnd.github+json",
+    "X-GitHub-Api-Version":"2022-11-28"};
+  var token=ghToken();
+  if(token)headers["Authorization"]="Bearer "+token;
+  if(opts.body)headers["Content-Type"]="application/json";
+  return fetch("https://api.github.com"+path,{
+    method:opts.method||"GET",headers:headers,
+    body:opts.body?JSON.stringify(opts.body):undefined
+  }).then(function(res){
+    if(opts.raw){
+      if(!res.ok)throw new Error("GitHub respondeu "+res.status);
+      return res.text();
+    }
+    return res.text().then(function(text){
+      var data=null;
+      try{data=text?JSON.parse(text):null}catch(e){}
+      if(!res.ok){
+        var msg=data&&data.message?data.message:"erro "+res.status;
+        if(res.status===401)msg="token inválido ou vencido — cria um novo e cola de novo";
+        if(res.status===403)msg="sem permissão ou limite atingido — confere se o token tem escopo repo";
+        if(res.status===404)msg="não achei (repo ou arquivo) — confere o nome e a permissão do token";
+        if(res.status===422)msg="o GitHub recusou: "+msg+" (nome de repo repetido?)";
+        throw new Error(msg);
+      }
+      return data;
+    });
+  });
+}
+function b64EncodeUtf8(str){
+  var bytes=new TextEncoder().encode(str),bin="";
+  bytes.forEach(function(b){bin+=String.fromCharCode(b)});
+  return btoa(bin);
+}
+function ghSelectedRepo(){
+  return gh.repos.filter(function(r){return r.full_name===gh.selected})[0]||null;
+}
+function openGitHubPanel(){
+  renderGitHub();
+  if(ghToken()&&!gh.user&&!gh.busy)ghConnect(true);
+}
+function renderGitHub(){
+  var box=$("ghBody");if(!box)return;
+  var html="";
+  if(!gh.user){
+    html+='<div class="ghStep"><h3>1 · Conectar sua conta</h3>'+
+      "<p>Sua conta é <b>suart-cpu</b>. Pra conectar sem senha, usa um <b>token pessoal</b> do GitHub:</p>"+
+      "<ol><li>Abre <a href='https://github.com/settings/tokens/new?scopes=repo&description=Editor%20de%20Codigo' target='_blank' rel='noopener'>github.com/settings/tokens</a> (Settings → Developer settings → Personal access tokens → Tokens (classic)).</li>"+
+      "<li>Marca o escopo <b>repo</b>, gera o token e copia.</li>"+
+      "<li>Cola o token aqui embaixo e toca em <b>Conectar</b>.</li></ol>"+
+      "<p>O token fica <b>só neste aparelho</b> e só é enviado pro <b>api.github.com</b>. Nunca cola sua senha aqui.</p>"+
+      '<input class="ghInput" id="ghTokenInput" type="password" placeholder="Cola o token pessoal (ghp_…)" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+      '<div class="ghRow"><button class="ghBtn primary" id="ghConnectBtn" '+(gh.busy?"disabled":"")+">"+(gh.busy?"Conectando…":"Conectar conta")+"</button></div></div>";
+  }else{
+    html+='<div class="ghStep"><h3>1 · Conta conectada ✓</h3>'+
+      '<div class="ghUser"><span class="ghAvatar">'+esc((gh.user.login||"?").charAt(0).toUpperCase())+'</span><span><b>'+esc(gh.user.login)+"</b><br><small><a href='https://github.com/"+esc(gh.user.login)+"' target='_blank' rel='noopener'>github.com/"+esc(gh.user.login)+"</a></small></span></div>"+
+      '<div class="ghRow"><button class="ghBtn" id="ghRefreshBtn" '+(gh.busy?"disabled":"")+">↻ Atualizar repos</button>"+
+      '<button class="ghBtn" id="ghDisconnectBtn">Desconectar</button></div></div>';
+    /* repositórios */
+    html+='<div class="ghStep"><h3>2 · Escolher o repositório</h3>';
+    if(gh.repos.length){
+      html+='<input class="ghInput" id="ghSearch" type="text" placeholder="Buscar nos seus repos…" value="'+esc(gh.search)+'" autocomplete="off" autocapitalize="off" spellcheck="false">';
+      var q=gh.search.trim().toLowerCase();
+      var list=gh.repos.filter(function(r){return !q||r.full_name.toLowerCase().indexOf(q)>=0});
+      html+=list.length?list.map(function(r){
+        return '<button class="ghRepo'+(r.full_name===gh.selected?" on":"")+'" data-gh-repo="'+esc(r.full_name)+'"><b>'+esc(r.full_name)+"</b>"+
+          '<span class="ghBadge">'+(r.private?"privado":"público")+"</span>"+
+          "<small>branch "+esc(r.default_branch||"main")+(r.language?" · "+esc(r.language):"")+" · atualizado "+new Date(r.updated_at).toLocaleDateString("pt-BR")+"</small></button>";
+      }).join(""):'<p>Nenhum repo com esse nome.</p>';
+    }else{
+      html+="<p>"+(gh.busy?"Carregando seus repositórios…":"Nenhum repositório carregado ainda.")+"</p>";
+    }
+    html+="<p style='margin-top:10px'><b>Ou criar um novo:</b></p>"+
+      '<input class="ghInput" id="ghNewName" type="text" placeholder="nome-do-repo (ex.: meu-projeto-java)" value="'+esc(gh.newName)+'" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+      '<div class="ghRow"><button class="ghToggle'+(!gh.isPrivate?" on":"")+'" id="ghPublicBtn">Público</button>'+
+      '<button class="ghToggle'+(gh.isPrivate?" on":"")+'" id="ghPrivateBtn">Privado</button>'+
+      '<button class="ghBtn blue" id="ghCreateBtn" '+(gh.busy?"disabled":"")+">Criar repo</button></div></div>";
+    /* push / pull */
+    var repo=ghSelectedRepo();
+    html+='<div class="ghStep"><h3>3 · Salvar ou baixar</h3>';
+    if(!repo){
+      html+="<p>Escolhe um repositório aqui em cima pra liberar o <b>push</b> (enviar) e o <b>pull</b> (baixar).</p>";
+    }else{
+      html+="<p>Repositório: <b>"+esc(repo.full_name)+"</b> · branch <b>"+esc(repo.default_branch||"main")+"</b> · <a href='https://github.com/"+esc(repo.full_name)+"' target='_blank' rel='noopener'>abrir no GitHub</a></p>"+
+        "<p><b>Arquivos que vão no push:</b> (toca pra marcar/desmarcar)</p>"+
+        visibleFiles().slice().sort(fileSort).map(function(f){
+          var on=gh.sel[f.path]!==false;
+          return '<button class="ghFile'+(on?" on":"")+'" data-gh-file="'+esc(f.path)+'"><span class="box">'+(on?"✓":"")+"</span>"+icoHtml(f.path)+"<span>"+esc(f.path)+"</span></button>";
+        }).join("")+
+        '<input class="ghInput" id="ghMsg" type="text" placeholder="Mensagem do commit" value="'+esc(gh.msg)+'" autocomplete="off" style="margin-top:8px">'+
+        '<div class="ghRow"><button class="ghBtn primary" id="ghPushBtn" '+(gh.busy?"disabled":"")+">⬆ Commit + Push</button>"+
+        '<button class="ghBtn blue" id="ghPullBtn" '+(gh.busy?"disabled":"")+">⬇ Pull (baixar)</button></div>"+
+        "<p style='margin-top:8px'>Push envia os arquivos marcados pro repo. Pull baixa os arquivos do repo e junta com os daqui — <b>nada é apagado</b> deste aparelho.</p>";
+    }
+    html+="</div>";
+  }
+  html+='<div id="ghLog">'+esc(gh.log.join("\n"))+"</div>";
+  box.innerHTML=html;
+  bindGitHub();
+}
+function bindGitHub(){
+  var c=$("ghConnectBtn");
+  if(c)c.addEventListener("click",function(){
+    var t=$("ghTokenInput").value.trim();
+    if(!t){toast("Cola o token pessoal primeiro");return}
+    try{localStorage.setItem(GH_TOKEN_KEY,t)}catch(e){}
+    ghConnect(false);
+  });
+  var d=$("ghDisconnectBtn");
+  if(d)d.addEventListener("click",function(){
+    try{localStorage.removeItem(GH_TOKEN_KEY)}catch(e){}
+    gh.user=null;gh.repos=[];gh.selected=null;gh.log=[];
+    renderGitHub();toast("GitHub desconectado — token apagado deste aparelho");
+  });
+  var r=$("ghRefreshBtn");
+  if(r)r.addEventListener("click",function(){ghLoadRepos()});
+  var search=$("ghSearch");
+  if(search)search.addEventListener("input",function(){
+    gh.search=search.value;
+    var pos=search.selectionStart;
+    renderGitHub();
+    var again=$("ghSearch");
+    if(again){again.focus();again.selectionStart=again.selectionEnd=pos}
+  });
+  Array.prototype.forEach.call($("ghBody").querySelectorAll("[data-gh-repo]"),function(el){
+    el.addEventListener("click",function(){
+      gh.selected=el.getAttribute("data-gh-repo");
+      try{localStorage.setItem(GH_REPO_KEY,gh.selected)}catch(e){}
+      renderGitHub();
+      toast("Repo escolhido: "+gh.selected);
+    });
+  });
+  var nn=$("ghNewName");
+  if(nn)nn.addEventListener("input",function(){gh.newName=nn.value});
+  var pub=$("ghPublicBtn"),priv=$("ghPrivateBtn");
+  if(pub)pub.addEventListener("click",function(){gh.isPrivate=false;renderGitHub()});
+  if(priv)priv.addEventListener("click",function(){gh.isPrivate=true;renderGitHub()});
+  var create=$("ghCreateBtn");
+  if(create)create.addEventListener("click",ghCreateRepo);
+  Array.prototype.forEach.call($("ghBody").querySelectorAll("[data-gh-file]"),function(el){
+    el.addEventListener("click",function(){
+      var path=el.getAttribute("data-gh-file");
+      gh.sel[path]=gh.sel[path]===false?true:false;
+      renderGitHub();
+    });
+  });
+  var msg=$("ghMsg");
+  if(msg)msg.addEventListener("input",function(){gh.msg=msg.value});
+  var push=$("ghPushBtn");
+  if(push)push.addEventListener("click",ghPush);
+  var pull=$("ghPullBtn");
+  if(pull)pull.addEventListener("click",ghPull);
+}
+function ghConnect(silent){
+  gh.busy=true;renderGitHub();
+  ghFetch("/user").then(function(user){
+    gh.user=user;
+    if(!silent)ghLogLine("✓ Conectado como "+user.login);
+    if(user.login!=="suart-cpu")ghLogLine("⚠ Conta conectada é "+user.login+" (a sua é suart-cpu) — confere se o token é da conta certa.");
+    return ghLoadRepos(true);
+  }).catch(function(e){
+    gh.user=null;
+    ghLogLine("✕ Não conectou: "+e.message);
+    if(!silent)toast("GitHub: "+e.message);
+  }).then(function(){gh.busy=false;renderGitHub()});
+}
+function ghLoadRepos(keepBusy){
+  if(!keepBusy){gh.busy=true;renderGitHub()}
+  return ghFetch("/user/repos?per_page=100&sort=updated").then(function(repos){
+    gh.repos=Array.isArray(repos)?repos:[];
+    var saved="";
+    try{saved=localStorage.getItem(GH_REPO_KEY)||""}catch(e){}
+    if(saved&&gh.repos.some(function(r){return r.full_name===saved}))gh.selected=saved;
+    else if(gh.repos.some(function(r){return r.full_name==="suart-cpu/editcode"}))gh.selected="suart-cpu/editcode";
+    else if(gh.repos.length)gh.selected=gh.repos[0].full_name;
+    ghLogLine("✓ "+gh.repos.length+" repositório(s) carregado(s)"+(gh.selected?". Escolhido: "+gh.selected:""));
+  }).catch(function(e){
+    ghLogLine("✕ Não carregou os repos: "+e.message);
+  }).then(function(){if(!keepBusy){gh.busy=false;renderGitHub()}});
+}
+function ghCreateRepo(){
+  var name=gh.newName.trim().replace(/\s+/g,"-");
+  if(!name){toast("Escreve o nome do repositório");return}
+  gh.busy=true;renderGitHub();
+  ghLogLine("Criando repositório "+name+" ("+(gh.isPrivate?"privado":"público")+")…");
+  ghFetch("/user/repos",{method:"POST",body:{name:name,private:gh.isPrivate,auto_init:true,
+    description:"Projeto salvo pelo Editor de Código"}}).then(function(repo){
+    gh.repos.unshift(repo);
+    gh.selected=repo.full_name;
+    try{localStorage.setItem(GH_REPO_KEY,gh.selected)}catch(e){}
+    gh.newName="";
+    ghLogLine("✓ Repositório criado: "+repo.full_name+" — agora toca em Commit + Push.");
+    toast("Repo criado: "+repo.full_name+" ✓");
+  }).catch(function(e){
+    ghLogLine("✕ Não criou: "+e.message);
+    toast("GitHub: "+e.message);
+  }).then(function(){gh.busy=false;renderGitHub()});
+}
+function ghPush(){
+  var repo=ghSelectedRepo();
+  if(!repo)return;
+  syncFromEditor();save();
+  var files=visibleFiles().filter(function(f){return gh.sel[f.path]!==false});
+  if(!files.length){toast("Marca pelo menos um arquivo pro push");return}
+  var branch=repo.default_branch||"main";
+  var message=gh.msg.trim()||"Atualiza projeto pelo Editor de Código";
+  gh.busy=true;renderGitHub();
+  ghLogLine("⬆ Push pra "+repo.full_name+" ("+branch+") — "+files.length+" arquivo(s)…");
+  var chain=Promise.resolve(),done=0;
+  files.forEach(function(f){
+    chain=chain.then(function(){
+      var path=f.path.split("/").map(encodeURIComponent).join("/");
+      return ghFetch("/repos/"+repo.full_name+"/contents/"+path+"?ref="+encodeURIComponent(branch))
+        .then(function(existing){return existing&&existing.sha?existing.sha:null})
+        .catch(function(){return null})
+        .then(function(sha){
+          var body={message:message,content:b64EncodeUtf8(f.code),branch:branch};
+          if(sha)body.sha=sha;
+          return ghFetch("/repos/"+repo.full_name+"/contents/"+path,{method:"PUT",body:body});
+        })
+        .then(function(){
+          done++;
+          ghLogLine("  ✓ "+f.path+" ("+done+"/"+files.length+")");
+        });
+    });
+  });
+  chain.then(function(){
+    ghLogLine("✓ Push concluído: "+done+" arquivo(s) em github.com/"+repo.full_name);
+    conLine("⬆ GitHub push: "+done+" arquivo(s) pra "+repo.full_name+" (branch "+branch+")","ok");
+    toast("Push concluído ✓ "+repo.full_name);
+    visibleFiles().forEach(function(f){state.git.snapshot[f.path]=hashCode(f.code)});
+    state.git.commits.push({hash:hashCode(Date.now()+message),msg:message+" → "+repo.full_name,time:Date.now(),files:done});
+    save();updateGitBlame();
+  }).catch(function(e){
+    ghLogLine("✕ Push parou: "+e.message+" — os arquivos já enviados ("+done+") ficaram no repo; confere o token e tenta de novo.");
+    toast("GitHub: "+e.message);
+  }).then(function(){gh.busy=false;renderGitHub()});
+}
+function ghPull(){
+  var repo=ghSelectedRepo();
+  if(!repo)return;
+  var branch=repo.default_branch||"main";
+  gh.busy=true;renderGitHub();
+  ghLogLine("⬇ Pull de "+repo.full_name+" ("+branch+")…");
+  ghFetch("/repos/"+repo.full_name+"/git/trees/"+encodeURIComponent(branch)+"?recursive=1").then(function(tree){
+    var blobs=(tree.tree||[]).filter(function(t){
+      return t.type==="blob"&&t.size<500000&&/\.(java|py|html?|css|js|jsx|ts|tsx|json|md|sql|c|cs|txt|xml|yml|yaml|properties|gitignore)$/i.test(t.path);
+    });
+    if(!blobs.length)throw new Error("nenhum arquivo de código achado nesse repo/branch");
+    gh.busy=false;renderGitHub();
+    openModal("<h2>⬇ Pull de "+esc(repo.full_name)+"</h2>"+
+      "<p>"+blobs.length+" arquivo(s) de código vão ser baixados e <b>juntados</b> com os daqui: arquivo com mesmo caminho é atualizado, arquivo novo entra, e <b>nada é apagado</b> deste aparelho.</p>"+
+      "<p style='font-family:var(--mono);font-size:12px;line-height:1.7'>"+blobs.slice(0,20).map(function(t){return esc(t.path)}).join("<br>")+(blobs.length>20?"<br>… e mais "+(blobs.length-20):"")+"</p>"+
+      '<div class="row"><button id="ghPullCancel">Cancelar</button><button class="primary" id="ghPullOk">Baixar e juntar</button></div>');
+    $("ghPullCancel").addEventListener("click",closeModal);
+    $("ghPullOk").addEventListener("click",function(){
+      closeModal();
+      gh.busy=true;renderGitHub();
+      var chain=Promise.resolve(),done=0,added=0,updated=0;
+      blobs.forEach(function(t){
+        chain=chain.then(function(){
+          var path=t.path.split("/").map(encodeURIComponent).join("/");
+          return ghFetch("/repos/"+repo.full_name+"/contents/"+path+"?ref="+encodeURIComponent(branch),{raw:true})
+            .then(function(code){
+              var existing=fileByPath(t.path);
+              if(existing){if(existing.code!==code){existing.code=code;updated++}}
+              else{state.files.push({path:t.path,code:code});added++}
+              if(state.git)state.git.updated[t.path]=Date.now();
+              done++;
+              ghLogLine("  ✓ "+t.path+" ("+done+"/"+blobs.length+")");
+            });
+        });
+      });
+      chain.then(function(){
+        loadIntoEditor();renderTabs();renderTree();save();
+        ghLogLine("✓ Pull concluído: "+added+" novo(s), "+updated+" atualizado(s). Nada foi apagado.");
+        conLine("⬇ GitHub pull: "+added+" novo(s), "+updated+" atualizado(s) de "+repo.full_name,"ok");
+        toast("Pull concluído ✓ "+repo.full_name);
+      }).catch(function(e){
+        loadIntoEditor();renderTabs();renderTree();save();
+        ghLogLine("✕ Pull parou: "+e.message+" — o que já baixou ("+done+") ficou salvo aqui.");
+        toast("GitHub: "+e.message);
+      }).then(function(){gh.busy=false;renderGitHub()});
+    });
+  }).catch(function(e){
+    ghLogLine("✕ Pull não começou: "+e.message);
+    toast("GitHub: "+e.message);
+    gh.busy=false;renderGitHub();
+  });
+}
+
 /* ============ Paleta de Comandos (Ctrl+Shift+P) ============ */
 function paletteItems(){
   var cmds=[
     {label:"▶ Run — executar arquivo aberto",run:function(){runCode()}},
-    {label:"YouTube: pesquisar e assistir ao lado do código",run:function(){toggleYT(true)}},
     {label:"Teclado do editor: mostrar/esconder",run:function(){toggleKb()}},
     {label:"Horizontal: deitar a interface",run:function(){toggleHorizontal()}},
     {label:"Novo arquivo",run:newFileDialog},
@@ -1010,6 +2103,16 @@ function paletteItems(){
     {label:"Formatar código",run:formatCode},
     {label:"Aumentar fonte do código",run:function(){setFont(fontSize+1)}},
     {label:"Diminuir fonte do código",run:function(){setFont(fontSize-1)}},
+    {label:"Extensões: ESLint · Dracula · Live Server · Material Icons · Java · Spring · SonarLint · GitLens · Error Lens · Prettier · Code Runner",run:function(){setSidebar(true,"ext")}},
+    {label:"Tema Dracula",run:function(){setTheme("dracula")}},
+    {label:"Tema Dark+ (padrão VS Code)",run:function(){setTheme("darkplus")}},
+    {label:"Live Server: Go Live / parar",run:function(){toggleLiveServer()}},
+    {label:"ESLint: ver problemas do JS/TS",run:function(){showPanel("problems")}},
+    {label:"Prettier: formatar código (Ctrl+Shift+F)",run:function(){formatCode()}},
+    {label:"Code Runner: rodar arquivo/seleção (Ctrl+Alt+N)",run:function(){runCodeRunner()}},
+    {label:"GitLens: histórico e blame do arquivo",run:function(){showGitLens()}},
+    {label:"GitHub: salvar projeto na nuvem (push/pull)",run:function(){setSidebar(true,"github")}},
+    {label:"Spring Boot: criar exemplo de controller REST",run:function(){springExample()}},
     {label:"Agente: ajuda com o arquivo aberto",run:function(){showAgent()}},
     {label:"Terminal do projeto",run:function(){showPanel("terminal")}},
     {label:"Problemas do código",run:function(){showPanel("problems")}},
@@ -1069,7 +2172,11 @@ function analyze(){
     if(!/\bmain\s*\(/.test(f.code))
       problems.push({line:1,warn:true,msg:"Sem método main neste arquivo",hint:"Pra rodar direto, precisa de public static void main(String[] args). Digita psvm e aperta Tab."});
   }
-  if(["python","js","java","c","csharp","css"].indexOf(lang)>=0){
+  if((lang==="js"||lang==="ts")&&state.ext&&state.ext.eslint)eslintAnalyze(f,lines);
+  if(lang==="java"&&state.ext&&state.ext.javaPack)javaAnalyze(f,lines);
+  if(lang==="java"&&state.ext&&state.ext.spring)springAnalyze(f,lines);
+  if(state.ext&&state.ext.sonarlint)sonarAnalyze(f,lines,lang);
+  if(["python","js","ts","java","c","csharp","css"].indexOf(lang)>=0){
     var clean=f.code.replace(/"(\\.|[^"\\])*"|'(\\.|[^'\\])*'/g,"").replace(/#[^\n]*|\/\/[^\n]*/g,"");
     [["(",")"],["[","]"],["{","}"]].forEach(function(pair){
       var abre=clean.split(pair[0]).length-1,fecha=clean.split(pair[1]).length-1;
@@ -1087,7 +2194,7 @@ function renderProblems(){
   badge.className="badge"+(problems.some(function(p){return !p.warn})?" bad":"");
   $("statusProbCount").textContent=n;
   $("problems").innerHTML=n?problems.map(function(p,i){
-    return '<div class="prob'+(p.warn?" warn":"")+'" data-prob="'+i+'"><span class="dot">'+(p.warn?"!":"✕")+"</span><span><b>Linha "+p.line+":</b> "+esc(p.msg)+"<small>"+esc(p.hint)+"</small></span></div>";
+    return '<div class="prob'+(p.warn?" warn":"")+'" data-prob="'+i+'"><span class="dot">'+(p.warn?"!":"✕")+"</span><span>"+(p.source?'<span class="probSrc '+esc(p.source.toLowerCase().replace(/[^a-z]/g,""))+'">'+esc(p.source)+"</span>":"")+"<b>Linha "+p.line+":</b> "+esc(p.msg)+"<small>"+esc(p.hint)+"</small></span></div>";
   }).join(""):'<div class="probNone">Nenhum problema achado neste arquivo ✓</div>';
   Array.prototype.forEach.call($("problems").querySelectorAll("[data-prob]"),function(el){
     el.addEventListener("click",function(){goToLine(problems[+el.getAttribute("data-prob")].line)});
@@ -1137,7 +2244,16 @@ $("termForm").addEventListener("submit",function(e){
         (termCwd&&(termCwd+"/"+baseName(f.path)).toLowerCase()===q);
     })[0];
   }
-  if(cmd==="help"||cmd==="ajuda")termLine("Comandos: java src/Main.java · java src/Conferencia.java · python3 main.py · ls · cd pasta · cd .. · pwd · cat arquivo · echo texto · date · whoami · clear");
+  if(cmd==="help"||cmd==="ajuda")termLine("Comandos: java src/Main.java · java src/Conferencia.java · python3 main.py · ls · cd pasta · cd .. · pwd · cat arquivo · git status · git log · code --list-extensions · prettier · live-server · echo texto · date · whoami · clear");
+  else if(cmd==="git"&&arg==="status")termLine(gitStatusText());
+  else if(cmd==="git"&&arg==="log"){
+    if(state.git&&state.git.commits.length)state.git.commits.slice().reverse().forEach(function(c){termLine(c.hash+"  "+c.msg+"  ("+new Date(c.time).toLocaleString("pt-BR")+")")});
+    else termLine("Nenhum commit local ainda — abre o GitLens nas Extensões pra fazer o primeiro.");
+  }
+  else if(cmd==="code"&&arg==="--list-extensions")EXTENSIONS.forEach(function(x){termLine((state.ext[x.id]?"✓ ":"✕ ")+x.name)});
+  else if(cmd==="prettier"){formatCode();termLine("Prettier formatou "+baseName(state.active))}
+  else if(cmd==="live-server"){toggleLiveServer();termLine(liveState.on?"Live Server ligado: 127.0.0.1:5500/"+liveState.path:"Live Server parado")}
+  else if(cmd==="github"){setSidebar(true,"github");termLine("Painel GitHub aberto — conectar, push e pull por lá.")}
   else if(cmd==="ls")visibleFiles().slice().sort(fileSort).forEach(function(f){termLine(f.path)});
   else if(cmd==="cd"){
     if(!arg||arg==="~"||arg==="/")termCwd="";
@@ -1187,10 +2303,11 @@ function stdinValue(){
   if(!v)return"";
   return v.replace(/\\n/g,"\n").replace(/\\t/g,"\t")+"\n";
 }
-function runCode(){
+function runCode(override,viaRunner){
   if(running)return;
   syncFromEditor();save();
-  var f=fileByPath(state.active);if(!f)return;
+  var f=override||fileByPath(state.active);if(!f)return;
+  if(viaRunner)setTimeout(function(){conLine("Code Runner: "+baseName(f.path),"dim")},0);
   var lang=langOf(f.path);
   showPanel("console");
   consoleEl.innerHTML="";lastConsoleError="";
@@ -1366,25 +2483,11 @@ function runSQL(f){
    (é assim que conferencia.html + conferencia.css aparecem) */
 function runHTMLPreview(f){
   conLine("▶ Run "+baseName(f.path)+" — prévia da página (no aparelho)","cmd");
-  var dir=f.path.split("/").slice(0,-1).join("/");
-  function sibling(name){
-    var x=fileByPath(dir?dir+"/"+name:name);
-    return x?x.code:null;
-  }
-  var html=f.code;
-  html=html.replace(/<link[^>]*href="([^"]+\.css)"[^>]*>/gi,function(m,href){
-    var css=sibling(href.split("/").pop());
-    return css!=null?"<style>\n"+css+"\n<\/style>":m;
-  });
-  html=html.replace(/<script[^>]*src="([^"]+\.js)"[^>]*><\/script>/gi,function(m,src){
-    var js=sibling(src.split("/").pop());
-    return js!=null?"<script>\n"+js+"\n<\/script>":m;
-  });
   openModal("<h2>Prévia — "+esc(baseName(f.path))+"</h2>"+
-    "<p>A página rodando aqui, com o CSS da mesma pasta junto.</p>"+
+    "<p>A página rodando aqui, com o CSS e o JS da mesma pasta junto. Pra recarregar sozinha ao editar, usa o <b>◎ Go Live</b> do Live Server.</p>"+
     '<iframe id="previewFrame" title="Prévia da página" sandbox="allow-scripts"></iframe>'+
     '<div class="row"><button class="primary" id="prevClose">Voltar ao código</button></div>');
-  $("previewFrame").srcdoc=html;
+  $("previewFrame").srcdoc=buildPreviewHtml(f);
   $("prevClose").addEventListener("click",closeModal);
   conLine("Prévia aberta ✓ — fecha pra voltar ao código.","ok");
 }
@@ -1392,191 +2495,11 @@ document.addEventListener("keydown",function(e){
   var mod=e.ctrlKey||e.metaKey;
   if(mod&&e.shiftKey&&(e.key==="P"||e.key==="p")){e.preventDefault();openPalette()}
   else if(mod&&e.key==="Enter"){e.preventDefault();runCode()}
-  else if(mod&&(e.key==="s"||e.key==="S")){e.preventDefault();syncFromEditor();save();toast("Salvo no aparelho ✓")}
+  else if(mod&&e.shiftKey&&(e.key==="F"||e.key==="f")){e.preventDefault();formatCode()}
+  else if(mod&&e.altKey&&(e.key==="n"||e.key==="N")){e.preventDefault();runCodeRunner()}
+  else if(mod&&(e.key==="s"||e.key==="S")){e.preventDefault();syncFromEditor();save();scheduleLiveReload(true);toast("Salvo no aparelho ✓")}
   else if(mod&&(e.key==="b"||e.key==="B")){e.preventDefault();$("actFiles").click()}
 });
-
-/* ============ YouTube: pesquisa com resultados reais + vídeo ao lado ============ */
-var DEVDOJO_URL="https://www.youtube.com/playlist?list=PL62G310vn6nH-uBTKREcUWDkOi2Q9n4OZ";
-var DEVDOJO_TITLE="Lógica de Programação — DevDojo (playlist)";
-var currentYT={url:"",label:""};
-var ytResults=[],ytView="empty"; /* empty | results | favs | msg */
-function youtubeEmbed(raw,autoplay){
-  var url;
-  try{url=new URL(raw.trim())}catch(e){return null}
-  var host=url.hostname.toLowerCase();
-  if(!/(^|\.)youtube\.com$/.test(host)&&host!=="youtu.be")return null;
-  var list=url.searchParams.get("list")||"";
-  var id=url.searchParams.get("v")||"";
-  if(!id){
-    var m=url.pathname.match(/\/(?:shorts|live|embed)\/([\w-]{6,})/)||url.pathname.match(/^\/([\w-]{6,})$/);
-    if(m)id=m[1];
-  }
-  var validId=/^[\w-]{6,20}$/.test(id)?id:"";
-  var validList=/^[\w-]{10,60}$/.test(list)?list:"";
-  var ap=autoplay?"&autoplay=1":"";
-  if(validId)return"https://www.youtube-nocookie.com/embed/"+validId+"?rel=0"+ap+(validList?"&list="+validList:"");
-  if(validList)return"https://www.youtube-nocookie.com/embed/videoseries?list="+validList+"&rel=0"+ap;
-  return null;
-}
-function playYT(url,label,autoplay){
-  var src=youtubeEmbed(url,autoplay);
-  if(!src){toast("Esse link não é do YouTube. Cola um link youtube.com/watch, youtu.be ou de playlist.");return false}
-  currentYT={url:url,label:label||"Vídeo do YouTube"};
-  $("ytFrame").src=src;
-  $("ytEmpty").style.display="none";
-  $("ytTitle").textContent=currentYT.label;
-  return true;
-}
-function fmtDuration(sec){
-  sec=Math.round(+sec||0);
-  if(!sec)return"";
-  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
-  function p(x){return("0"+x).slice(-2)}
-  return h?h+":"+p(m)+":"+p(s):m+":"+p(s);
-}
-function ytListHead(text){
-  return '<div id="ytListHead"><span>'+esc(text)+'</span><span class="spacer"></span><button id="btnYtListClose" title="Fechar lista">✕</button></div>';
-}
-function bindYtListClose(){
-  var b=$("btnYtListClose");
-  if(b)b.addEventListener("click",function(){ytView="empty";renderYtList()});
-}
-function renderYtList(){
-  var box=$("ytList");
-  $("chipFavs").classList.toggle("on",ytView==="favs");
-  if(ytView==="results"&&ytResults.length){
-    box.innerHTML=ytListHead("Resultados da pesquisa")+ytResults.map(function(r,i){
-      return '<button class="ytRes" data-yt="'+i+'"><img src="https://i.ytimg.com/vi/'+esc(r.videoId)+'/mqdefault.jpg" alt="" loading="lazy"><span class="meta"><span class="t">'+esc(r.title)+'</span><span class="c">'+esc(r.channel)+(r.duration?" · "+esc(r.duration):"")+"</span></span></button>";
-    }).join("");
-    Array.prototype.forEach.call(box.querySelectorAll("[data-yt]"),function(el){
-      el.addEventListener("click",function(){
-        var r=ytResults[+el.getAttribute("data-yt")];
-        playYT("https://www.youtube.com/watch?v="+r.videoId,r.title,true);
-      });
-    });
-    bindYtListClose();return;
-  }
-  if(ytView==="favs"){
-    box.innerHTML=ytListHead("Favoritos")+(state.ytFavs.length?state.ytFavs.map(function(f,i){
-      return '<div class="fav"><button data-fav="'+i+'">▶ '+esc(f.label)+'</button><button class="del" data-delfav="'+i+'" title="Remover favorito">✕</button></div>';
-    }).join(""):'<div class="ytMsg">Nenhum favorito ainda.<br>Toca em “＋ Favoritar atual” pra salvar o vídeo aberto.</div>');
-    Array.prototype.forEach.call(box.querySelectorAll("[data-fav]"),function(el){
-      el.addEventListener("click",function(){
-        var f=state.ytFavs[+el.getAttribute("data-fav")];
-        playYT(f.url,f.label,true);
-      });
-    });
-    Array.prototype.forEach.call(box.querySelectorAll("[data-delfav]"),function(el){
-      el.addEventListener("click",function(){
-        state.ytFavs.splice(+el.getAttribute("data-delfav"),1);
-        renderYtList();saveSoon();
-      });
-    });
-    bindYtListClose();return;
-  }
-  if(ytView!=="msg")box.innerHTML="";
-}
-/* Pesquisa de verdade, direto do navegador, por um único serviço
-   público fixo (Invidious) — o YouTube não deixa um arquivo estático
-   pesquisar direto nele. Só o texto pesquisado é enviado, e isso é
-   avisado na tela. Se o serviço falhar, mostra o erro e o botão pra
-   abrir a pesquisa no YouTube — nunca inventa resultado. */
-var YT_SEARCH_API="https://yt.chocolatemoo53.com";
-function fetchJson(url,ms){
-  var ctrl=("AbortController" in window)?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort()},ms||12000):null;
-  return fetch(url,{signal:ctrl?ctrl.signal:undefined,headers:{Accept:"application/json"}})
-    .then(function(res){
-      if(timer)clearTimeout(timer);
-      if(!res.ok)throw new Error("HTTP "+res.status);
-      return res.json();
-    },function(e){if(timer)clearTimeout(timer);throw e});
-}
-function parseInvidious(data){
-  if(!Array.isArray(data))return[];
-  return data.filter(function(v){return v&&v.type==="video"&&v.videoId}).slice(0,15).map(function(v){
-    return{videoId:v.videoId,title:v.title||"Vídeo",channel:v.author||"",duration:fmtDuration(v.lengthSeconds)};
-  });
-}
-var ytSearchSeq=0;
-function searchYouTube(query){
-  var seq=++ytSearchSeq;
-  ytView="msg";
-  $("ytList").innerHTML='<div class="ytMsg">Buscando “'+esc(query)+'” no YouTube…</div>';
-  fetchJson(YT_SEARCH_API+"/api/v1/search?q="+encodeURIComponent(query)+"&type=video&region=BR")
-    .then(parseInvidious)
-    .then(function(results){
-      if(seq!==ytSearchSeq)return;
-      if(results&&results.length){
-        ytResults=results;ytView="results";renderYtList();
-        $("ytList").scrollTop=0;
-        return;
-      }
-      throw new Error("sem resultados");
-    })
-    .catch(function(){
-      if(seq!==ytSearchSeq)return;
-      ytView="msg";
-      $("ytList").innerHTML='<div class="ytMsg">Não consegui pesquisar no YouTube agora.<br>Confere a internet e tenta de novo — ou abre a pesquisa direto no YouTube.'+
-        '<div class="row"><button id="ytRetry">Tentar de novo</button>'+
-        '<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(query)+'" target="_blank" rel="noopener">Abrir no YouTube</a></div></div>';
-      $("ytRetry").addEventListener("click",function(){searchYouTube(query)});
-    });
-}
-$("ytSearchRow").addEventListener("submit",function(e){
-  e.preventDefault();
-  var text=$("ytSearch").value.trim();
-  if(!text){toast("Escreve o que você quer pesquisar ou cola um link do YouTube.");return}
-  if(youtubeEmbed(text)){
-    if(playYT(text,"Vídeo do YouTube",true)){$("ytSearch").value="";toast("Tocando aqui do lado ▶")}
-    return;
-  }
-  if(text.length>100){toast("Pesquisa muito longa. Escreve menos palavras ou cola um link.");return}
-  searchYouTube(text);
-});
-$("chipLogica").addEventListener("click",function(){playYT(DEVDOJO_URL,DEVDOJO_TITLE,true)});
-$("chipFavs").addEventListener("click",function(){
-  ytView=ytView==="favs"?(ytResults.length?"results":"empty"):"favs";
-  renderYtList();
-});
-$("chipFavAdd").addEventListener("click",function(){
-  if(!currentYT.url){toast("Abre um vídeo primeiro pra favoritar.");return}
-  if(state.ytFavs.some(function(f){return f.url===currentYT.url})){toast("Já tá nos favoritos ★");return}
-  state.ytFavs.push({label:currentYT.label,url:currentYT.url});
-  saveSoon();toast("Favorito salvo ★");
-  if(ytView==="favs")renderYtList();
-});
-var ytWidth=0;
-function setYTWidth(w){
-  ytWidth=Math.max(280,Math.min(w,Math.round(window.innerWidth*0.62)));
-  document.documentElement.style.setProperty("--ytw",ytWidth+"px");
-}
-$("btnYTPlus").addEventListener("click",function(){setYTWidth(($("yt").clientWidth||480)+56)});
-$("btnYTMinus").addEventListener("click",function(){setYTWidth(($("yt").clientWidth||480)-56)});
-$("btnOnlyVideo").addEventListener("click",function(){
-  var on=$("app").classList.toggle("videonly");
-  this.textContent=on?"◀ Voltar":"Só vídeo";
-  this.classList.toggle("on",on);
-});
-function toggleYT(force){
-  var yt=$("yt");
-  var open=typeof force==="boolean"?force:!yt.classList.contains("open");
-  yt.classList.toggle("open",open);
-  $("actYT").classList.toggle("on",open);
-  if(open){
-    /* deitado: vídeo + código têm prioridade, explorador recolhe */
-    if(isLandscape())setSidebar(false);
-    if(!ytWidth&&isLandscape())setYTWidth(Math.round(window.innerWidth*0.46));
-    if(!currentYT.url)playYT(DEVDOJO_URL,DEVDOJO_TITLE,false);
-  }else{
-    $("app").classList.remove("videonly");
-    $("btnOnlyVideo").textContent="Só vídeo";
-    $("btnOnlyVideo").classList.remove("on");
-  }
-}
-$("actYT").addEventListener("click",function(){toggleYT()});
-$("btnCloseYT").addEventListener("click",function(){toggleYT(false)});
 
 /* ============ teclado próprio do editor ============
    Mora dentro da interface, então gira junto na horizontal.
@@ -1891,7 +2814,8 @@ function showHelp(){
     "<ol><li>Abre esta página no <b>Chrome</b> do celular.</li>"+
     "<li>Toca no menu <b>⋮</b> do Chrome.</li>"+
     "<li>Toca em <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b>.</li></ol>"+
-    "<p><b>YouTube:</b> toca no ícone ▶, pesquisa o vídeo e ele toca <b>ao lado do código</b>. Também aceita colar link. A pesquisa usa um serviço público (Invidious) pra trazer os resultados — só o texto pesquisado é enviado pra ele.</p>"+
+    "<p><b>Extensões</b> (ícone de quebra-cabeça): <b>ESLint</b> avisa erro de JS/TS, <b>Dracula Theme</b> é o tema roxo (Dark+ continua lá), <b>Live Server</b> é o <b>Go Live</b> com prévia que recarrega ao editar, <b>Material Icon Theme</b> põe ícone por tipo de arquivo, <b>Extension Pack for Java</b> completa código e snippets Java, <b>Spring Boot</b> traz snippets e exemplo REST, <b>SonarLint</b> aponta bug e qualidade, <b>GitLens</b> mostra blame e histórico local, <b>Error Lens</b> escreve o erro na própria linha, <b>Prettier</b> formata (Ctrl+Shift+F) e <b>Code Runner</b> roda arquivo ou seleção (Ctrl+Alt+N). Liga/desliga cada uma no painel — fica salvo.</p>"+
+    "<p><b>GitHub</b> (ícone do gato): conecta sua conta <b>suart-cpu</b> com um <b>token pessoal</b> (nunca senha), escolhe ou cria repositório e faz <b>commit + push</b> dos arquivos — ou <b>pull</b> pra baixar do repo sem apagar nada daqui. O token fica só neste aparelho.</p>"+
     "<p><b>Horizontal:</b> toca em <b>Horizontal</b> — no Chrome ele deita de verdade (tela cheia); o <b>teclado próprio</b> abre sozinho e gira junto, com ç, símbolos de programação na camada <b>123</b>, Tab, Enter e setas. Botão <b>⌄ Esconder</b> recolhe.</p>"+
     "<p><b>Agente ✦:</b> resume o arquivo aberto, aponta problemas e copia a pergunta com o código pra colar no Muse.</p>"+
     "<p class='note'>☕ Arquivos <b>salvam sozinhos neste aparelho</b> enquanto você digita. <b>Ctrl+S</b> salva, <b>Ctrl+Enter</b> roda, <b>Ctrl+Shift+P</b> abre a Paleta de Comandos. Atalhos de código: digita <b>psvm</b>, <b>sout</b>, <b>forjava</b> e aperta Tab. ⚠️ O site no <b>Render</b> só muda quando você subir o arquivo novo no <b>GitHub</b>.</p>"+
@@ -1900,15 +2824,15 @@ function showHelp(){
     closeModal();state.seen=true;state.seenV4=true;state.seenV5=true;save();
   });
   $("helpReset").addEventListener("click",function(){
-    openModal("<h2>Restaurar padrão?</h2><p>Volta pros arquivos originais (src/Main.java + Conferencia.java + Python secundário) e apaga suas alterações e arquivos novos <b>salvos neste aparelho</b>. Favoritos do YouTube ficam.</p>"+
+    openModal("<h2>Restaurar padrão?</h2><p>Volta pros arquivos originais (src/Main.java + Conferencia.java + Python secundário) e apaga suas alterações e arquivos novos <b>salvos neste aparelho</b>. Suas extensões e o histórico local do GitLens ficam.</p>"+
       '<div class="row"><button id="resetCancel">Cancelar</button><button class="danger" id="resetOk">Restaurar</button></div>');
     $("resetCancel").addEventListener("click",closeModal);
     $("resetOk").addEventListener("click",function(){
-      var favs=state.ytFavs;
+      var favs=state.ytFavs,ext=state.ext,git=state.git;
       state={files:defaultFiles(),open:["src/Main.java","src/Conferencia.java","conferencia.py","main.py"],
-        active:"src/Main.java",ytFavs:favs,seen:true,seenV4:true,seenV5:true,packVersion:5};
+        active:"src/Main.java",ytFavs:favs,seen:true,seenV4:true,seenV5:true,packVersion:5,ext:ext,git:git};
       closeModal();
-      loadIntoEditor();renderTabs();renderTree();save();
+      loadIntoEditor();renderTabs();renderTree();applyExtensions();save();
       toast("Editor restaurado ✓");
     });
   });
@@ -1921,8 +2845,10 @@ if(window.innerWidth>=1024)setSidebar(true,false);
 loadIntoEditor();
 renderTabs();
 renderTree();
+applyExtensions();
 conLine("Run Java pronto: Java roda de verdade num servidor (Wandbox, JDK 21), com entrada e erros reais.","dim");
-conLine("Projeto meu-projeto-java: src/Main.java e src/Conferencia.java na frente. YouTube com pesquisa no ícone ▶ da barra lateral.","dim");
+conLine("Projeto meu-projeto-java: src/Main.java e src/Conferencia.java na frente. Extensões no ícone de quebra-cabeça da barra lateral.","dim");
+conLine("Extensões ligadas: ESLint · Dracula Theme · Live Server (Go Live) · Material Icon Theme · Java Pack · Spring Boot · SonarLint · GitLens · Error Lens · Prettier · Code Runner.","dim");
 conLine("Main.java aberto: aperta Run Java pra executar. O Conferencia.java, do lado, é a conferência em Java; o conferencia.py continua guardado como secundário.","dim");
 conLine("Arquivos salvam sozinhos neste aparelho. Ctrl+S salva, Ctrl+Enter roda.","dim");
 termLine("Terminal do projeto meu-projeto-java. Digita ajuda ou help pra ver os comandos.","dim");
